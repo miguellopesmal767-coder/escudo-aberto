@@ -7,16 +7,17 @@
 <title>Escudo Aberto — Atlas Aberto de Golpes do Brasil</title>
 <meta name="description" content="Antes de pagar, consulta o Escudo. Todo golpe conhecido no Brasil, em linguagem simples, com fontes oficiais.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%23084c37'/%3E%3Cpath d='M48 13 74 22v23c0 18.5-10.5 30.5-26 38C32.5 75.5 22 63.5 22 45V22Z' fill='%23ffffff'/%3E%3Cpath d='M35 47.5 44.5 57 62 38.5' fill='none' stroke='%230b6e4f' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<!-- Fontes (02): Public Sans + Inter, carregadas SEM bloquear a página -->
+<!-- Fontes v3 (02+10): Inter (interface e titulos) + Instrument Serif italica (so a linha editorial do cabecalho), sem bloquear a pagina -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Public+Sans:wght@700;800&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Public+Sans:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Public+Sans:wght@700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   /* ============ :root — paleta (01) + correções de contraste (05) + tipografia (02) + layout (03) + motion (06) ============ */
   :root{
-    /* Verde-escudo — escala completa (01) */
+    /* Verde-instituicao (01) */
     --verde-950:#04231a;
     --verde-900:#06392a;
     --verde-escuro:#084c37;
@@ -24,50 +25,53 @@
     --verde-600:#0e8562;
     --verde-100:#e2efe9;
     --verde-50:#eff6f2;
-    /* Dourado-selo — SÓ detalhe gráfico de verificação, nunca texto (01) */
+    --verde-aaa:#09573e;
+    /* Dourado-selo: SO desenho de verificacao, nunca texto (01) */
     --dourado:#c08a00;
     --dourado-claro:#f3d98b;
-    /* Neutros (01) */
-    --fundo:#f4f7f5;
+    /* Papel (01): fundo quente, documento branco, regras editoriais */
+    --fundo:#f7f5ef;
     --cartao:#ffffff;
+    --linha:#ddd6c4;
+    --linha-forte:#b9b09a;
     --texto:#17211c;
     --suave:#51645a;
-    --borda:#d8e2dc;
-    /* Correções de contraste (05) */
     --suave-forte:#43564d;
+    --borda:#d8e2dc;
     --borda-forte:#5f7269;
-    --verde-aaa:#09573e;
-    /* Alerta (01) */
+    /* Alerta: so emergencia (01) */
     --alerta:#b3261e;
     --alerta-escuro:#8c1d18;
     --alerta-fundo:#fdecea;
-    --foco:#f5b921;
-    /* Sombras (01) */
-    --sombra-card:0 1px 2px rgba(6,57,42,.05), 0 4px 14px rgba(6,57,42,.06);
-    --sombra-alta:0 8px 24px rgba(6,57,42,.13);
+    --foco-halo:#ffffff;
+    /* Sombras minimas (01): profundidade vem do papel e das regras */
+    --sombra-card:0 1px 2px rgba(6,57,42,.06);
+    --sombra-alta:0 2px 10px rgba(6,57,42,.10);
     --sombra-emergencia:0 4px 14px rgba(179,38,30,.25);
-    /* Raios (01) */
-    --raio-sm:10px;
-    --raio:16px;
-    --raio-lg:20px;
-    /* Espaçamento 8pt (01) e escala base 4px (03) */
+    /* Raios institucionais (01) */
+    --raio-sm:6px;
+    --raio:10px;
+    --raio-lg:12px;
+    /* Espacamentos */
     --esp-1:8px;  --esp-2:16px;  --esp-3:24px;  --esp-4:32px;  --esp-5:48px;
     --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
     /* Medidas estruturais (03) */
     --largura:1200px;
     --largura-leitura:720px;
-    /* Tipografia (02) */
-    --fonte-titulo:"Public Sans","Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    /* Tipografia v3 (02): Inter em tudo; serifa so na linha editorial */
+    --fonte-titulo:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --fonte-texto:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --fonte-serifa:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --fonte-mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
     --t-corpo:17px;
     --t-artigo:18px;
     --t-card-titulo:20px;
     --t-h2:23px;
     --t-h1-artigo:30px;
-    --t-h1-site:clamp(34px,9vw,48px);
-    /* Motion (06, bloco 1) */
+    --t-h1-site:clamp(30px,6vw,40px);
+    /* Motion (06): tokens fechados */
     --dur-rapida:.16s;
-    --dur-media:.28s;
+    --dur-media:.24s;
     --curva:cubic-bezier(.22,.61,.36,1);
   }
 
@@ -85,62 +89,39 @@
   button{font:inherit;}
   :focus-visible{outline:3px solid var(--verde); outline-offset:2px; border-radius:6px;}
 
-  /* ---------- CABEÇALHO (03, com gradiente sóbrio do 01) ---------- */
+  /* ---------- CABECALHO v3 (01+03): verde solido, lockup horizontal, filete de conferencia ---------- */
   header{
-    position:relative; overflow:hidden;
-    background:linear-gradient(165deg, var(--verde-900) 0%, var(--verde-escuro) 58%, var(--verde) 130%);
-    color:#fff; text-align:center;
-    padding:clamp(48px, 8vw, 84px) var(--s5) clamp(40px, 6vw, 64px);
+    background:var(--verde-900);
+    color:#fff;
+    padding:28px clamp(16px, 4vw, 40px) 26px;
+    border-bottom:3px solid var(--dourado-claro);
   }
-  header::before{
-    content:""; position:absolute; left:50%; top:-140px;
-    width:560px; height:560px; transform:translateX(-50%);
-    background:radial-gradient(circle, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 62%);
-    pointer-events:none;
-  }
-  header::after{
-    content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
-    background:rgba(255,255,255,.25);
-  }
-  header .escudo{
-    position:relative;
-    width:92px; height:92px; margin:0 auto;
-    display:flex; align-items:center; justify-content:center;
-    background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.28);
-    border-radius:28px;
-    box-shadow:0 10px 30px rgba(0,0,0,.18);
-  }
-  header .escudo svg{width:70px; height:70px; display:block;}
+  .masthead{max-width:var(--largura); margin:0 auto;}
+  .lockup{display:flex; align-items:center; gap:16px;}
+  header .escudo{flex:0 0 auto; width:56px; height:56px;}
+  header .escudo svg{width:56px; height:56px; display:block;}
   header h1{
-    position:relative;
     font-family:var(--fonte-titulo);
     font-size:var(--t-h1-site);
     font-weight:800; letter-spacing:.01em; line-height:1.05;
-    margin-top:var(--s5);
   }
-  header p{
-    position:relative;
-    font-size:19px; font-weight:500; line-height:1.4;
-    margin-top:var(--s2);
+  header .subtitulo{
+    font-size:13px; font-weight:600;
+    text-transform:uppercase; letter-spacing:.12em; line-height:1.5;
+    color:#cfe6da; margin-top:5px;
   }
   header .lema{
-    position:relative;
-    font-family:var(--fonte-titulo);
-    font-weight:700; font-size:20px; line-height:1.35;
-    margin-top:var(--s6);
-    background:rgba(255,255,255,.15);
-    border:1px solid rgba(255,255,255,.22);
-    display:inline-block; padding:10px 22px; border-radius:999px;
+    font-family:var(--fonte-serifa); font-style:italic; font-weight:400;
+    font-size:clamp(24px, 5vw, 32px); line-height:1.3;
+    margin-top:18px; color:#fff;
   }
-  header .stats{
-    position:relative;
-    display:flex; flex-wrap:wrap; justify-content:center;
-    gap:var(--s2) var(--s6);
-    margin-top:var(--s6);
-    font-size:15px; opacity:.95;
+  .contador-atlas{
+    margin-top:12px;
+    font-family:var(--fonte-mono); font-size:13px; letter-spacing:.06em;
+    text-transform:uppercase; color:#cfe6da; line-height:1.7;
   }
-  header .stats strong{font-size:19px; font-weight:800; margin-right:6px;}
+  .contador-atlas strong{color:#fff; font-weight:700;}
+  .contador-atlas .ponto{margin:0 8px; opacity:.6;}
 
   /* ---------- ESTRUTURA (03) ---------- */
   main{
@@ -168,24 +149,20 @@
 
   /* ---------- BUSCA FIXA (03 + tipografia 02) ---------- */
   .busca{
-    position:sticky; top:12px; z-index:10;
-    padding:var(--s2);
-    margin:0 calc(var(--s2) * -1);
-    background:rgba(244,247,245,.88);
-    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-    border-radius:calc(var(--raio) + 6px);
+    position:sticky; top:0; z-index:10;
+    padding:var(--s2) 0;
+    background:var(--fundo);
+    border-bottom:1px solid var(--linha-forte);
   }
   .busca input{
     width:100%;
     font-family:var(--fonte-texto);
-    font-size:19px; font-weight:500; line-height:1.4;
-    padding:17px 20px;
-    border:2px solid var(--borda); border-radius:var(--raio);
+    font-size:20px; font-weight:500; line-height:1.4;
+    padding:19px 20px;
+    border:2px solid var(--borda-forte); border-radius:var(--raio);
     background:var(--cartao);
-    box-shadow:0 6px 20px rgba(20,32,27,.08);
     outline:none; color:var(--texto);
   }
-  .busca input:focus{border-color:var(--verde); box-shadow:0 6px 20px rgba(11,110,79,.16);}
 
   /* ---------- CHIPS (03) ---------- */
   .chips{display:flex; flex-wrap:wrap; gap:var(--s2); margin:var(--s5) 0 var(--s1);}
@@ -231,7 +208,7 @@
   .card p{
     font-size:var(--t-corpo); font-weight:400; line-height:1.55;
     color:var(--suave-forte);
-    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
   }
   .vazio{
     grid-column:1 / -1; text-align:center; color:var(--suave-forte);
@@ -274,15 +251,14 @@
 
   /* ---------- RODAPÉ (03) ---------- */
   footer{
-    border-top:1px solid var(--borda);
-    background:#eef3f1;
-    text-align:center; color:var(--suave-forte);
+    background:var(--verde-950);
+    text-align:center; color:#cfe6da;
     font-size:16px; font-weight:400; line-height:1.6;
     padding:var(--s7) var(--s5) var(--s8);
     margin-top:var(--s5);
   }
   footer a{color:var(--verde-aaa); font-weight:600;}
-  footer strong{color:var(--texto); font-weight:700;}
+  footer strong{color:#fff; font-weight:700;}
 
   /* ============ RESPONSIVO (03) ============ */
   @media (min-width:641px){
@@ -293,13 +269,11 @@
     .chips{margin-top:var(--s6);}
   }
   @media (max-width:640px){
-    header{padding:44px var(--s4) 36px;}
-    header .escudo{width:76px; height:76px; border-radius:22px;}
-    header .escudo svg{width:56px; height:56px;}
-    header .stats{gap:var(--s1) var(--s4); font-size:14px;}
+    header{padding:22px var(--s4) 20px;}
+    header .escudo, header .escudo svg{width:48px; height:48px;}
     main{padding:var(--s5) var(--s4) var(--s7);}
     .emergencia{font-size:19px; padding:16px var(--s4);}
-    .busca{top:8px;}
+    .busca{top:0;}
     .busca input{font-size:17px; padding:15px 16px;}
     .chips{
       flex-wrap:nowrap; overflow-x:auto;
@@ -325,7 +299,7 @@
   .freq:hover{border-color:var(--verde);}
   .limpar{display:none; margin:10px 2px 0; background:none; border:none; color:var(--verde-aaa); font-size:15px; font-weight:700; cursor:pointer; padding:12px 4px; min-height:48px;}
   .limpar.visivel{display:inline-block;}
-  .card mark{background:#ffe58a; color:inherit; padding:0 2px; border-radius:3px;}
+  
   .vazio-util{grid-column:1/-1; background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:24px 20px; text-align:center;}
   .vazio-util h3{font-size:19px; color:var(--verde-escuro); margin-bottom:8px;}
   .vazio-util p{color:var(--suave-forte); font-size:16px; margin-bottom:14px;}
@@ -334,25 +308,22 @@
   .vazio-util .btn-emerg{background:var(--alerta); border:2px solid var(--alerta); color:#fff;}
   .vazio-util .btn-todos{background:var(--cartao); border:2px solid var(--verde); color:var(--verde-aaa);}
 
-  /* ============ CONFIANÇA (09) ============ */
-  .contador-atlas{position:relative; margin-top:16px; font-size:15px; opacity:.95;}
-  .contador-atlas strong{font-size:17px;}
-  .contador-atlas .ponto{margin:0 8px; opacity:.6;}
-  .fontes-oficiais{background:var(--cartao); border-bottom:1px solid var(--borda); padding:14px 20px; text-align:center;}
-  .fontes-oficiais .rotulo{display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--verde-escuro); margin-bottom:6px;}
-  .fontes-oficiais .nomes{font-size:15px; color:var(--texto); font-weight:600; line-height:1.7;}
-  .fontes-oficiais .nomes span{white-space:nowrap;}
-  .fontes-oficiais .nomes i{font-style:normal; color:var(--borda-forte); margin:0 6px;}
-  .selos{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0 2px;}
-  .selo{border:1.5px solid var(--verde); color:var(--verde-escuro); background:#eef6f2; padding:7px 13px; border-radius:999px; font-size:14px; font-weight:700;}
+  /* ============ CONFIANCA v3 (09): faixa unica de proveniencia ============ */
+  .faixa-proveniencia{border-bottom:1px solid var(--linha); background:var(--cartao);}
+  .faixa-proveniencia .interno{max-width:var(--largura); margin:0 auto; padding:14px clamp(16px, 4vw, 40px);}
+  .faixa-proveniencia .linha-meta{font-family:var(--fonte-mono); font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--suave-forte); line-height:1.8;}
+  .faixa-proveniencia .linha-meta strong{color:var(--texto);}
+  .faixa-proveniencia .nomes{font-size:15px; font-weight:600; color:var(--texto); line-height:1.7; margin-top:2px;}
+  .faixa-proveniencia .antiphishing{font-size:15px; color:var(--suave-forte); margin-top:6px; line-height:1.6;}
+  .faixa-proveniencia .antiphishing strong{color:var(--texto);}
   .autoria{max-width:var(--largura); margin:0 auto; padding:0 clamp(16px, 4vw, 40px) 26px;}
-  .autoria .caixa{background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:20px 22px;}
+  .autoria .caixa{border-top:2px solid var(--linha-forte); padding:22px 2px 4px;}
   .autoria h2{font-size:19px; color:var(--verde-escuro); margin-bottom:8px; font-family:var(--fonte-titulo);}
+  .autoria .folha-dados{font-family:var(--fonte-mono); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--suave-forte); line-height:1.8; margin-bottom:10px;}
   .autoria p{font-size:15.5px; margin-bottom:8px;}
   .autoria p:last-child{margin-bottom:0;}
   .autoria a{color:var(--verde-aaa); font-weight:600;}
-  .aviso-antiphishing{max-width:980px; margin:0 auto 18px; background:#fff8e5; border:1.5px solid #e3b505; border-radius:var(--raio); padding:14px 18px; font-size:15.5px; text-align:left;}
-  .aviso-antiphishing strong{color:#7a5b00;}
+  footer a{color:#8fe3bb;}
   footer .independencia{max-width:760px; margin:10px auto 0; font-size:13px;}
 
   /* ============ MODO EMERGÊNCIA — SOS (08) ============ */
@@ -431,13 +402,13 @@
   .grade .card:nth-child(4){animation-delay:.09s}
   .grade .card:nth-child(5){animation-delay:.12s}
   .grade .card:nth-child(6){animation-delay:.15s}
-  .grade .card:nth-child(7){animation-delay:.18s}
-  .grade .card:nth-child(8){animation-delay:.21s}
-  .grade .card:nth-child(9){animation-delay:.24s}
-  .grade .card:nth-child(10){animation-delay:.27s}
-  .grade .card:nth-child(11){animation-delay:.30s}
-  .grade .card:nth-child(12){animation-delay:.33s}
-  .grade .card:nth-child(n+13){animation-delay:.33s}
+
+
+
+
+
+
+  .grade .card:nth-child(n+7){animation-delay:.15s}
   .grade.sem-entrada .card{animation:none;}
   /* Bloco 4 — hover refinado do card (o foco visível fica com o bloco de acessibilidade, 05) */
   .card:hover{border-color:var(--verde);}
@@ -452,13 +423,13 @@
   .card:active, .chip:active, .voltar:active{transform:scale(.98);}
   .emergencia:active{transform:scale(.99);}
   .chip.ativo{box-shadow:0 2px 8px rgba(11,110,79,.25);}
-  .card:hover{transform:translateY(-2px); box-shadow:var(--sombra-alta);}
+  @media (hover:hover){ .card:hover{transform:translateY(-2px); box-shadow:var(--sombra-alta);} }
   /* Bloco 6 — busca e contagem */
   .busca input{
     transition:border-color var(--dur-rapida) var(--curva),
                box-shadow var(--dur-rapida) var(--curva);
   }
-  .busca input:focus{box-shadow:0 4px 16px rgba(11,110,79,.14);}
+  .busca input:focus{border-color:var(--verde-aaa);}
   @keyframes ea-trocar-texto{from{opacity:.35;} to{opacity:1;}}
   .contagem{animation:ea-trocar-texto var(--dur-rapida) var(--curva);}
   /* Bloco 7 — skeleton de carregamento */
@@ -482,14 +453,7 @@
     from{opacity:0; transform:scale(.92);}
     to{opacity:1; transform:scale(1);}
   }
-  @keyframes ea-escudo-respira{
-    from{transform:scale(1);}
-    to{transform:scale(1.03);}
-  }
-  header .escudo{
-    animation:ea-escudo-entra .45s var(--curva) backwards,
-              ea-escudo-respira 5s ease-in-out 1s infinite alternate;
-  }
+  header .escudo{animation:ea-escudo-entra .45s var(--curva) backwards;}
   @keyframes ea-sobe{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
   header h1{animation:ea-sobe .4s var(--curva) .08s backwards;}
   header .lema{animation:ea-sobe .4s var(--curva) .16s backwards;}
@@ -505,10 +469,11 @@
   header .lema{background:rgba(8,44,32,.45);}
   .chip.ativo{background:var(--verde-aaa); border-color:var(--verde-aaa);}
   .busca input::placeholder{color:var(--suave-forte); opacity:1;}
-  .rotulo-busca{display:block; font-size:17px; font-weight:700; margin:0 2px 8px; color:var(--verde-escuro);}
+    .rotulo-busca{display:block; font-size:21px; font-weight:700; margin:0 2px 10px; color:var(--texto); line-height:1.35;}
+  .rotulo-busca .micro{display:block; font-family:var(--fonte-mono); font-size:13px; font-weight:400; letter-spacing:.12em; text-transform:uppercase; color:var(--verde-escuro); margin-bottom:3px;}
   :focus{outline:none;}
-  :focus-visible{outline:3px solid var(--texto); outline-offset:2px; box-shadow:0 0 0 5px #ffffff;}
-  .busca input:focus{border-color:var(--verde-aaa); outline:3px solid var(--texto); outline-offset:2px; box-shadow:0 0 0 5px #ffffff;}
+  :focus-visible{outline:3px solid var(--texto); outline-offset:2px; box-shadow:0 0 0 5px var(--foco-halo);}
+  .busca input:focus{border-color:var(--verde-aaa); outline:3px solid var(--texto); outline-offset:2px; box-shadow:0 0 0 5px var(--foco-halo);}
   .pular{position:absolute; left:12px; top:-60px; z-index:50; background:var(--texto); color:#fff; padding:14px 20px; border-radius:0 0 12px 12px; font-size:16px; font-weight:700; transition:top .15s ease;}
   .pular:focus{top:0; color:#fff;}
   .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
@@ -518,45 +483,98 @@
   .card p{margin-bottom:12px;}
   .card-abrir::after{content:""; position:absolute; inset:0; border-radius:var(--raio);}
   .card:has(.card-abrir:hover){transform:translateY(-2px); box-shadow:var(--sombra-alta);}
-  .card:has(.card-abrir:focus-visible){outline:3px solid var(--texto); outline-offset:2px; box-shadow:0 0 0 5px #ffffff;}
+  .card:has(.card-abrir:focus-visible){outline:3px solid var(--texto); outline-offset:2px; box-shadow:0 0 0 5px var(--foco-halo);}
 
-  /* ============ MODO ESCURO (07) + variáveis novas dos docs 05/04/08/09 ============ */
+  /* ============ V3 — INTEGRACAO (03 grade/artigo, 04 busca, 08 SOS, 09 proveniencia) ============ */
+  /* Situacoes: lista-filete numerada, sem caixas (03+04) */
+  .situacoes h2, .frequentes h2{font-family:var(--fonte-mono); font-size:13px; font-weight:400; letter-spacing:.12em; text-transform:uppercase; color:var(--verde-escuro); margin-bottom:6px;}
+  .situacoes .grade-situacoes{grid-template-columns:1fr; gap:0; counter-reset:sit;}
+  @media (min-width:900px){ .situacoes .grade-situacoes{grid-template-columns:1fr 1fr; column-gap:44px;} }
+  .situacao{border:none; border-top:1px solid var(--linha); border-radius:0; background:transparent; padding:14px 10px; gap:12px;}
+  .situacao::before{counter-increment:sit; content:counter(sit,decimal-leading-zero); font-family:var(--fonte-mono); font-size:13px; color:var(--suave-forte);}
+  .situacao .sit-meta{margin-left:auto; font-family:var(--fonte-mono); font-size:12px; letter-spacing:.05em; color:var(--suave-forte); white-space:nowrap;}
+  .situacao.ativa{background:var(--verde-50); box-shadow:inset 4px 0 0 var(--dourado);}
+  /* Frequentes: linha de texto clicavel (04) */
+  .freq{border:none; background:none; border-radius:0; text-decoration:underline; text-underline-offset:3px; color:var(--verde-aaa); font-weight:600; font-size:16px; padding:12px 8px; min-height:48px;}
+  /* Chips viram abas com contagem (04) */
+  .chip{border-radius:var(--raio-sm);}
+  .chip .qtd{font-family:var(--fonte-mono); font-size:.82em; opacity:.75;}
+  /* Destaque de termo: verde do sistema + sublinhado (04) */
+  .card mark{background:var(--verde-100); color:inherit; padding:0 2px; border-radius:3px; border-bottom:2px solid var(--verde);}
+  /* Estado vazio: protocolo com filete dourado (04) */
+  .vazio-util{text-align:left; border:none; border-left:3px solid var(--dourado); border-radius:0; background:transparent; padding:8px 4px 8px 20px;}
+  .vazio-util .acoes{justify-content:flex-start;}
+  .vazio-util .acoes button{border-radius:var(--raio);}
+  /* Grade: divisores de categoria + destaque raro (03) */
+  .divisor-cat{grid-column:1/-1; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-top:2px solid var(--linha-forte); padding-top:14px; margin-top:8px;}
+  .divisor-cat .dc-nome{font-family:var(--fonte-titulo); font-weight:800; font-size:19px; color:var(--verde-escuro); text-transform:uppercase; letter-spacing:.04em;}
+  .divisor-cat .dc-meta{font-family:var(--fonte-mono); font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--suave-forte);}
+  .grade .divisor-cat:first-child{border-top:none; margin-top:0; padding-top:0;}
+  .card--destaque{border-top:3px solid var(--dourado);}
+  @media (min-width:1024px){ .card--destaque{grid-column:span 2;} .card--destaque p{-webkit-line-clamp:3;} }
+  /* Card: topo com numero do atlas + linha de fonte (03+09) */
+  .card-topo{display:flex; justify-content:space-between; align-items:baseline; gap:12px;}
+  .card-num{font-family:var(--fonte-mono); font-size:13px; color:var(--suave-forte); letter-spacing:.04em;}
+  .card-fonte{margin-top:auto; padding-top:12px; font-family:var(--fonte-mono); font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--suave-forte); line-height:1.6;}
+  .card-abrir{margin-top:6px;}
+  /* Artigo: documento numerado + proveniencia (03+09) */
+  .artigo{border-top:3px solid var(--dourado); counter-reset:secao;}
+  .artigo h3::before{counter-increment:secao; content:counter(secao,decimal-leading-zero) " · "; font-family:var(--fonte-mono); font-size:.72em; color:var(--suave-forte); letter-spacing:.05em;}
+  .proveniencia{margin-top:var(--s6);}
+  .proveniencia .prov-linha{font-size:15px; line-height:1.7; color:var(--suave-forte); border-left:3px solid var(--dourado); padding-left:12px;}
+  .proveniencia .prov-linha strong{color:var(--texto);}
+  /* Site verdadeiro: teste numerado (09) */
+  .site-verdadeiro{max-width:var(--largura); margin:0 auto; padding:0 clamp(16px, 4vw, 40px) 30px;}
+  .site-verdadeiro .folha{border-top:1px solid var(--linha); padding-top:22px;}
+  .site-verdadeiro h2{font-size:19px; color:var(--verde-escuro); font-family:var(--fonte-titulo); margin-bottom:10px;}
+  .site-verdadeiro ol{margin:0 0 0 22px;}
+  .site-verdadeiro li{margin-bottom:8px; font-size:16px; line-height:1.6;}
+  .site-verdadeiro code{font-family:var(--fonte-mono); font-size:.9em; background:var(--verde-50); padding:1px 6px; border-radius:6px; overflow-wrap:anywhere;}
+  /* SOS: botao fisico, progresso-instrumento, cartaz do 190 (08) */
+  .sos-cartao{border-radius:var(--raio-lg);}
+  .sos-btn-primario{min-height:72px; border-bottom:5px solid rgba(0,0,0,.25);}
+  .sos-btn-primario:active{transform:translateY(2px); border-bottom-width:2px;}
+  .sos-btn-190{font-size:30px; min-height:88px; border-radius:var(--raio-lg);}
+  .sos-progresso{height:10px; border-radius:2px;}
+  .sos-progresso i{border-radius:2px;}
+  #sosPassoNumero{font-size:17px; font-weight:800; color:var(--texto); font-family:var(--fonte-mono); letter-spacing:.03em;}
+
+  /* ============ MODO ESCURO v3 (07): escala tonal de 5 degraus, sem glow ============ */
   @media (prefers-color-scheme: dark){
     :root{
       color-scheme:dark;
+      --fundo:#0a120e;
+      --cartao:#141f19;
+      --elevada:#1c2b23;
+      --overlay:#25382e;
+      --texto:#eaf3ee;
+      --suave:#aec6b8;
+      --suave-forte:#c9dcd1;
+      --borda:#2c4536;
+      --borda-forte:#688c7a;
+      --linha:#22352b;
+      --linha-forte:#38503f;
       --verde:#3ecf8e;
       --verde-escuro:#8fe3bb;
       --verde-titulo:#8fe3bb;
-      --sobre-verde:#052e21;
-      --fundo:#0d1512;
-      --cartao:#182420;
-      --texto:#eaf3ee;
-      --suave:#a9bdb1;
-      --borda:#4a7263;
-      --alerta:#ce332b;
-      --alerta-fundo:#2a1210;
-      /* variáveis que nasceram depois do doc 07 (05) — equivalentes escuros */
-      --suave-forte:#c4d6cb;
-      --borda-forte:#7d9a8c;
       --verde-aaa:#3ecf8e;
+      --verde-100:#1d3329;
+      --verde-50:#12291f;
+      --sobre-verde:#052e21;
+      --dourado:#f3d98b;
+      --alerta:#ce332b;
+      --alerta-fundo:#2e1512;
+      --foco-halo:#0a120e;
+      --sombra-card:0 1px 2px rgba(0,0,0,.35);
+      --sombra-alta:0 2px 10px rgba(0,0,0,.45);
     }
-    header{background:linear-gradient(135deg,#06231a,#0b4a35);}
-    .busca{background:rgba(13,21,18,.88);}
-    .busca input{box-shadow:0 4px 16px rgba(0,0,0,.45);}
-    .card:hover{box-shadow:0 8px 22px rgba(0,0,0,.5); background:#1e2c26;}
     .emergencia{box-shadow:0 4px 18px rgba(206,51,43,.35);}
-    .busca input::placeholder{color:var(--suave); opacity:1;}
     .chip.ativo{color:var(--sobre-verde);}
     ::selection{background:#0b6e4f; color:#fff;}
-    footer{background:#101a15;}
-    /* componentes novos (04/08/09) em fundo escuro */
-    .situacao.ativa{background:#1e2c26;}
-    .card mark{color:#14201b;}
-    .selo{background:rgba(62,207,142,.12);}
-    .sos-final .sos-destaque{background:#1e2c26;}
-    .barra-sos{background:rgba(13,21,18,.96);}
-    .aviso-antiphishing{background:#33270a; border-color:#e3b505; color:#f3e5c0;}
-    .aviso-antiphishing strong{color:#f3d98b;}
+    .situacao.ativa{background:var(--elevada);}
+    .sos-final .sos-destaque{background:var(--elevada);}
+    .barra-sos{background:var(--cartao); border-top-color:var(--borda-forte);}
+    .faixa-proveniencia{border-bottom-color:var(--linha);}
   }
 
   /* ============ MOTION: reduced motion — SEMPRE o último bloco do <style> (06, bloco 9) ============ */
@@ -575,44 +593,41 @@
 <body>
 <a class="pular" href="#campoBusca">Pular para a busca de golpes</a>
 <header>
-  <div class="escudo" aria-hidden="true">
-    <svg width="76" height="76" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
-      <path d="M48 5 79 15.5V45c0 20.5-12.5 34.5-31 45C29.5 79.5 17 65.5 17 45V15.5Z" fill="#ffffff"/>
-      <path d="M48 13.2 71 20.9V45c0 17-10.4 28.7-23 37.3C35.4 73.7 25 62 25 45V20.9Z" fill="none" stroke="#c08a00" stroke-width="2.4"/>
-      <path d="M34.5 47.5 44.5 57.5 62.5 38" fill="none" stroke="#0b6e4f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </div>
-  <h1>ESCUDO ABERTO</h1>
-  <p>Atlas Aberto de Golpes do Brasil</p>
-  <div class="lema">Antes de pagar, consulta o Escudo.</div>
-  <div class="contador-atlas">
-    <strong><span id="contadorAtlas">90</span> golpes catalogados</strong><span class="ponto">·</span><span id="contadorCategorias">7</span> categorias<span class="ponto">·</span>atualizado em 30 de dezembro de 2026
-  </div>
-  <div class="stats">
-    <span><strong>90</strong>golpes mapeados</span>
-    <span><strong>7</strong>categorias</span>
-    <span><strong>100%</strong>fontes oficiais</span>
+  <div class="masthead">
+    <div class="lockup">
+      <div class="escudo" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+          <path d="M48 5 79 15.5V45c0 20.5-12.5 34.5-31 45C29.5 79.5 17 65.5 17 45V15.5Z" fill="#ffffff"/>
+          <path d="M48 13.2 71 20.9V45c0 17-10.4 28.7-23 37.3C35.4 73.7 25 62 25 45V20.9Z" fill="none" stroke="#f3d98b" stroke-width="3"/>
+          <path d="M34.5 47.5 44.5 57.5 62.5 38" fill="none" stroke="#0b6e4f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ESCUDO ABERTO</h1>
+        <p class="subtitulo">Atlas Aberto de Golpes do Brasil</p>
+      </div>
+    </div>
+    <div class="lema">Antes de pagar, consulta o Escudo.</div>
+    <div class="contador-atlas">
+      <strong><span id="contadorAtlas">90</span> golpes catalogados</strong><span class="ponto">·</span><span id="contadorCategorias">7</span> categorias<span class="ponto">·</span>atualizado em 30 de dezembro de 2026
+    </div>
   </div>
 </header>
 
-<div class="fontes-oficiais">
-  <span class="rotulo">Cada golpe é descrito a partir de alertas e orientações publicados por</span>
-  <div class="nomes">
-    <span>Banco Central</span><i>·</i><span>Febraban</span><i>·</i><span>Polícia Federal</span><i>·</i><span>Receita Federal</span><i>·</i><span>INSS</span><i>·</i><span>CVM</span><i>·</i><span>Procons</span><i>·</i><span>gov.br</span>
+<div class="faixa-proveniencia">
+  <div class="interno">
+    <div class="linha-meta"><strong>Registro do atlas</strong> · 90 cards · 7 categorias · fontes oficiais · atualizado em 30/12/2026</div>
+    <div class="nomes">Cada golpe é descrito a partir de alertas e orientações de: Banco Central · Febraban · Polícia Federal · Receita Federal · INSS · CVM · Procons · gov.br</div>
+    <p class="antiphishing"><strong>Este site só lê:</strong> nunca pede senha, código, CPF, número de cartão ou Pix. Se pedirem qualquer coisa em nome do Escudo, é golpe.</p>
   </div>
+</div>
 </div>
 
 <main>
   <div id="lista">
-    <button class="emergencia" id="btnEmergencia" type="button"><span aria-hidden="true">🚨 </span>Caí num golpe agora<small>Toque aqui: a gente resolve junto, um passo de cada vez</small></button>
-    <label class="rotulo-busca" for="campoBusca">Qual golpe você quer consultar?</label>
-    <div class="busca"><input id="campoBusca" type="search" placeholder="Ex.: pix, boleto, whatsapp, inss..." aria-label="Buscar golpe"></div>
-    <div class="selos">
-      <span class="selo">100% gratuito</span>
-      <span class="selo">Sem cadastro</span>
-      <span class="selo">Não pedimos nenhum dado seu</span>
-      <span class="selo">Conteúdo aberto — pode copiar e compartilhar</span>
-    </div>
+    <button class="emergencia" id="btnEmergencia" type="button">Caí num golpe agora<small>Toque aqui: a gente resolve junto, um passo de cada vez</small></button>
+    <label class="rotulo-busca" for="campoBusca"><span class="micro">Consulta ao atlas</span>O que aconteceu com você?</label>
+    <div class="busca"><input id="campoBusca" type="search" placeholder="Ex.: ligaram do banco, clonaram meu zap, pix errado..." aria-label="Buscar golpe"></div>
     <section class="situacoes" id="situacoes">
       <h2>Ou toque na sua situação:</h2>
       <div class="grade-situacoes" id="gradeSituacoes"></div>
@@ -677,7 +692,7 @@
         <div class="sos-cartao">
           <h1 tabindex="-1">Ligue para a polícia agora</h1>
           <p>Se você ou sua família estão em perigo ou sendo ameaçados, isso vem antes de qualquer dinheiro.</p>
-          <a class="sos-btn sos-btn-190" href="tel:190">📞 Ligar 190</a>
+          <a class="sos-btn sos-btn-190" href="tel:190">Ligar 190</a>
           <p class="sos-suave">A ligação é gratuita e funciona em todo o Brasil.</p>
           <button class="sos-btn sos-btn-secundario" id="sosPerigoPassou" type="button">A ameaça passou — continuar aqui</button>
           <button class="sos-link" id="sosPerigoVoltar" type="button">← Voltar</button>
@@ -710,7 +725,7 @@
       </section>
 
       <div class="sos-rodape">
-        <a href="tel:190">📞 Ligar 190</a>
+        <a href="tel:190">Ligar 190</a>
         <button id="sosRodapeTexto" type="button">Ver tudo em texto</button>
         <button id="sosSair" type="button">Sair da emergência</button>
       </div>
@@ -755,18 +770,26 @@ Protocolos completos por tipo de golpe: veja os cards em [`golpes/`](../golpes/)
 <section class="autoria">
   <div class="caixa">
     <h2>Quem fez o Escudo Aberto</h2>
+    <p class="folha-dados">Autor: Miguel Lopes · Projeto independente, sem fins lucrativos · Conteúdo CC BY-SA 4.0 · Código MIT</p>
     <p>O Escudo Aberto é um projeto brasileiro, independente e sem fins lucrativos, criado por <strong>Miguel Lopes</strong> para juntar num lugar só o que os órgãos oficiais já publicam sobre golpes — em linguagem que qualquer pessoa entende.</p>
     <p>Tudo aqui é <strong>aberto</strong>: os 90 cards, as fontes de cada um e o histórico de cada mudança estão públicos no GitHub, para qualquer pessoa conferir, copiar e corrigir. Se um card estiver errado, o erro pode ser apontado lá — e a correção fica visível para todos.</p>
     <p><a href="https://github.com/miguellopesmal767-coder/escudo-aberto">Ver o projeto completo no GitHub →</a></p>
   </div>
 </section>
 
-<footer>
-  <div class="aviso-antiphishing">
-    <strong>🔒 Como saber que este é o site verdadeiro:</strong>
-    o Escudo Aberto <strong>nunca</strong> pede senha, código de verificação, CPF, número de cartão nem Pix — nem aqui, nem por WhatsApp, nem por e-mail.
-    Se alguém pedir qualquer dessas coisas dizendo ser do Escudo, <strong>é golpe</strong>. Este site só lê: não tem login, não tem pagamento, não tem formulário.
+<section class="site-verdadeiro">
+  <div class="folha">
+    <h2>Como saber que este é o site verdadeiro</h2>
+    <ol>
+      <li>Confira o endereço: é <code>miguellopesmal767-coder.github.io/escudo-aberto</code> — qualquer letra diferente é outro site.</li>
+      <li>Este site só lê: não tem login, pagamento nem formulário, e nunca pede senha, código, CPF, número de cartão ou Pix.</li>
+      <li>Cada card mostra a fonte oficial e a data em que foi verificado — confira na hora de ler.</li>
+      <li>O histórico de cada mudança está aberto no GitHub, para qualquer pessoa conferir.</li>
+    </ol>
   </div>
+</section>
+
+<footer>
   Conteúdo aberto e gratuito, com fontes oficiais (Banco Central, Febraban, Polícia Federal, Procons, Receita, INSS, CVM).<br>
   Projeto no GitHub: <a href="https://github.com/miguellopesmal767-coder/escudo-aberto">github.com/miguellopesmal767-coder/escudo-aberto</a><br>
   Em emergência, ligue <strong>190</strong>. Este site não substitui o seu banco nem a polícia.
@@ -776,8 +799,8 @@ Protocolos completos por tipo de golpe: veja os cards em [`golpes/`](../golpes/)
 </footer>
 
 <div class="barra-sos" id="barraSos">
-  <a class="ligar190" href="tel:190">📞 190</a>
-  <button class="abrir-sos" id="btnEmergenciaFixo" type="button"><span aria-hidden="true">🚨 </span>Caí num golpe — preciso de ajuda</button>
+  <a class="ligar190" href="tel:190">190</a>
+  <button class="abrir-sos" id="btnEmergenciaFixo" type="button">Caí num golpe — preciso de ajuda</button>
 </div>
 
 <script>
@@ -786,7 +809,7 @@ const REPO = "https://github.com/miguellopesmal767-coder/escudo-aberto/blob/main
 const CATEGORIAS = {financeiros:"Financeiros", mensagens:"Mensagens e redes",
   governo:"Governo", servicos:"Serviços", compras:"Compras",
   rua:"Rua e presencial", investimentos:"Investimentos"};
-const CARDS = [{"t":"Cashback falso","c":"compras","f":"Um aplicativo ou site promete cashback alto por compras e tarefas, mostra um \"saldo\" crescendo na tela — mas, para sacar, exige que você deposite mais dinheiro. O saque nunca acontece.","n":"golpe do cashback, aplicativo de cashback falso, plataforma de recompensas falsa","a":"golpes/compras/golpe-do-cashback-falso.md"},{"t":"Falsa passagem e pacote de viagem","c":"compras","f":"Uma \"agência\" ou site anuncia passagem e pacote de viagem muito abaixo do preço normal, recebe o pagamento — e some, ou entrega uma reserva que é cancelada antes do embarque.","n":"golpe da agência de viagem falsa, passagem aérea falsa, pacote de viagem falso","a":"golpes/compras/falsa-passagem-e-pacote-de-viagem.md"},{"t":"Falsa recarga e gift card com desconto","c":"compras","f":"Um site ou perfil vende recarga de celular, gift cards e créditos de jogos com desconto grande demais; você paga e recebe um código inválido, já usado — ou não recebe nada.","n":"gift card barato falso, recarga com bônus falso, crédito de jogo com desconto","a":"golpes/compras/falsa-recarga-e-gift-card.md"},{"t":"Falsa venda de veículo","c":"compras","f":"Um anúncio de carro ou moto muito abaixo da tabela pede um sinal para \"segurar\" o veículo ou cobra taxas inventadas de transferência — e a vítima nunca vê o veículo, que nem era do anunciante.","n":"golpe do carro barato, anúncio falso de veículo, golpe do sinal do carro","a":"golpes/compras/falsa-venda-de-veiculo.md"},{"t":"Falsa venda em grupo de compras e importados","c":"compras","f":"Um grupo de mensagens cheio de \"ofertas imperdíveis\" tem um administrador que recebe os pagamentos por Pix e some — ou entrega um produto falso, usado ou totalmente diferente do anunciado.","n":"grupo de ofertas falso, grupo de importados, administrador de grupo que some","a":"golpes/compras/falsa-venda-em-grupo-de-compras.md"},{"t":"Falso aluguel de temporada","c":"compras","f":"Um anúncio lindo de casa ou apartamento para as férias, com fotos roubadas de um imóvel de verdade e preço abaixo do normal, pede um sinal para \"garantir a reserva\" — e o anunciante some com o dinheiro.","n":"golpe da casa de temporada, anúncio falso de imóvel para férias, aluguel falso de praia","a":"golpes/compras/falso-aluguel-de-temporada.md"},{"t":"Falso consórcio","c":"compras","f":"Um falso vendedor oferece consórcio \"já contemplado\" ou com contemplação garantida em poucos meses, cobra uma taxa de adesão alta — e a contemplação não existe, porque consórcio de verdade não promete data para ninguém.","n":"golpe do consórcio contemplado, cota contemplada falsa, consórcio com contemplação garantida","a":"golpes/compras/falso-consorcio.md"},{"t":"Falso ingresso","c":"compras","f":"Ingressos para shows, jogos e eventos vendidos fora dos canais oficiais — em redes sociais, grupos ou sites desconhecidos — que são falsos, duplicados ou simplesmente não existem. Você só descobre na porta.","n":"golpe do ingresso, ingresso falso de show, ingresso duplicado","a":"golpes/compras/falso-ingresso.md"},{"t":"Falso leilão online","c":"compras","f":"Um site que imita um leilão de verdade — inclusive usando nome e aparência de órgão público ou de leiloeiro conhecido — anuncia veículos e bens muito baratos, cobra cadastro e \"taxa de arremate\" e some com o dinheiro.","n":"golpe do leilão, site de leilão falso, leilão falso de veículos","a":"golpes/compras/falso-leilao-online.md"},{"t":"Falso marketplace de pets e filhotes","c":"compras","f":"Um anúncio vende o filhote dos sonhos por preço baixo, com fotos roubadas de criadores de verdade; depois do pagamento, surgem taxas inventadas de transporte e vacina — e o animal nunca chega, porque nunca existiu.","n":"golpe do filhote online, venda falsa de pet, taxa de transporte do filhote","a":"golpes/compras/falso-marketplace-de-pets.md"},{"t":"Falso presente com taxa na maquininha","c":"compras","f":"Um entregador aparece com um \"presente\" que você não esperava e cobra uma pequena \"taxa de entrega\" só no cartão — numa maquininha adulterada, que debita um valor muito maior do que o mostrado.","n":"golpe do presente, golpe do brinde, golpe da taxa de entrega do presente","a":"golpes/compras/falso-presente-com-taxa.md"},{"t":"Falso produto de saúde \"milagroso\"","c":"compras","f":"Um anúncio vende medicamento ou produto de saúde famoso como se fosse a solução milagrosa — pede Pix adiantado e entrega produto falso, adulterado ou nada. Além do dinheiro, você arrisca a sua saúde.","n":"golpe do emagrecedor, remédio falso vendido online, produto de saúde falso","a":"golpes/compras/falso-produto-de-saude.md"},{"t":"Golpe da assinatura escondida","c":"compras","f":"Você aceita uma \"amostra grátis\" ou um teste pagando só o frete — e, sem perceber, entra numa assinatura cara que desconta todo mês, com o cancelamento escondido de propósito.","n":"amostra grátis que vira assinatura, teste gratuito cobrado, assinatura recorrente escondida","a":"golpes/compras/golpe-da-assinatura-escondida.md"},{"t":"Golpe do sinal para reserva","c":"compras","f":"Em qualquer compra — carro, imóvel, serviço, festa — o \"vendedor\" pressiona você a pagar um sinal imediato por Pix \"para não perder a oportunidade\"; pago o sinal, ele some, e a oportunidade nunca existiu.","n":"golpe da entrada para segurar, sinal urgente por Pix, reserva falsa","a":"golpes/compras/golpe-do-sinal-para-reserva.md"},{"t":"Loja virtual falsa","c":"compras","f":"Um site que imita uma loja conhecida — ou uma loja que nem existe — anuncia produtos com preço muito abaixo do mercado, recebe por Pix ou boleto e nunca entrega nada.","n":"site falso de compras, loja que não existe, site clonado de loja","a":"golpes/compras/loja-virtual-falsa.md"},{"t":"Aluguel de conta (virar laranja)","c":"financeiros","f":"Alguém oferece pagar uma \"comissão\" para você **emprestar sua conta bancária** — receber dinheiro nela e repassar para outra pessoa. Esse dinheiro é de golpe e de crime, e quem responde por ele é **você**: sua conta vira conta de laranja.","n":"golpe do aluguel de conta, conta laranja, emprestar a conta por comissão","a":"golpes/financeiros/aluguel-de-conta-laranja.md"},{"t":"Boleto falso","c":"financeiros","f":"Você recebe um boleto que parece o de uma conta, compra ou serviço verdadeiro — mas o código de barras direciona o pagamento para a conta do criminoso.","n":"boleto fraudado, boleto adulterado, falso boleto de cobrança","a":"golpes/financeiros/boleto-falso.md"},{"t":"Comprovante de Pix falso ou agendado","c":"financeiros","f":"O \"comprador\" mostra ou manda a foto de um comprovante de Pix — falso, editado ou de um Pix apenas **agendado** (que nunca é pago) — e leva o produto sem ter pago nada.","n":"golpe do comprovante falso, golpe do Pix agendado, falso comprovante de pagamento","a":"golpes/financeiros/comprovante-de-pix-falso-ou-agendado.md"},{"t":"Falsa central telefônica","c":"financeiros","f":"Um criminoso liga (ou manda SMS) fingindo ser a central do seu banco, diz que há um problema urgente na sua conta e te conduz a entregar senhas, códigos ou a fazer um Pix — para a conta dele.","n":"falsa central de atendimento, golpe do 0800 falso, call phishing","a":"golpes/financeiros/falsa-central-telefonica.md"},{"t":"Falsa renegociação de dívida","c":"financeiros","f":"Uma mensagem oferece quitar sua dívida com um desconto enorme e \"limpar seu nome\" — mas o boleto ou o Pix do \"acordo\" vai para a conta do criminoso, e sua dívida de verdade continua existindo.","n":"golpe do limpa-nome falso, falsa quitação de dívida, falso acordo de renegociação","a":"golpes/financeiros/falsa-renegociacao-de-divida.md"},{"t":"Falso empréstimo com taxa antecipada","c":"financeiros","f":"Uma \"empresa\" oferece empréstimo fácil e rápido, até para quem está negativado, mas exige o pagamento **antecipado** de uma \"taxa\", \"seguro\" ou \"custas\" — você paga e o empréstimo nunca chega.","n":"golpe do empréstimo fácil, golpe da taxa antecipada, falso crédito aprovado","a":"golpes/financeiros/falso-emprestimo-taxa-antecipada.md"},{"t":"Falso estorno de compra","c":"financeiros","f":"Alguém liga ou manda mensagem dizendo ser da loja ou do banco, afirma que uma compra sua será estornada (devolvida) e pede dados do cartão, um código ou um Pix de \"confirmação\" — e é aí que o dinheiro sai de você, em vez de voltar.","n":"golpe do estorno, falsa devolução, estorno que pede confirmação","a":"golpes/financeiros/falso-estorno.md"},{"t":"Falso suporte técnico e acesso remoto","c":"financeiros","f":"Alguém fingindo ser do banco ou do \"suporte\" manda você instalar um aplicativo de **acesso remoto** e, com o controle do seu celular ou computador, faz Pix e transferências da sua conta bem na sua frente — é o chamado golpe da **\"mão fantasma\"**.","n":"golpe da mão fantasma, golpe do acesso remoto, falso suporte do banco","a":"golpes/financeiros/falso-suporte-tecnico-acesso-remoto.md"},{"t":"Maquininha com visor quebrado","c":"financeiros","f":"Na hora de pagar com cartão, a maquininha está com o visor quebrado, apagado ou escondido — você não vê o valor, e o criminoso cobra **muito mais** do que o combinado.","n":"golpe da maquininha, golpe do visor danificado, golpe do entregador com maquininha","a":"golpes/financeiros/maquininha-com-visor-quebrado.md"},{"t":"Phishing — link falso de banco","c":"financeiros","f":"Você recebe uma mensagem com um link para uma página **falsa**, igualzinha à do seu banco; ao digitar senha e dados lá, você entrega tudo direto para o criminoso.","n":"phishing bancário, link falso por SMS, página falsa do banco, smishing","a":"golpes/financeiros/phishing-link-falso-de-banco.md"},{"t":"Pix \"errado\" e devolução para outra conta","c":"financeiros","f":"Um Pix cai na sua conta, alguém diz que mandou por engano e pede que você devolva o dinheiro para **outra chave ou outra conta** — e é aí que mora o golpe: o Pix original veio de uma conta roubada ou clonada, e você acaba perdendo o seu próprio dinheiro.","n":"golpe do Pix errado, golpe da devolução do Pix, falso Pix por engano","a":"golpes/financeiros/pix-errado-e-devolucao.md"},{"t":"Troca de cartão","c":"financeiros","f":"Durante um pagamento, o falso vendedor ou entregador observa você digitar a senha e, na hora de devolver o cartão, entrega **outro cartão parecido** no lugar — ficando com o seu cartão **e** a sua senha para gastar tudo.","n":"golpe da troca do cartão, cartão trocado na maquininha, golpe do falso vendedor","a":"golpes/financeiros/troca-de-cartao.md"},{"t":"Falsa dívida ativa","c":"governo","f":"Você recebe uma cobrança de \"dívida ativa\" ou de protesto com boleto ou Pix e ameaça de bloqueio do CPF ou da conta — mas a cobrança é falsa, e o dinheiro vai para o criminoso.","n":"falsa cobrança de dívida ativa, falso protesto, boleto falso da Procuradoria","a":"golpes/governo/falsa-divida-ativa.md"},{"t":"Falsa intimação judicial","c":"governo","f":"Um falso \"oficial de justiça\" ou \"funcionário do tribunal\" entra em contato por WhatsApp ou telefone dizendo que você será bloqueado ou penhorado — e cobra uma taxa por Pix para \"evitar\" isso, ou pede seus dados.","n":"falso oficial de justiça, falsa cobrança de tribunal, golpe da penhora por WhatsApp","a":"golpes/governo/falsa-intimacao-judicial.md"},{"t":"Falsa restituição de Imposto de Renda","c":"governo","f":"Uma mensagem avisa que sua restituição do Imposto de Renda está \"disponível\" ou \"bloqueada\" e manda um link para confirmar dados ou pagar uma taxa — o link é uma página falsa da Receita, feita para roubar seus dados ou seu dinheiro.","n":"golpe da restituição do IR, restituição disponível falsa, página falsa da Receita","a":"golpes/governo/falsa-restituicao-de-imposto-de-renda.md"},{"t":"Falsa taxa dos Correios","c":"governo","f":"Uma mensagem diz que sua encomenda está \"retida\" ou \"aguardando taxa\" e pede um pagamento rápido por link para liberar a entrega — a página imita os Correios, mas a taxa é falsa.","n":"encomenda retida falsa, taxa de liberação dos Correios, taxa de entrega falsa","a":"golpes/governo/falsa-taxa-dos-correios.md"},{"t":"Falso CPF irregular","c":"governo","f":"Você recebe um aviso de que seu CPF está \"irregular\" ou \"suspenso\" e um link para \"regularizar\" pagando uma taxa — mas o site é falso: a situação do CPF se consulta **de graça** no site verdadeiro da Receita Federal.","n":"falso CPF suspenso, falsa regularização de CPF, golpe do CPF irregular","a":"golpes/governo/falso-cpf-irregular.md"},{"t":"Falso CadÚnico e Bolsa Família","c":"governo","f":"Alguém cobra para fazer ou atualizar seu Cadastro Único, manda um link ou aplicativo falso do Bolsa Família, ou promete \"liberar\" o benefício — mas cadastro de verdade é gratuito, é feito no CRAS da sua cidade, e nenhum benefício é liberado por mensagem.","n":"golpe do Bolsa Família, falso cadastro do CadÚnico, intermediário do benefício","a":"golpes/governo/falso-cadunico-e-bolsa-familia.md"},{"t":"Falso DAS e golpe do MEI","c":"governo","f":"O MEI recebe por e-mail ou WhatsApp um boleto ou Pix falso do DAS (a guia mensal do MEI), ou encontra um site que cobra para abrir/regularizar o MEI — mas o DAS verdadeiro só se gera no gov.br, e abrir MEI é gratuito.","n":"boleto falso do DAS, falso site do MEI, cobrança falsa para abrir MEI","a":"golpes/governo/falso-das-e-mei.md"},{"t":"Falso Detran — multa, licenciamento e CNH","c":"governo","f":"Chega uma notificação de multa, de licenciamento vencido ou de \"CNH suspensa por pontos\" com um link ou boleto para pagar na hora — é falsa, e o pagamento vai para o criminoso.","n":"multa falsa por mensagem, CNH suspensa falsa, licenciamento falso","a":"golpes/governo/falso-detran-multa-e-cnh.md"},{"t":"Falso FGTS — saque e saque-aniversário","c":"governo","f":"Um site, anúncio ou mensagem promete consultar ou liberar seu FGTS (ou o saque-aniversário) rapidinho — mas é falso: rouba sua senha, seus dados ou cobra uma \"taxa\" por um serviço que é gratuito e só existe nos canais da Caixa.","n":"golpe do FGTS, site falso do FGTS, liberação falsa do saque-aniversário","a":"golpes/governo/falso-fgts-saque.md"},{"t":"Falso INSS — benefício bloqueado","c":"governo","f":"Alguém liga ou manda mensagem dizendo ser do INSS e avisa que seu benefício será bloqueado se você não fizer \"prova de vida\" ou \"recadastramento\" urgente por um link ou telefone — é golpe para roubar seus dados ou seu dinheiro.","n":"golpe da prova de vida falsa, recadastramento falso do INSS, falso servidor do INSS","a":"golpes/governo/falso-inss-beneficio-bloqueado.md"},{"t":"Falso IPVA e licenciamento estadual","c":"governo","f":"Você recebe uma cobrança de IPVA ou licenciamento com desconto grande para pagar por Pix ou boleto — mas o dinheiro vai para o criminoso, e o imposto de verdade continua sem pagar.","n":"boleto falso de IPVA, desconto falso de IPVA, falso licenciamento de veículo","a":"golpes/governo/falso-ipva-e-licenciamento-estadual.md"},{"t":"Falso alvará e taxa de prefeitura","c":"governo","f":"Sua empresa recebe um boleto ou e-mail cobrando \"taxa de alvará\" ou \"taxa de fiscalização\" da prefeitura — mas a cobrança é falsa, e quem recebe é o criminoso.","n":"falsa taxa de fiscalização, falso boleto de alvará, falsa cobrança municipal para empresas","a":"golpes/governo/falso-alvara-e-taxa-de-prefeitura.md"},{"t":"Falso atendimento gov.br","c":"governo","f":"Um site, aplicativo ou \"suporte\" falso imita o gov.br e rouba sua senha da conta gov.br — a conta que abre a porta de quase todos os serviços do governo no seu nome.","n":"site falso do gov.br, falso suporte gov.br, roubo da conta gov.br","a":"golpes/governo/falso-atendimento-govbr.md"},{"t":"Falso concurso público","c":"governo","f":"Um site ou anúncio divulga um concurso que não existe (ou copia um verdadeiro) e cobra a \"taxa de inscrição\" para a conta do criminoso — ou vende uma apostila \"oficial\" de um órgão que não vende apostila nenhuma.","n":"concurso falso, edital falso, apostila oficial falsa","a":"golpes/governo/falso-concurso-publico.md"},{"t":"Falso consignado do INSS","c":"governo","f":"Um empréstimo consignado ou cartão de benefício aparece descontando do seu pagamento do INSS sem você ter pedido — ou um falso correspondente te convence a fazer uma \"portabilidade\" e desvia o dinheiro que deveria cair na sua conta.","n":"consignado sem autorização, portabilidade falsa do INSS, empréstimo de aposentado sem pedido","a":"golpes/governo/falso-consignado-inss.md"},{"t":"Falso imposto de importação","c":"governo","f":"Chega uma mensagem dizendo que sua encomenda internacional foi taxada e que você precisa pagar o \"imposto\" por um link ou Pix — mas a cobrança é falsa e o dinheiro vai para o criminoso.","n":"taxa de importação falsa, imposto da encomenda internacional, taxa alfandegária falsa","a":"golpes/governo/falso-imposto-de-importacao.md"},{"t":"Falso precatório","c":"governo","f":"Um \"advogado\" ou \"servidor\" avisa que você tem um precatório (dinheiro de processo ganho contra o governo) pronto para receber — mas, antes, pede um depósito de \"custas\" ou \"imposto\" para liberar. É golpe: tribunal nenhum pede depósito para liberar precatório.","n":"golpe do precatório, liberação falsa de processo, falso advogado de precatório","a":"golpes/governo/falso-precatorio.md"},{"t":"Falso programa habitacional","c":"governo","f":"Um site, anúncio ou \"intermediário\" cobra taxa para cadastrar você no Minha Casa Minha Vida ou em programa de moradia do governo — mas o cadastro verdadeiro é **gratuito**, e o dinheiro da taxa some com o criminoso.","n":"cadastro pago do Minha Casa Minha Vida, falso cadastro de moradia, golpe da casa própria","a":"golpes/governo/falso-programa-habitacional.md"},{"t":"Falso recadastramento de aposentado","c":"governo","f":"Alguém liga ou manda mensagem dizendo que você precisa fazer um \"recadastramento urgente\" do benefício, coleta seus dados e uma selfie — e usa isso para abrir contas e fazer empréstimos no seu nome.","n":"falso recadastramento do INSS, falsa atualização cadastral de aposentado, golpe da selfie do aposentado","a":"golpes/governo/falso-recadastramento-de-aposentado.md"},{"t":"Falso título de eleitor","c":"governo","f":"Você recebe uma mensagem dizendo que tem multa eleitoral, que seu título foi cancelado ou que precisa \"regularizar\" pagando uma taxa — mas é um site ou Pix falso criado para roubar seu dinheiro e seus dados.","n":"falsa multa eleitoral, falso cancelamento de título, falsa regularização eleitoral","a":"golpes/governo/falso-titulo-de-eleitor.md"},{"t":"Falsa corretora de forex e ações internacionais","c":"investimentos","f":"Um site com cara de corretora estrangeira, um cadastro facílimo e um \"gerente de conta\" atencioso convencem você a depositar cada vez mais — na tela o saldo cresce, mas o saque nunca é liberado, porque a corretora não existe.","n":"falsa corretora internacional, golpe do gerente de conta, plataforma falsa de forex","a":"golpes/investimentos/falsa-corretora-e-forex.md"},{"t":"Falso assessor e deepfake de famoso","c":"investimentos","f":"Golpistas criam perfis falsos de assessores e influenciadores de finanças — ou anúncios com **vídeos falsos gerados por inteligência artificial** (deepfake) de famosos recomendando um investimento — para levar você a depositar em plataformas falsas ou fazer Pix para contas deles.","n":"perfil falso de influenciador de finanças, anúncio com vídeo falso de famoso, falso especialista de investimentos","a":"golpes/investimentos/falso-assessor-e-deepfake-de-famoso.md"},{"t":"Falso day trade e mentoria de renda garantida","c":"investimentos","f":"Um \"mentor\" que exibe carros, viagens e prints de lucros vende a promessa de renda garantida com day trade — você paga o curso, segue as orientações (ou o \"robô\" indicado) e perde o dinheiro; no fim, a culpa é jogada em você.","n":"golpe do mentor de day trade, curso de renda garantida, robô trader milagroso","a":"golpes/investimentos/falso-day-trade-e-mentoria.md"},{"t":"Falso fundo e clube de investimento","c":"investimentos","f":"Um \"fundo\" ou clube fechado, divulgado por conhecidos e redes sociais, promete rendimento alto todo mês e mostra extratos impecáveis — mas não tem registro na CVM, e o resgate é adiado até o esquema travar e o dinheiro sumir.","n":"fundo fechado falso, clube de investimento de conhecidos, rentabilidade mensal garantida","a":"golpes/investimentos/falso-fundo-e-clube-de-investimento.md"},{"t":"Falso robô de investimento e de apostas","c":"investimentos","f":"Um \"robô\" vendido como capaz de operar no mercado — ou de acertar apostas — automaticamente e **com lucro garantido**: ou o robô não existe, ou ele só serve para levar você a depositar numa plataforma falsa, onde o dinheiro some.","n":"robô de operações, robô de sinais, bot de lucro garantido, robô de apostas esportivas","a":"golpes/investimentos/falso-robo-de-investimento-e-apostas.md"},{"t":"Golpe da herança internacional","c":"investimentos","f":"Você recebe a notícia de uma herança de um parente distante, um prêmio de loteria estrangeira ou um \"fundo\" milionário no exterior em seu nome — mas, para liberar, precisa pagar taxas antecipadas, uma atrás da outra, por um dinheiro que **não existe**.","n":"herança de parente distante no exterior, prêmio de loteria estrangeira, fundo internacional bloqueado, golpe do adiantamento de taxas","a":"golpes/investimentos/golpe-da-heranca-internacional.md"},{"t":"Golpe do airdrop e da carteira cripto conectada","c":"investimentos","f":"Uma mensagem anuncia tokens gratuitos ou uma recompensa para quem \"conectar a carteira\" num site — o site é falso, e ao conectar e confirmar, a vítima autoriza sem perceber a saída das suas criptomoedas, que somem em minutos.","n":"airdrop falso, token gratuito falso, site falso de recompensa cripto","a":"golpes/investimentos/golpe-do-airdrop-e-carteira-cripto.md"},{"t":"Golpe do empréstimo para investir","c":"investimentos","f":"Alguém convence você de que uma oportunidade de investimento é tão certa que vale pegar empréstimo ou usar todo o limite do cartão para entrar — o investimento é falso, e você fica com a dívida de verdade e sem o dinheiro.","n":"empréstimo para aplicar no investimento, investir com dinheiro emprestado, usar o limite do cartão para investir","a":"golpes/investimentos/golpe-do-emprestimo-para-investir.md"},{"t":"Pirâmide financeira","c":"investimentos","f":"Um \"investimento\" que promete rendimento alto e garantido, mas não investe em nada: ele paga quem entrou antes com o dinheiro de quem entra depois — e ainda dá bônus por recrutar gente nova. Quando param de entrar pessoas, o esquema quebra e **quem entrou por último perde tudo**.","n":"esquema de pirâmide, esquema Ponzi, investimento com bônus por indicação","a":"golpes/investimentos/golpe-da-piramide-financeira.md"},{"t":"Plataforma falsa de cripto","c":"investimentos","f":"Um site ou aplicativo que imita uma corretora de criptomoedas mostra seu dinheiro \"rendendo\" na tela — mas é tudo encenação: quando você tenta sacar, pedem mais dinheiro de \"taxa\", e no fim a plataforma some com tudo o que você depositou.","n":"falso investimento em criptomoedas, aplicativo falso de investimento, falsa corretora de cripto","a":"golpes/investimentos/plataforma-falsa-de-cripto.md"},{"t":"Clonagem de WhatsApp (código de 6 dígitos)","c":"mensagens","f":"O golpista cadastra o seu número em outro celular e faz você entregar o código de 6 dígitos que o WhatsApp manda por SMS — com esse código, ele assume a sua conta e pede dinheiro aos seus contatos fingindo ser você.","n":"golpe do código do WhatsApp, roubo de conta do WhatsApp, sequestro de WhatsApp","a":"golpes/mensagens/clonagem-de-whatsapp.md"},{"t":"Emprego de tarefas por mensagem","c":"mensagens","f":"Um falso \"emprego\" por WhatsApp ou Telegram paga valores pequenos por tarefas simples no começo — e depois exige depósitos cada vez maiores para você \"sacar\" ganhos que não existem.","n":"golpe da tarefa, emprego de curtir vídeos, renda extra por tarefas, golpe do \"trabalho online\"","a":"golpes/mensagens/emprego-de-tarefas-por-mensagem.md"},{"t":"Falsa atualização cadastral por mensagem","c":"mensagens","f":"Uma mensagem fingindo ser seu banco, sua operadora ou um órgão do governo diz que você precisa \"atualizar o cadastro urgente\" por um link, sob ameaça de bloqueio — a página é falsa e rouba suas senhas e seus dados.","n":"atualização cadastral urgente, recadastramento falso, golpe do cadastro bloqueado","a":"golpes/mensagens/falsa-atualizacao-cadastral-por-mensagem.md"},{"t":"Falsa pesquisa remunerada","c":"mensagens","f":"Uma \"pesquisa remunerada\" promete pagar bem por suas respostas, mas o cadastro serve para roubar seus dados bancários, fazer você instalar um aplicativo perigoso ou pagar uma taxa para liberar um pagamento que não existe.","n":"pesquisa paga falsa, opinião remunerada, golpe da pesquisa com prêmio","a":"golpes/mensagens/falsa-pesquisa-remunerada.md"},{"t":"Falsa recuperação de conta (\"suporte\" falso)","c":"mensagens","f":"Um falso \"suporte\" da rede social ou do WhatsApp te procura por mensagem ou e-mail oferecendo recuperar, desbloquear ou \"verificar\" a sua conta — e, no processo, rouba a sua conta ou cobra um pagamento por um serviço que a plataforma faz de graça.","n":"falso suporte de rede social, falsa verificação de conta, suporte falso do WhatsApp","a":"golpes/mensagens/falsa-recuperacao-de-conta.md"},{"t":"Falso anúncio em marketplace","c":"mensagens","f":"Um anúncio falso (ou um comprador falso) em marketplace ou site de classificados usa preço muito baixo e pressa para tirar você da plataforma e fazer você pagar — ou \"receber\" — por um link ou Pix falso. Fora da plataforma, não há proteção nenhuma.","n":"golpe do marketplace, vendedor falso na OLX, comprador falso, golpe do frete falso","a":"golpes/mensagens/falso-anuncio-marketplace.md"},{"t":"Falso atendente pós-compra","c":"mensagens","f":"Depois de uma compra verdadeira, um falso \"atendente da loja ou da transportadora\" entra em contato sabendo detalhes do seu pedido e pede dados, um código ou o pagamento de uma \"taxa\" para concluir a entrega ou o reembolso — e rouba seu dinheiro ou sua conta.","n":"falso atendente da transportadora, golpe da taxa de entrega, falso suporte da loja","a":"golpes/mensagens/falso-atendente-pos-compra.md"},{"t":"Falso grupo de investimentos","c":"mensagens","f":"Um grupo de WhatsApp ou Telegram com um \"professor\" e vários membros mostrando lucros convence você a investir numa plataforma falsa — na tela o dinheiro \"rende\", mas na hora de sacar aparece sempre uma taxa nova, e o valor nunca sai.","n":"grupo VIP de investimentos, golpe do professor de investimentos, plataforma falsa de cripto","a":"golpes/mensagens/falso-grupo-de-investimentos.md"},{"t":"Falso parente no WhatsApp (\"troquei de número\")","c":"mensagens","f":"Um número desconhecido manda mensagem com a foto de um parente seu (copiada de rede social), diz que trocou de número e, depois de um pouco de conversa, pede um Pix urgente — o dinheiro vai para o criminoso.","n":"golpe do novo número, falso filho, falso parente","a":"golpes/mensagens/falso-parente-whatsapp.md"},{"t":"Falso prêmio ou sorteio","c":"mensagens","f":"Chega a mensagem de que você ganhou um prêmio, sorteio ou campanha — que você nunca participou — e, para \"liberar\" o prêmio, pedem uma taxa, seus dados ou um clique em link: o prêmio não existe, e quem perde dinheiro é você.","n":"golpe do prêmio, falso sorteio, prêmio com taxa, campanha falsa","a":"golpes/mensagens/falso-premio-ou-sorteio.md"},{"t":"Golpe do amor (romance falso)","c":"mensagens","f":"Uma pessoa encantadora aparece num aplicativo de namoro ou rede social, constrói um relacionamento de semanas ou meses — sem nunca encontrar você — e, quando a confiança está total, começa a pedir dinheiro: para uma emergência, um investimento \"garantido\" ou para \"viajar e te conhecer\".","n":"golpe do namoro online, romance scam, falso relacionamento, catfish financeiro","a":"golpes/mensagens/golpe-do-amor-romance.md"},{"t":"Golpe dos pontos expirando","c":"mensagens","f":"Uma mensagem diz que seus pontos ou milhas vão expirar **hoje** e manda um link para \"resgatar\" — a página é falsa e serve para roubar a senha do seu banco ou cobrar uma taxa por um resgate que nunca acontece.","n":"pontos expirando hoje, golpe das milhas, resgate de pontos falso, pontos do cartão expirando","a":"golpes/mensagens/golpe-dos-pontos-expirando.md"},{"t":"Pedido de código de verificação","c":"mensagens","f":"Alguém pede que você repasse um código que chegou por SMS no seu celular — de banco, WhatsApp, rede social ou entrega — com qualquer desculpa: esse código é a chave da **sua** conta, e quem recebe ele entra nela como se fosse você.","n":"golpe do código por SMS, repasse de código, código de confirmação","a":"golpes/mensagens/pedido-de-codigo-de-verificacao.md"},{"t":"Perfil clonado pedindo Pix","c":"mensagens","f":"O golpista cria um perfil novo com a foto e o nome de alguém que você conhece e te aborda pedindo um Pix urgente — a pessoa verdadeira nem sabe: a conta dela não foi invadida, foi **copiada**.","n":"perfil falso de conhecido, clone de WhatsApp sem roubo de conta, falso perfil em rede social","a":"golpes/mensagens/perfil-clonado-pedindo-pix.md"},{"t":"Perfil falso de loja em rede social","c":"mensagens","f":"Um perfil que imita uma loja conhecida anuncia uma promoção imperdível, pede o pagamento por Pix para a conta de uma pessoa física — e o produto nunca chega.","n":"loja falsa no Instagram, perfil clonado de loja, promoção falsa em rede social","a":"golpes/mensagens/perfil-falso-de-loja-em-rede-social.md"},{"t":"QR Code falso","c":"mensagens","f":"Um QR Code adulterado — colado por cima do verdadeiro ou enviado por mensagem — faz o seu Pix ir para a conta do golpista em vez de ir para a loja, o estacionamento ou a campanha que você queria pagar.","n":"QR Code adulterado, QR Code trocado, golpe do QR Code do Pix","a":"golpes/mensagens/qr-code-falso.md"},{"t":"Sequestro virtual (falso sequestro)","c":"mensagens","f":"Você recebe uma ligação desesperada dizendo que um parente foi sequestrado ou sofreu um acidente, com choro e gritos ao fundo, e a exigência de um Pix imediato — mas o parente está bem: é tudo encenação para você pagar sem pensar.","n":"golpe do falso sequestro, falso acidente de parente, sequestro por telefone","a":"golpes/mensagens/sequestro-virtual.md"},{"t":"Troca de chip (SIM swap)","c":"mensagens","f":"O criminoso, usando seus dados vazados, convence a operadora a transferir o **seu número** para um chip dele — seu celular fica sem sinal, e ele passa a receber suas ligações e SMS, incluindo os códigos para entrar no seu WhatsApp, e-mail e banco.","n":"SIM swap, sequestro de linha, portabilidade fraudulenta, clonagem de chip","a":"golpes/mensagens/troca-de-chip-sim-swap.md"},{"t":"Falso ajudante de caixa eletrônico","c":"rua","f":"No caixa eletrônico, uma pessoa muito \"prestativa\" oferece ajuda, observa sua senha, distrai você e pode **trocar seu cartão** ou induzir você a fazer a operação que ela quer — depois, usa seu cartão e sua senha para esvaziar a conta.","n":"golpe do ajudante no caixa eletrônico, falso funcionário no autoatendimento","a":"golpes/rua/falso-ajudante-de-caixa-eletronico.md"},{"t":"Falso técnico em casa","c":"rua","f":"Uma pessoa se apresenta como técnico da companhia de energia, água, gás, internet ou de outra empresa, diz que precisa fazer uma \"vistoria\" ou um reparo urgente — e cobra uma taxa no cartão, fotografa seus documentos ou usa a visita para conhecer sua casa e seus dados.","n":"falso funcionário de concessionária, falsa vistoria em casa, falso técnico de empresa","a":"golpes/rua/falso-tecnico-em-casa.md"},{"t":"Golpe da demonstração presencial","c":"rua","f":"Vendedores fazem uma demonstração envolvente na sua casa — panelas, colchões, purificadores, produtos de \"saúde\" — e, com muita conversa e pressão, fazem você assinar na hora uma compra superfaturada, muitas vezes com um financiamento escondido que você só descobre depois.","n":"venda presencial sob pressão, golpe da panela e do colchão, venda com financiamento escondido","a":"golpes/rua/golpe-da-demonstracao-presencial.md"},{"t":"Golpe do bilhete premiado","c":"rua","f":"Um estranho diz que tem um bilhete premiado, mas que \"não pode resgatar\", e oferece dividir o prêmio com você — desde que você entregue um dinheiro como \"garantia\". O bilhete não vale nada e o dinheiro some com os golpistas.","n":"golpe do bilhete da loteria, golpe do prêmio dividido","a":"golpes/rua/golpe-do-bilhete-premiado.md"},{"t":"Golpe do troco e da nota","c":"rua","f":"Na hora de pagar ou devolver o troco, o golpista cria uma confusão rápida com notas e valores — diz que você deu uma nota menor, troca a nota verdadeira por outra ou embaralha o troco — para ficar com dinheiro a mais seu ou do comércio.","n":"golpe do troco errado, golpe da nota trocada, golpe da nota falsa","a":"golpes/rua/golpe-do-troco-e-da-nota.md"},{"t":"Falsa cobrança de assinatura","c":"servicos","f":"Um e-mail ou mensagem diz que o pagamento da sua assinatura foi recusado e pede para \"atualizar o cartão\" num link — a página é falsa e rouba os dados do seu cartão.","n":"pagamento recusado falso, atualização de cartão falsa, falso streaming","a":"golpes/servicos/falsa-cobranca-de-assinatura.md"},{"t":"Falsa mudança de titularidade e religação","c":"servicos","f":"Depois de uma mudança de casa ou de um corte verdadeiro de luz ou água, um falso atendente da companhia cobra uma \"taxa de religação urgente\" por Pix para uma conta de pessoa — a religação de verdade é pedida no canal oficial e cobrada na fatura, nunca assim.","n":"falsa taxa de religação, falso atendente da companhia de energia, golpe da religação urgente","a":"golpes/servicos/falsa-mudanca-de-titularidade-e-religacao.md"},{"t":"Falsa operadora — linha será suspensa","c":"servicos","f":"Uma mensagem diz que sua linha de celular será cancelada por uma fatura atrasada e manda um link para pagar — mas o link é falso e o pagamento vai para o golpista, ou a página rouba seus dados.","n":"golpe da linha cancelada, falsa fatura da operadora, SMS de suspensão da linha","a":"golpes/servicos/falsa-operadora-linha-suspensa.md"},{"t":"Falsa segunda via de conta","c":"servicos","f":"Você recebe uma \"segunda via\" da conta de luz, água ou internet que parece verdadeira, mas o código de barras ou o Pix foi trocado — e o pagamento vai para o golpista, não para a companhia.","n":"segunda via falsa de luz, boleto falso de conta de consumo, conta falsa por WhatsApp","a":"golpes/servicos/falsa-segunda-via-de-conta.md"},{"t":"Falsa taxa de entrega de aplicativo","c":"servicos","f":"Logo depois de um pedido verdadeiro num aplicativo de entrega, alguém entra em contato **por fora do app** pedindo uma taxa extra por Pix para \"liberar\" o pedido, o entregador ou um suposto seguro — e o dinheiro some, porque a taxa não existe.","n":"taxa extra do entregador, golpe do delivery por fora do app, falso seguro de entrega","a":"golpes/servicos/falsa-taxa-de-entrega-de-aplicativo.md"},{"t":"Falsa vistoria e falso seguro","c":"servicos","f":"Depois de uma compra de veículo, de um acidente ou de um sinistro verdadeiro, um falso \"funcionário da seguradora\" cobra por telefone ou Pix uma taxa de vistoria, de renovação ou de \"liberação\" que não existe — e some com o dinheiro e, às vezes, com seus dados.","n":"falsa taxa da seguradora, falsa renovação de seguro, falso vistoriador","a":"golpes/servicos/falsa-vistoria-e-seguro.md"},{"t":"Falso agendamento pago de serviço público","c":"servicos","f":"Um site ou intermediário que imita o órgão público cobra uma \"taxa\" para agendar um atendimento que, no canal oficial, é **gratuito** — você paga e o agendamento não existe, ou seus dados são roubados.","n":"site falso de agendamento, despachante falso online, taxa falsa de agendamento","a":"golpes/servicos/falso-agendamento-pago-de-servico-publico.md"},{"t":"Falso curso com certificado","c":"servicos","f":"Um anúncio de curso \"gratuito do governo\" ou com \"certificado garantido\" pede uma taxa de matrícula ou de certificado — ou rouba seus dados — e o curso, o certificado e a instituição não existem de verdade.","n":"curso gratuito do governo falso, taxa falsa de certificado, curso falso com emprego garantido","a":"golpes/servicos/falso-curso-com-certificado.md"},{"t":"Falso plano de saúde","c":"servicos","f":"Um \"plano de saúde\" muito barato, um falso reembolso ou uma \"atualização cadastral\" do seu plano coletam seu dinheiro e seus dados — e, na hora de usar, você descobre que não tem cobertura nenhuma.","n":"plano de saúde falso barato, falso reembolso do plano, falsa atualização cadastral do plano","a":"golpes/servicos/falso-plano-de-saude.md"},{"t":"Falso suporte de provedor de internet","c":"servicos","f":"Um falso \"suporte do seu provedor\" liga dizendo que sua internet será cortada ou que há um vírus na sua rede, e manda você instalar um aplicativo no celular ou pagar uma \"taxa técnica\" por Pix — o aplicativo entrega seu aparelho ao golpista, e a taxa some.","n":"falsa taxa técnica, falso técnico de internet, golpe do acesso remoto do provedor","a":"golpes/servicos/falso-suporte-de-provedor-de-internet.md"}];
+const CARDS = [{"t":"Cashback falso","c":"compras","f":"Um aplicativo ou site promete cashback alto por compras e tarefas, mostra um \"saldo\" crescendo na tela — mas, para sacar, exige que você deposite mais dinheiro. O saque nunca acontece.","n":"golpe do cashback, aplicativo de cashback falso, plataforma de recompensas falsa","a":"golpes/compras/golpe-do-cashback-falso.md","o":"Procon-SP","q":4,"v":"2026-12-30"},{"t":"Falsa passagem e pacote de viagem","c":"compras","f":"Uma \"agência\" ou site anuncia passagem e pacote de viagem muito abaixo do preço normal, recebe o pagamento — e some, ou entrega uma reserva que é cancelada antes do embarque.","n":"golpe da agência de viagem falsa, passagem aérea falsa, pacote de viagem falso","a":"golpes/compras/falsa-passagem-e-pacote-de-viagem.md","o":"Procon-SP","q":4,"v":"2026-12-30"},{"t":"Falsa recarga e gift card com desconto","c":"compras","f":"Um site ou perfil vende recarga de celular, gift cards e créditos de jogos com desconto grande demais; você paga e recebe um código inválido, já usado — ou não recebe nada.","n":"gift card barato falso, recarga com bônus falso, crédito de jogo com desconto","a":"golpes/compras/falsa-recarga-e-gift-card.md","o":"Procon-SP","q":3,"v":"2026-12-30"},{"t":"Falsa venda de veículo","c":"compras","f":"Um anúncio de carro ou moto muito abaixo da tabela pede um sinal para \"segurar\" o veículo ou cobra taxas inventadas de transferência — e a vítima nunca vê o veículo, que nem era do anunciante.","n":"golpe do carro barato, anúncio falso de veículo, golpe do sinal do carro","a":"golpes/compras/falsa-venda-de-veiculo.md","o":"Procon-SP","q":4,"v":"2026-12-30"},{"t":"Falsa venda em grupo de compras e importados","c":"compras","f":"Um grupo de mensagens cheio de \"ofertas imperdíveis\" tem um administrador que recebe os pagamentos por Pix e some — ou entrega um produto falso, usado ou totalmente diferente do anunciado.","n":"grupo de ofertas falso, grupo de importados, administrador de grupo que some","a":"golpes/compras/falsa-venda-em-grupo-de-compras.md","o":"Procon-SP","q":3,"v":"2026-12-30"},{"t":"Falso aluguel de temporada","c":"compras","f":"Um anúncio lindo de casa ou apartamento para as férias, com fotos roubadas de um imóvel de verdade e preço abaixo do normal, pede um sinal para \"garantir a reserva\" — e o anunciante some com o dinheiro.","n":"golpe da casa de temporada, anúncio falso de imóvel para férias, aluguel falso de praia","a":"golpes/compras/falso-aluguel-de-temporada.md","o":"Procon-SP","q":4,"v":"2026-12-30"},{"t":"Falso consórcio","c":"compras","f":"Um falso vendedor oferece consórcio \"já contemplado\" ou com contemplação garantida em poucos meses, cobra uma taxa de adesão alta — e a contemplação não existe, porque consórcio de verdade não promete data para ninguém.","n":"golpe do consórcio contemplado, cota contemplada falsa, consórcio com contemplação garantida","a":"golpes/compras/falso-consorcio.md","o":"Banco Central do Brasil","q":4,"v":"2026-12-30"},{"t":"Falso ingresso","c":"compras","f":"Ingressos para shows, jogos e eventos vendidos fora dos canais oficiais — em redes sociais, grupos ou sites desconhecidos — que são falsos, duplicados ou simplesmente não existem. Você só descobre na porta.","n":"golpe do ingresso, ingresso falso de show, ingresso duplicado","a":"golpes/compras/falso-ingresso.md","o":"Procon-SP","q":4,"v":"2026-12-30"},{"t":"Falso leilão online","c":"compras","f":"Um site que imita um leilão de verdade — inclusive usando nome e aparência de órgão público ou de leiloeiro conhecido — anuncia veículos e bens muito baratos, cobra cadastro e \"taxa de arremate\" e some com o dinheiro.","n":"golpe do leilão, site de leilão falso, leilão falso de veículos","a":"golpes/compras/falso-leilao-online.md","o":"Procon-SP","q":4,"v":"2026-12-30"},{"t":"Falso marketplace de pets e filhotes","c":"compras","f":"Um anúncio vende o filhote dos sonhos por preço baixo, com fotos roubadas de criadores de verdade; depois do pagamento, surgem taxas inventadas de transporte e vacina — e o animal nunca chega, porque nunca existiu.","n":"golpe do filhote online, venda falsa de pet, taxa de transporte do filhote","a":"golpes/compras/falso-marketplace-de-pets.md","o":"Procon-SP","q":3,"v":"2026-12-30"},{"t":"Falso presente com taxa na maquininha","c":"compras","f":"Um entregador aparece com um \"presente\" que você não esperava e cobra uma pequena \"taxa de entrega\" só no cartão — numa maquininha adulterada, que debita um valor muito maior do que o mostrado.","n":"golpe do presente, golpe do brinde, golpe da taxa de entrega do presente","a":"golpes/compras/falso-presente-com-taxa.md","o":"Febraban","q":3,"v":"2026-12-30"},{"t":"Falso produto de saúde \"milagroso\"","c":"compras","f":"Um anúncio vende medicamento ou produto de saúde famoso como se fosse a solução milagrosa — pede Pix adiantado e entrega produto falso, adulterado ou nada. Além do dinheiro, você arrisca a sua saúde.","n":"golpe do emagrecedor, remédio falso vendido online, produto de saúde falso","a":"golpes/compras/falso-produto-de-saude.md","o":"Anvisa","q":4,"v":"2026-12-30"},{"t":"Golpe da assinatura escondida","c":"compras","f":"Você aceita uma \"amostra grátis\" ou um teste pagando só o frete — e, sem perceber, entra numa assinatura cara que desconta todo mês, com o cancelamento escondido de propósito.","n":"amostra grátis que vira assinatura, teste gratuito cobrado, assinatura recorrente escondida","a":"golpes/compras/golpe-da-assinatura-escondida.md","o":"Secretaria Nacional do Consumidor (Senacon)","q":3,"v":"2026-12-30"},{"t":"Golpe do sinal para reserva","c":"compras","f":"Em qualquer compra — carro, imóvel, serviço, festa — o \"vendedor\" pressiona você a pagar um sinal imediato por Pix \"para não perder a oportunidade\"; pago o sinal, ele some, e a oportunidade nunca existiu.","n":"golpe da entrada para segurar, sinal urgente por Pix, reserva falsa","a":"golpes/compras/golpe-do-sinal-para-reserva.md","o":"Procon-SP","q":3,"v":"2026-12-30"},{"t":"Loja virtual falsa","c":"compras","f":"Um site que imita uma loja conhecida — ou uma loja que nem existe — anuncia produtos com preço muito abaixo do mercado, recebe por Pix ou boleto e nunca entrega nada.","n":"site falso de compras, loja que não existe, site clonado de loja","a":"golpes/compras/loja-virtual-falsa.md","o":"Procon-SP","q":4,"v":"2026-12-30"},{"t":"Aluguel de conta (virar laranja)","c":"financeiros","f":"Alguém oferece pagar uma \"comissão\" para você **emprestar sua conta bancária** — receber dinheiro nela e repassar para outra pessoa. Esse dinheiro é de golpe e de crime, e quem responde por ele é **você**: sua conta vira conta de laranja.","n":"golpe do aluguel de conta, conta laranja, emprestar a conta por comissão","a":"golpes/financeiros/aluguel-de-conta-laranja.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Boleto falso","c":"financeiros","f":"Você recebe um boleto que parece o de uma conta, compra ou serviço verdadeiro — mas o código de barras direciona o pagamento para a conta do criminoso.","n":"boleto fraudado, boleto adulterado, falso boleto de cobrança","a":"golpes/financeiros/boleto-falso.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Comprovante de Pix falso ou agendado","c":"financeiros","f":"O \"comprador\" mostra ou manda a foto de um comprovante de Pix — falso, editado ou de um Pix apenas **agendado** (que nunca é pago) — e leva o produto sem ter pago nada.","n":"golpe do comprovante falso, golpe do Pix agendado, falso comprovante de pagamento","a":"golpes/financeiros/comprovante-de-pix-falso-ou-agendado.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Falsa central telefônica","c":"financeiros","f":"Um criminoso liga (ou manda SMS) fingindo ser a central do seu banco, diz que há um problema urgente na sua conta e te conduz a entregar senhas, códigos ou a fazer um Pix — para a conta dele.","n":"falsa central de atendimento, golpe do 0800 falso, call phishing","a":"golpes/financeiros/falsa-central-telefonica.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Falsa renegociação de dívida","c":"financeiros","f":"Uma mensagem oferece quitar sua dívida com um desconto enorme e \"limpar seu nome\" — mas o boleto ou o Pix do \"acordo\" vai para a conta do criminoso, e sua dívida de verdade continua existindo.","n":"golpe do limpa-nome falso, falsa quitação de dívida, falso acordo de renegociação","a":"golpes/financeiros/falsa-renegociacao-de-divida.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Falso empréstimo com taxa antecipada","c":"financeiros","f":"Uma \"empresa\" oferece empréstimo fácil e rápido, até para quem está negativado, mas exige o pagamento **antecipado** de uma \"taxa\", \"seguro\" ou \"custas\" — você paga e o empréstimo nunca chega.","n":"golpe do empréstimo fácil, golpe da taxa antecipada, falso crédito aprovado","a":"golpes/financeiros/falso-emprestimo-taxa-antecipada.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Falso estorno de compra","c":"financeiros","f":"Alguém liga ou manda mensagem dizendo ser da loja ou do banco, afirma que uma compra sua será estornada (devolvida) e pede dados do cartão, um código ou um Pix de \"confirmação\" — e é aí que o dinheiro sai de você, em vez de voltar.","n":"golpe do estorno, falsa devolução, estorno que pede confirmação","a":"golpes/financeiros/falso-estorno.md","o":"Banco Central do Brasil","q":3,"v":"2026-12-30"},{"t":"Falso suporte técnico e acesso remoto","c":"financeiros","f":"Alguém fingindo ser do banco ou do \"suporte\" manda você instalar um aplicativo de **acesso remoto** e, com o controle do seu celular ou computador, faz Pix e transferências da sua conta bem na sua frente — é o chamado golpe da **\"mão fantasma\"**.","n":"golpe da mão fantasma, golpe do acesso remoto, falso suporte do banco","a":"golpes/financeiros/falso-suporte-tecnico-acesso-remoto.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Maquininha com visor quebrado","c":"financeiros","f":"Na hora de pagar com cartão, a maquininha está com o visor quebrado, apagado ou escondido — você não vê o valor, e o criminoso cobra **muito mais** do que o combinado.","n":"golpe da maquininha, golpe do visor danificado, golpe do entregador com maquininha","a":"golpes/financeiros/maquininha-com-visor-quebrado.md","o":"Febraban","q":2,"v":"2026-12-30"},{"t":"Phishing — link falso de banco","c":"financeiros","f":"Você recebe uma mensagem com um link para uma página **falsa**, igualzinha à do seu banco; ao digitar senha e dados lá, você entrega tudo direto para o criminoso.","n":"phishing bancário, link falso por SMS, página falsa do banco, smishing","a":"golpes/financeiros/phishing-link-falso-de-banco.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Pix \"errado\" e devolução para outra conta","c":"financeiros","f":"Um Pix cai na sua conta, alguém diz que mandou por engano e pede que você devolva o dinheiro para **outra chave ou outra conta** — e é aí que mora o golpe: o Pix original veio de uma conta roubada ou clonada, e você acaba perdendo o seu próprio dinheiro.","n":"golpe do Pix errado, golpe da devolução do Pix, falso Pix por engano","a":"golpes/financeiros/pix-errado-e-devolucao.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Troca de cartão","c":"financeiros","f":"Durante um pagamento, o falso vendedor ou entregador observa você digitar a senha e, na hora de devolver o cartão, entrega **outro cartão parecido** no lugar — ficando com o seu cartão **e** a sua senha para gastar tudo.","n":"golpe da troca do cartão, cartão trocado na maquininha, golpe do falso vendedor","a":"golpes/financeiros/troca-de-cartao.md","o":"Febraban","q":2,"v":"2026-12-30"},{"t":"Falsa dívida ativa","c":"governo","f":"Você recebe uma cobrança de \"dívida ativa\" ou de protesto com boleto ou Pix e ameaça de bloqueio do CPF ou da conta — mas a cobrança é falsa, e o dinheiro vai para o criminoso.","n":"falsa cobrança de dívida ativa, falso protesto, boleto falso da Procuradoria","a":"golpes/governo/falsa-divida-ativa.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falsa intimação judicial","c":"governo","f":"Um falso \"oficial de justiça\" ou \"funcionário do tribunal\" entra em contato por WhatsApp ou telefone dizendo que você será bloqueado ou penhorado — e cobra uma taxa por Pix para \"evitar\" isso, ou pede seus dados.","n":"falso oficial de justiça, falsa cobrança de tribunal, golpe da penhora por WhatsApp","a":"golpes/governo/falsa-intimacao-judicial.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falsa restituição de Imposto de Renda","c":"governo","f":"Uma mensagem avisa que sua restituição do Imposto de Renda está \"disponível\" ou \"bloqueada\" e manda um link para confirmar dados ou pagar uma taxa — o link é uma página falsa da Receita, feita para roubar seus dados ou seu dinheiro.","n":"golpe da restituição do IR, restituição disponível falsa, página falsa da Receita","a":"golpes/governo/falsa-restituicao-de-imposto-de-renda.md","o":"Receita Federal","q":3,"v":"2026-12-30"},{"t":"Falsa taxa dos Correios","c":"governo","f":"Uma mensagem diz que sua encomenda está \"retida\" ou \"aguardando taxa\" e pede um pagamento rápido por link para liberar a entrega — a página imita os Correios, mas a taxa é falsa.","n":"encomenda retida falsa, taxa de liberação dos Correios, taxa de entrega falsa","a":"golpes/governo/falsa-taxa-dos-correios.md","o":"Correios","q":3,"v":"2026-12-30"},{"t":"Falso CPF irregular","c":"governo","f":"Você recebe um aviso de que seu CPF está \"irregular\" ou \"suspenso\" e um link para \"regularizar\" pagando uma taxa — mas o site é falso: a situação do CPF se consulta **de graça** no site verdadeiro da Receita Federal.","n":"falso CPF suspenso, falsa regularização de CPF, golpe do CPF irregular","a":"golpes/governo/falso-cpf-irregular.md","o":"Receita Federal","q":3,"v":"2026-12-30"},{"t":"Falso CadÚnico e Bolsa Família","c":"governo","f":"Alguém cobra para fazer ou atualizar seu Cadastro Único, manda um link ou aplicativo falso do Bolsa Família, ou promete \"liberar\" o benefício — mas cadastro de verdade é gratuito, é feito no CRAS da sua cidade, e nenhum benefício é liberado por mensagem.","n":"golpe do Bolsa Família, falso cadastro do CadÚnico, intermediário do benefício","a":"golpes/governo/falso-cadunico-e-bolsa-familia.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falso DAS e golpe do MEI","c":"governo","f":"O MEI recebe por e-mail ou WhatsApp um boleto ou Pix falso do DAS (a guia mensal do MEI), ou encontra um site que cobra para abrir/regularizar o MEI — mas o DAS verdadeiro só se gera no gov.br, e abrir MEI é gratuito.","n":"boleto falso do DAS, falso site do MEI, cobrança falsa para abrir MEI","a":"golpes/governo/falso-das-e-mei.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falso Detran — multa, licenciamento e CNH","c":"governo","f":"Chega uma notificação de multa, de licenciamento vencido ou de \"CNH suspensa por pontos\" com um link ou boleto para pagar na hora — é falsa, e o pagamento vai para o criminoso.","n":"multa falsa por mensagem, CNH suspensa falsa, licenciamento falso","a":"golpes/governo/falso-detran-multa-e-cnh.md","o":"Senatran","q":3,"v":"2026-12-30"},{"t":"Falso FGTS — saque e saque-aniversário","c":"governo","f":"Um site, anúncio ou mensagem promete consultar ou liberar seu FGTS (ou o saque-aniversário) rapidinho — mas é falso: rouba sua senha, seus dados ou cobra uma \"taxa\" por um serviço que é gratuito e só existe nos canais da Caixa.","n":"golpe do FGTS, site falso do FGTS, liberação falsa do saque-aniversário","a":"golpes/governo/falso-fgts-saque.md","o":"Caixa Econômica Federal","q":3,"v":"2026-12-30"},{"t":"Falso INSS — benefício bloqueado","c":"governo","f":"Alguém liga ou manda mensagem dizendo ser do INSS e avisa que seu benefício será bloqueado se você não fizer \"prova de vida\" ou \"recadastramento\" urgente por um link ou telefone — é golpe para roubar seus dados ou seu dinheiro.","n":"golpe da prova de vida falsa, recadastramento falso do INSS, falso servidor do INSS","a":"golpes/governo/falso-inss-beneficio-bloqueado.md","o":"INSS","q":3,"v":"2026-12-30"},{"t":"Falso IPVA e licenciamento estadual","c":"governo","f":"Você recebe uma cobrança de IPVA ou licenciamento com desconto grande para pagar por Pix ou boleto — mas o dinheiro vai para o criminoso, e o imposto de verdade continua sem pagar.","n":"boleto falso de IPVA, desconto falso de IPVA, falso licenciamento de veículo","a":"golpes/governo/falso-ipva-e-licenciamento-estadual.md","o":"Senatran","q":3,"v":"2026-12-30"},{"t":"Falso alvará e taxa de prefeitura","c":"governo","f":"Sua empresa recebe um boleto ou e-mail cobrando \"taxa de alvará\" ou \"taxa de fiscalização\" da prefeitura — mas a cobrança é falsa, e quem recebe é o criminoso.","n":"falsa taxa de fiscalização, falso boleto de alvará, falsa cobrança municipal para empresas","a":"golpes/governo/falso-alvara-e-taxa-de-prefeitura.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falso atendimento gov.br","c":"governo","f":"Um site, aplicativo ou \"suporte\" falso imita o gov.br e rouba sua senha da conta gov.br — a conta que abre a porta de quase todos os serviços do governo no seu nome.","n":"site falso do gov.br, falso suporte gov.br, roubo da conta gov.br","a":"golpes/governo/falso-atendimento-govbr.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falso concurso público","c":"governo","f":"Um site ou anúncio divulga um concurso que não existe (ou copia um verdadeiro) e cobra a \"taxa de inscrição\" para a conta do criminoso — ou vende uma apostila \"oficial\" de um órgão que não vende apostila nenhuma.","n":"concurso falso, edital falso, apostila oficial falsa","a":"golpes/governo/falso-concurso-publico.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falso consignado do INSS","c":"governo","f":"Um empréstimo consignado ou cartão de benefício aparece descontando do seu pagamento do INSS sem você ter pedido — ou um falso correspondente te convence a fazer uma \"portabilidade\" e desvia o dinheiro que deveria cair na sua conta.","n":"consignado sem autorização, portabilidade falsa do INSS, empréstimo de aposentado sem pedido","a":"golpes/governo/falso-consignado-inss.md","o":"INSS","q":3,"v":"2026-12-30"},{"t":"Falso imposto de importação","c":"governo","f":"Chega uma mensagem dizendo que sua encomenda internacional foi taxada e que você precisa pagar o \"imposto\" por um link ou Pix — mas a cobrança é falsa e o dinheiro vai para o criminoso.","n":"taxa de importação falsa, imposto da encomenda internacional, taxa alfandegária falsa","a":"golpes/governo/falso-imposto-de-importacao.md","o":"Receita Federal","q":3,"v":"2026-12-30"},{"t":"Falso precatório","c":"governo","f":"Um \"advogado\" ou \"servidor\" avisa que você tem um precatório (dinheiro de processo ganho contra o governo) pronto para receber — mas, antes, pede um depósito de \"custas\" ou \"imposto\" para liberar. É golpe: tribunal nenhum pede depósito para liberar precatório.","n":"golpe do precatório, liberação falsa de processo, falso advogado de precatório","a":"golpes/governo/falso-precatorio.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falso programa habitacional","c":"governo","f":"Um site, anúncio ou \"intermediário\" cobra taxa para cadastrar você no Minha Casa Minha Vida ou em programa de moradia do governo — mas o cadastro verdadeiro é **gratuito**, e o dinheiro da taxa some com o criminoso.","n":"cadastro pago do Minha Casa Minha Vida, falso cadastro de moradia, golpe da casa própria","a":"golpes/governo/falso-programa-habitacional.md","o":"Caixa Econômica Federal","q":3,"v":"2026-12-30"},{"t":"Falso recadastramento de aposentado","c":"governo","f":"Alguém liga ou manda mensagem dizendo que você precisa fazer um \"recadastramento urgente\" do benefício, coleta seus dados e uma selfie — e usa isso para abrir contas e fazer empréstimos no seu nome.","n":"falso recadastramento do INSS, falsa atualização cadastral de aposentado, golpe da selfie do aposentado","a":"golpes/governo/falso-recadastramento-de-aposentado.md","o":"INSS","q":3,"v":"2026-12-30"},{"t":"Falso título de eleitor","c":"governo","f":"Você recebe uma mensagem dizendo que tem multa eleitoral, que seu título foi cancelado ou que precisa \"regularizar\" pagando uma taxa — mas é um site ou Pix falso criado para roubar seu dinheiro e seus dados.","n":"falsa multa eleitoral, falso cancelamento de título, falsa regularização eleitoral","a":"golpes/governo/falso-titulo-de-eleitor.md","o":"Tribunal Superior Eleitoral (TSE)","q":2,"v":"2026-12-30"},{"t":"Falsa corretora de forex e ações internacionais","c":"investimentos","f":"Um site com cara de corretora estrangeira, um cadastro facílimo e um \"gerente de conta\" atencioso convencem você a depositar cada vez mais — na tela o saldo cresce, mas o saque nunca é liberado, porque a corretora não existe.","n":"falsa corretora internacional, golpe do gerente de conta, plataforma falsa de forex","a":"golpes/investimentos/falsa-corretora-e-forex.md","o":"Comissão de Valores Mobiliários (CVM)","q":3,"v":"2026-12-30"},{"t":"Falso assessor e deepfake de famoso","c":"investimentos","f":"Golpistas criam perfis falsos de assessores e influenciadores de finanças — ou anúncios com **vídeos falsos gerados por inteligência artificial** (deepfake) de famosos recomendando um investimento — para levar você a depositar em plataformas falsas ou fazer Pix para contas deles.","n":"perfil falso de influenciador de finanças, anúncio com vídeo falso de famoso, falso especialista de investimentos","a":"golpes/investimentos/falso-assessor-e-deepfake-de-famoso.md","o":"Comissão de Valores Mobiliários (CVM)","q":2,"v":"2026-12-30"},{"t":"Falso day trade e mentoria de renda garantida","c":"investimentos","f":"Um \"mentor\" que exibe carros, viagens e prints de lucros vende a promessa de renda garantida com day trade — você paga o curso, segue as orientações (ou o \"robô\" indicado) e perde o dinheiro; no fim, a culpa é jogada em você.","n":"golpe do mentor de day trade, curso de renda garantida, robô trader milagroso","a":"golpes/investimentos/falso-day-trade-e-mentoria.md","o":"Comissão de Valores Mobiliários (CVM)","q":3,"v":"2026-12-30"},{"t":"Falso fundo e clube de investimento","c":"investimentos","f":"Um \"fundo\" ou clube fechado, divulgado por conhecidos e redes sociais, promete rendimento alto todo mês e mostra extratos impecáveis — mas não tem registro na CVM, e o resgate é adiado até o esquema travar e o dinheiro sumir.","n":"fundo fechado falso, clube de investimento de conhecidos, rentabilidade mensal garantida","a":"golpes/investimentos/falso-fundo-e-clube-de-investimento.md","o":"Comissão de Valores Mobiliários (CVM)","q":3,"v":"2026-12-30"},{"t":"Falso robô de investimento e de apostas","c":"investimentos","f":"Um \"robô\" vendido como capaz de operar no mercado — ou de acertar apostas — automaticamente e **com lucro garantido**: ou o robô não existe, ou ele só serve para levar você a depositar numa plataforma falsa, onde o dinheiro some.","n":"robô de operações, robô de sinais, bot de lucro garantido, robô de apostas esportivas","a":"golpes/investimentos/falso-robo-de-investimento-e-apostas.md","o":"Comissão de Valores Mobiliários (CVM)","q":2,"v":"2026-12-30"},{"t":"Golpe da herança internacional","c":"investimentos","f":"Você recebe a notícia de uma herança de um parente distante, um prêmio de loteria estrangeira ou um \"fundo\" milionário no exterior em seu nome — mas, para liberar, precisa pagar taxas antecipadas, uma atrás da outra, por um dinheiro que **não existe**.","n":"herança de parente distante no exterior, prêmio de loteria estrangeira, fundo internacional bloqueado, golpe do adiantamento de taxas","a":"golpes/investimentos/golpe-da-heranca-internacional.md","o":"Polícia Federal","q":2,"v":"2026-12-30"},{"t":"Golpe do airdrop e da carteira cripto conectada","c":"investimentos","f":"Uma mensagem anuncia tokens gratuitos ou uma recompensa para quem \"conectar a carteira\" num site — o site é falso, e ao conectar e confirmar, a vítima autoriza sem perceber a saída das suas criptomoedas, que somem em minutos.","n":"airdrop falso, token gratuito falso, site falso de recompensa cripto","a":"golpes/investimentos/golpe-do-airdrop-e-carteira-cripto.md","o":"Polícia Federal","q":3,"v":"2026-12-30"},{"t":"Golpe do empréstimo para investir","c":"investimentos","f":"Alguém convence você de que uma oportunidade de investimento é tão certa que vale pegar empréstimo ou usar todo o limite do cartão para entrar — o investimento é falso, e você fica com a dívida de verdade e sem o dinheiro.","n":"empréstimo para aplicar no investimento, investir com dinheiro emprestado, usar o limite do cartão para investir","a":"golpes/investimentos/golpe-do-emprestimo-para-investir.md","o":"Banco Central do Brasil","q":3,"v":"2026-12-30"},{"t":"Pirâmide financeira","c":"investimentos","f":"Um \"investimento\" que promete rendimento alto e garantido, mas não investe em nada: ele paga quem entrou antes com o dinheiro de quem entra depois — e ainda dá bônus por recrutar gente nova. Quando param de entrar pessoas, o esquema quebra e **quem entrou por último perde tudo**.","n":"esquema de pirâmide, esquema Ponzi, investimento com bônus por indicação","a":"golpes/investimentos/golpe-da-piramide-financeira.md","o":"Comissão de Valores Mobiliários (CVM)","q":2,"v":"2026-12-30"},{"t":"Plataforma falsa de cripto","c":"investimentos","f":"Um site ou aplicativo que imita uma corretora de criptomoedas mostra seu dinheiro \"rendendo\" na tela — mas é tudo encenação: quando você tenta sacar, pedem mais dinheiro de \"taxa\", e no fim a plataforma some com tudo o que você depositou.","n":"falso investimento em criptomoedas, aplicativo falso de investimento, falsa corretora de cripto","a":"golpes/investimentos/plataforma-falsa-de-cripto.md","o":"Comissão de Valores Mobiliários (CVM)","q":2,"v":"2026-12-30"},{"t":"Clonagem de WhatsApp (código de 6 dígitos)","c":"mensagens","f":"O golpista cadastra o seu número em outro celular e faz você entregar o código de 6 dígitos que o WhatsApp manda por SMS — com esse código, ele assume a sua conta e pede dinheiro aos seus contatos fingindo ser você.","n":"golpe do código do WhatsApp, roubo de conta do WhatsApp, sequestro de WhatsApp","a":"golpes/mensagens/clonagem-de-whatsapp.md","o":"Febraban","q":2,"v":"2026-12-30"},{"t":"Emprego de tarefas por mensagem","c":"mensagens","f":"Um falso \"emprego\" por WhatsApp ou Telegram paga valores pequenos por tarefas simples no começo — e depois exige depósitos cada vez maiores para você \"sacar\" ganhos que não existem.","n":"golpe da tarefa, emprego de curtir vídeos, renda extra por tarefas, golpe do \"trabalho online\"","a":"golpes/mensagens/emprego-de-tarefas-por-mensagem.md","o":"Febraban","q":3,"v":"2026-12-30"},{"t":"Falsa atualização cadastral por mensagem","c":"mensagens","f":"Uma mensagem fingindo ser seu banco, sua operadora ou um órgão do governo diz que você precisa \"atualizar o cadastro urgente\" por um link, sob ameaça de bloqueio — a página é falsa e rouba suas senhas e seus dados.","n":"atualização cadastral urgente, recadastramento falso, golpe do cadastro bloqueado","a":"golpes/mensagens/falsa-atualizacao-cadastral-por-mensagem.md","o":"Banco Central do Brasil","q":4,"v":"2026-12-30"},{"t":"Falsa pesquisa remunerada","c":"mensagens","f":"Uma \"pesquisa remunerada\" promete pagar bem por suas respostas, mas o cadastro serve para roubar seus dados bancários, fazer você instalar um aplicativo perigoso ou pagar uma taxa para liberar um pagamento que não existe.","n":"pesquisa paga falsa, opinião remunerada, golpe da pesquisa com prêmio","a":"golpes/mensagens/falsa-pesquisa-remunerada.md","o":"Febraban","q":3,"v":"2026-12-30"},{"t":"Falsa recuperação de conta (\"suporte\" falso)","c":"mensagens","f":"Um falso \"suporte\" da rede social ou do WhatsApp te procura por mensagem ou e-mail oferecendo recuperar, desbloquear ou \"verificar\" a sua conta — e, no processo, rouba a sua conta ou cobra um pagamento por um serviço que a plataforma faz de graça.","n":"falso suporte de rede social, falsa verificação de conta, suporte falso do WhatsApp","a":"golpes/mensagens/falsa-recuperacao-de-conta.md","o":"Polícia Federal","q":2,"v":"2026-12-30"},{"t":"Falso anúncio em marketplace","c":"mensagens","f":"Um anúncio falso (ou um comprador falso) em marketplace ou site de classificados usa preço muito baixo e pressa para tirar você da plataforma e fazer você pagar — ou \"receber\" — por um link ou Pix falso. Fora da plataforma, não há proteção nenhuma.","n":"golpe do marketplace, vendedor falso na OLX, comprador falso, golpe do frete falso","a":"golpes/mensagens/falso-anuncio-marketplace.md","o":"Febraban","q":3,"v":"2026-12-30"},{"t":"Falso atendente pós-compra","c":"mensagens","f":"Depois de uma compra verdadeira, um falso \"atendente da loja ou da transportadora\" entra em contato sabendo detalhes do seu pedido e pede dados, um código ou o pagamento de uma \"taxa\" para concluir a entrega ou o reembolso — e rouba seu dinheiro ou sua conta.","n":"falso atendente da transportadora, golpe da taxa de entrega, falso suporte da loja","a":"golpes/mensagens/falso-atendente-pos-compra.md","o":"Febraban","q":3,"v":"2026-12-30"},{"t":"Falso grupo de investimentos","c":"mensagens","f":"Um grupo de WhatsApp ou Telegram com um \"professor\" e vários membros mostrando lucros convence você a investir numa plataforma falsa — na tela o dinheiro \"rende\", mas na hora de sacar aparece sempre uma taxa nova, e o valor nunca sai.","n":"grupo VIP de investimentos, golpe do professor de investimentos, plataforma falsa de cripto","a":"golpes/mensagens/falso-grupo-de-investimentos.md","o":"Banco Central do Brasil","q":3,"v":"2026-12-30"},{"t":"Falso parente no WhatsApp (\"troquei de número\")","c":"mensagens","f":"Um número desconhecido manda mensagem com a foto de um parente seu (copiada de rede social), diz que trocou de número e, depois de um pouco de conversa, pede um Pix urgente — o dinheiro vai para o criminoso.","n":"golpe do novo número, falso filho, falso parente","a":"golpes/mensagens/falso-parente-whatsapp.md","o":"Febraban","q":2,"v":"2026-12-30"},{"t":"Falso prêmio ou sorteio","c":"mensagens","f":"Chega a mensagem de que você ganhou um prêmio, sorteio ou campanha — que você nunca participou — e, para \"liberar\" o prêmio, pedem uma taxa, seus dados ou um clique em link: o prêmio não existe, e quem perde dinheiro é você.","n":"golpe do prêmio, falso sorteio, prêmio com taxa, campanha falsa","a":"golpes/mensagens/falso-premio-ou-sorteio.md","o":"Febraban","q":2,"v":"2026-12-30"},{"t":"Golpe do amor (romance falso)","c":"mensagens","f":"Uma pessoa encantadora aparece num aplicativo de namoro ou rede social, constrói um relacionamento de semanas ou meses — sem nunca encontrar você — e, quando a confiança está total, começa a pedir dinheiro: para uma emergência, um investimento \"garantido\" ou para \"viajar e te conhecer\".","n":"golpe do namoro online, romance scam, falso relacionamento, catfish financeiro","a":"golpes/mensagens/golpe-do-amor-romance.md","o":"Polícia Federal","q":2,"v":"2026-12-30"},{"t":"Golpe dos pontos expirando","c":"mensagens","f":"Uma mensagem diz que seus pontos ou milhas vão expirar **hoje** e manda um link para \"resgatar\" — a página é falsa e serve para roubar a senha do seu banco ou cobrar uma taxa por um resgate que nunca acontece.","n":"pontos expirando hoje, golpe das milhas, resgate de pontos falso, pontos do cartão expirando","a":"golpes/mensagens/golpe-dos-pontos-expirando.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Pedido de código de verificação","c":"mensagens","f":"Alguém pede que você repasse um código que chegou por SMS no seu celular — de banco, WhatsApp, rede social ou entrega — com qualquer desculpa: esse código é a chave da **sua** conta, e quem recebe ele entra nela como se fosse você.","n":"golpe do código por SMS, repasse de código, código de confirmação","a":"golpes/mensagens/pedido-de-codigo-de-verificacao.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Perfil clonado pedindo Pix","c":"mensagens","f":"O golpista cria um perfil novo com a foto e o nome de alguém que você conhece e te aborda pedindo um Pix urgente — a pessoa verdadeira nem sabe: a conta dela não foi invadida, foi **copiada**.","n":"perfil falso de conhecido, clone de WhatsApp sem roubo de conta, falso perfil em rede social","a":"golpes/mensagens/perfil-clonado-pedindo-pix.md","o":"Febraban","q":2,"v":"2026-12-30"},{"t":"Perfil falso de loja em rede social","c":"mensagens","f":"Um perfil que imita uma loja conhecida anuncia uma promoção imperdível, pede o pagamento por Pix para a conta de uma pessoa física — e o produto nunca chega.","n":"loja falsa no Instagram, perfil clonado de loja, promoção falsa em rede social","a":"golpes/mensagens/perfil-falso-de-loja-em-rede-social.md","o":"Febraban","q":3,"v":"2026-12-30"},{"t":"QR Code falso","c":"mensagens","f":"Um QR Code adulterado — colado por cima do verdadeiro ou enviado por mensagem — faz o seu Pix ir para a conta do golpista em vez de ir para a loja, o estacionamento ou a campanha que você queria pagar.","n":"QR Code adulterado, QR Code trocado, golpe do QR Code do Pix","a":"golpes/mensagens/qr-code-falso.md","o":"Banco Central do Brasil","q":2,"v":"2026-12-30"},{"t":"Sequestro virtual (falso sequestro)","c":"mensagens","f":"Você recebe uma ligação desesperada dizendo que um parente foi sequestrado ou sofreu um acidente, com choro e gritos ao fundo, e a exigência de um Pix imediato — mas o parente está bem: é tudo encenação para você pagar sem pensar.","n":"golpe do falso sequestro, falso acidente de parente, sequestro por telefone","a":"golpes/mensagens/sequestro-virtual.md","o":"Polícia Federal","q":2,"v":"2026-12-30"},{"t":"Troca de chip (SIM swap)","c":"mensagens","f":"O criminoso, usando seus dados vazados, convence a operadora a transferir o **seu número** para um chip dele — seu celular fica sem sinal, e ele passa a receber suas ligações e SMS, incluindo os códigos para entrar no seu WhatsApp, e-mail e banco.","n":"SIM swap, sequestro de linha, portabilidade fraudulenta, clonagem de chip","a":"golpes/mensagens/troca-de-chip-sim-swap.md","o":"Anatel","q":3,"v":"2026-12-30"},{"t":"Falso ajudante de caixa eletrônico","c":"rua","f":"No caixa eletrônico, uma pessoa muito \"prestativa\" oferece ajuda, observa sua senha, distrai você e pode **trocar seu cartão** ou induzir você a fazer a operação que ela quer — depois, usa seu cartão e sua senha para esvaziar a conta.","n":"golpe do ajudante no caixa eletrônico, falso funcionário no autoatendimento","a":"golpes/rua/falso-ajudante-de-caixa-eletronico.md","o":"Febraban","q":2,"v":"2026-12-30"},{"t":"Falso técnico em casa","c":"rua","f":"Uma pessoa se apresenta como técnico da companhia de energia, água, gás, internet ou de outra empresa, diz que precisa fazer uma \"vistoria\" ou um reparo urgente — e cobra uma taxa no cartão, fotografa seus documentos ou usa a visita para conhecer sua casa e seus dados.","n":"falso funcionário de concessionária, falsa vistoria em casa, falso técnico de empresa","a":"golpes/rua/falso-tecnico-em-casa.md","o":"Procon-SP","q":2,"v":"2026-12-30"},{"t":"Golpe da demonstração presencial","c":"rua","f":"Vendedores fazem uma demonstração envolvente na sua casa — panelas, colchões, purificadores, produtos de \"saúde\" — e, com muita conversa e pressão, fazem você assinar na hora uma compra superfaturada, muitas vezes com um financiamento escondido que você só descobre depois.","n":"venda presencial sob pressão, golpe da panela e do colchão, venda com financiamento escondido","a":"golpes/rua/golpe-da-demonstracao-presencial.md","o":"Procon-SP","q":2,"v":"2026-12-30"},{"t":"Golpe do bilhete premiado","c":"rua","f":"Um estranho diz que tem um bilhete premiado, mas que \"não pode resgatar\", e oferece dividir o prêmio com você — desde que você entregue um dinheiro como \"garantia\". O bilhete não vale nada e o dinheiro some com os golpistas.","n":"golpe do bilhete da loteria, golpe do prêmio dividido","a":"golpes/rua/golpe-do-bilhete-premiado.md","o":"Polícia Federal","q":2,"v":"2026-12-30"},{"t":"Golpe do troco e da nota","c":"rua","f":"Na hora de pagar ou devolver o troco, o golpista cria uma confusão rápida com notas e valores — diz que você deu uma nota menor, troca a nota verdadeira por outra ou embaralha o troco — para ficar com dinheiro a mais seu ou do comércio.","n":"golpe do troco errado, golpe da nota trocada, golpe da nota falsa","a":"golpes/rua/golpe-do-troco-e-da-nota.md","o":"Procon-SP","q":2,"v":"2026-12-30"},{"t":"Falsa cobrança de assinatura","c":"servicos","f":"Um e-mail ou mensagem diz que o pagamento da sua assinatura foi recusado e pede para \"atualizar o cartão\" num link — a página é falsa e rouba os dados do seu cartão.","n":"pagamento recusado falso, atualização de cartão falsa, falso streaming","a":"golpes/servicos/falsa-cobranca-de-assinatura.md","o":"Procon-SP","q":3,"v":"2026-12-30"},{"t":"Falsa mudança de titularidade e religação","c":"servicos","f":"Depois de uma mudança de casa ou de um corte verdadeiro de luz ou água, um falso atendente da companhia cobra uma \"taxa de religação urgente\" por Pix para uma conta de pessoa — a religação de verdade é pedida no canal oficial e cobrada na fatura, nunca assim.","n":"falsa taxa de religação, falso atendente da companhia de energia, golpe da religação urgente","a":"golpes/servicos/falsa-mudanca-de-titularidade-e-religacao.md","o":"Aneel","q":3,"v":"2026-12-30"},{"t":"Falsa operadora — linha será suspensa","c":"servicos","f":"Uma mensagem diz que sua linha de celular será cancelada por uma fatura atrasada e manda um link para pagar — mas o link é falso e o pagamento vai para o golpista, ou a página rouba seus dados.","n":"golpe da linha cancelada, falsa fatura da operadora, SMS de suspensão da linha","a":"golpes/servicos/falsa-operadora-linha-suspensa.md","o":"Anatel","q":3,"v":"2026-12-30"},{"t":"Falsa segunda via de conta","c":"servicos","f":"Você recebe uma \"segunda via\" da conta de luz, água ou internet que parece verdadeira, mas o código de barras ou o Pix foi trocado — e o pagamento vai para o golpista, não para a companhia.","n":"segunda via falsa de luz, boleto falso de conta de consumo, conta falsa por WhatsApp","a":"golpes/servicos/falsa-segunda-via-de-conta.md","o":"Aneel","q":3,"v":"2026-12-30"},{"t":"Falsa taxa de entrega de aplicativo","c":"servicos","f":"Logo depois de um pedido verdadeiro num aplicativo de entrega, alguém entra em contato **por fora do app** pedindo uma taxa extra por Pix para \"liberar\" o pedido, o entregador ou um suposto seguro — e o dinheiro some, porque a taxa não existe.","n":"taxa extra do entregador, golpe do delivery por fora do app, falso seguro de entrega","a":"golpes/servicos/falsa-taxa-de-entrega-de-aplicativo.md","o":"Procon-SP","q":3,"v":"2026-12-30"},{"t":"Falsa vistoria e falso seguro","c":"servicos","f":"Depois de uma compra de veículo, de um acidente ou de um sinistro verdadeiro, um falso \"funcionário da seguradora\" cobra por telefone ou Pix uma taxa de vistoria, de renovação ou de \"liberação\" que não existe — e some com o dinheiro e, às vezes, com seus dados.","n":"falsa taxa da seguradora, falsa renovação de seguro, falso vistoriador","a":"golpes/servicos/falsa-vistoria-e-seguro.md","o":"Procon-SP","q":3,"v":"2026-12-30"},{"t":"Falso agendamento pago de serviço público","c":"servicos","f":"Um site ou intermediário que imita o órgão público cobra uma \"taxa\" para agendar um atendimento que, no canal oficial, é **gratuito** — você paga e o agendamento não existe, ou seus dados são roubados.","n":"site falso de agendamento, despachante falso online, taxa falsa de agendamento","a":"golpes/servicos/falso-agendamento-pago-de-servico-publico.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falso curso com certificado","c":"servicos","f":"Um anúncio de curso \"gratuito do governo\" ou com \"certificado garantido\" pede uma taxa de matrícula ou de certificado — ou rouba seus dados — e o curso, o certificado e a instituição não existem de verdade.","n":"curso gratuito do governo falso, taxa falsa de certificado, curso falso com emprego garantido","a":"golpes/servicos/falso-curso-com-certificado.md","o":"gov.br","q":3,"v":"2026-12-30"},{"t":"Falso plano de saúde","c":"servicos","f":"Um \"plano de saúde\" muito barato, um falso reembolso ou uma \"atualização cadastral\" do seu plano coletam seu dinheiro e seus dados — e, na hora de usar, você descobre que não tem cobertura nenhuma.","n":"plano de saúde falso barato, falso reembolso do plano, falsa atualização cadastral do plano","a":"golpes/servicos/falso-plano-de-saude.md","o":"ANS","q":3,"v":"2026-12-30"},{"t":"Falso suporte de provedor de internet","c":"servicos","f":"Um falso \"suporte do seu provedor\" liga dizendo que sua internet será cortada ou que há um vírus na sua rede, e manda você instalar um aplicativo no celular ou pagar uma \"taxa técnica\" por Pix — o aplicativo entrega seu aparelho ao golpista, e a taxa some.","n":"falsa taxa técnica, falso técnico de internet, golpe do acesso remoto do provedor","a":"golpes/servicos/falso-suporte-de-provedor-de-internet.md","o":"Anatel","q":3,"v":"2026-12-30"}];
 const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const $ = id => document.getElementById(id);
 
@@ -795,9 +818,11 @@ const $ = id => document.getElementById(id);
 let cards = CARDS.map(c => ({
   titulo: c.t, categoria: c.c, categoria_nome: CATEGORIAS[c.c],
   frase: c.f, outros_nomes: c.n, arquivo: c.a,
+  fonte: c.o, fontes_qtd: c.q, verificado_em: c.v,
   _t: norm(c.t), _n: norm(c.n), _f: norm(c.f),
   _b: norm(c.t + " " + c.f + " " + c.n + " " + CATEGORIAS[c.c])
 }));
+const fmtData = iso => { const p = String(iso || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : ""; };
 let categoriaAtiva = "todas";
 let animarEntrada = true;      // (06, ajuste A)
 let ultimoFoco = null;         // (05, foco na troca de telas)
@@ -879,7 +904,9 @@ async function abrirArquivo(caminho, tituloFallback){
   $("btnVoltar").focus({preventScroll:true});
   try{
     const md = limparFrontmatter(await baixarMD(caminho));
-    $("artigo").innerHTML = miniMD(md) + linkGithub(caminho);
+    const cardProv = cards.find(c => c.arquivo === caminho);
+    const prov = cardProv ? `<div class="proveniencia"><p class="prov-linha"><strong>Fonte oficial:</strong> ${cardProv.fonte}${cardProv.fontes_qtd > 1 ? " e mais " + (cardProv.fontes_qtd - 1) + (cardProv.fontes_qtd > 2 ? " órgãos" : " órgão") : ""}<br>✓ Verificado em ${fmtData(cardProv.verificado_em)} · Atlas Escudo Aberto</p></div>` : "";
+    $("artigo").innerHTML = miniMD(md) + prov + linkGithub(caminho);
   }catch(e){
     $("artigo").innerHTML = `<h1>${tituloFallback||"Não foi possível carregar"}</h1>
       <p>Toque para abrir direto no GitHub:</p>
@@ -903,8 +930,10 @@ $("btnVoltar").onclick = () => {
 function renderChips(){
   const cats = [["todas","Todos"]];
   Object.keys(CATEGORIAS).forEach(k => cats.push([k, CATEGORIAS[k]]));
-  $("chips").innerHTML = cats.map(([k,n]) =>
-    `<button type="button" class="chip ${k===categoriaAtiva?'ativo':''}" data-cat="${k}" aria-pressed="${k===categoriaAtiva}">${n}</button>`).join("");
+  $("chips").innerHTML = cats.map(([k,n]) => {
+    const qtd = k === "todas" ? cards.length : cards.filter(c => c.categoria === k).length;
+    return `<button type="button" class="chip ${k===categoriaAtiva?'ativo':''}" data-cat="${k}" aria-pressed="${k===categoriaAtiva}">${n} <span class="qtd">${qtd}</span></button>`;
+  }).join("");
   document.querySelectorAll(".chip").forEach(ch => ch.onclick = () => {
     categoriaAtiva = ch.dataset.cat; animarEntrada = true; renderChips(); renderGrade();
   });
@@ -1125,7 +1154,7 @@ function destacar(texto, tokens){
 
 function renderSituacoes(){
   $("gradeSituacoes").innerHTML = SITUACOES.map((s, i) =>
-    `<button type="button" class="situacao ${situacaoAtiva===i?'ativa':''}" data-sit="${i}" aria-pressed="${situacaoAtiva===i}">${s.rotulo}</button>`).join("");
+    `<button type="button" class="situacao ${situacaoAtiva===i?'ativa':''}" data-sit="${i}" aria-pressed="${situacaoAtiva===i}"><span>${s.rotulo.replace(/^\S+\s+/u, "")}</span><span class="sit-meta">${s.arquivos.length} GOLPES</span></button>`).join("");
   document.querySelectorAll(".situacao").forEach(el => el.onclick = () => {
     situacaoAtiva = (situacaoAtiva === Number(el.dataset.sit)) ? null : Number(el.dataset.sit);
     if (situacaoAtiva !== null) $("campoBusca").value = "";
@@ -1153,7 +1182,7 @@ function estadoVazioHtml(){
        2) Ou tente <strong>uma palavra só</strong>: pix, boleto, whatsapp, banco, inss, amor, emprego.<br>
        3) Se o dinheiro acabou de sair, não perca tempo aqui: vá direto à emergência.</p>
     <div class="acoes">
-      <button type="button" class="btn-emerg" id="vazioEmerg">🚨 Caí num golpe agora</button>
+      <button type="button" class="btn-emerg" id="vazioEmerg">Caí num golpe agora</button>
       <button type="button" class="btn-todos" id="vazioTodos">Ver todos os 90 golpes</button>
     </div>
   </div>`;
@@ -1171,7 +1200,7 @@ function renderGrade(){
     filtrados = arqs.map(a => cards.find(c => c.arquivo === a)).filter(Boolean)
       .filter(c => categoriaAtiva === "todas" || c.categoria === categoriaAtiva);
     $("contagem").textContent = "Sua situação: " + SITUACOES[situacaoAtiva].rotulo.replace(/^\S+\s/, "") +
-      " — " + filtrados.length + (filtrados.length === 1 ? " golpe para conferir" : " golpes para conferir");
+      " — " + filtrados.length + " de " + cards.length + " golpes para conferir";
   }
   else if (tokensDigitados.length){
     const fraseNorm = norm(bruto);
@@ -1179,7 +1208,7 @@ function renderGrade(){
     if (fp){
       filtrados = fp.arquivos.map(a => cards.find(c => c.arquivo === a)).filter(Boolean)
         .filter(c => categoriaAtiva === "todas" || c.categoria === categoriaAtiva);
-      $("contagem").textContent = filtrados.length + (filtrados.length === 1 ? " golpe encontrado" : " golpes encontrados");
+      $("contagem").textContent = filtrados.length + " de " + cards.length + ' golpes encontrados para "' + bruto + '"';
     } else {
       const expandidos = expandirTokens(tokensDigitados);
       filtrados = cards
@@ -1188,26 +1217,44 @@ function renderGrade(){
         .map(c => ({ c, p: pontuar(c, expandidos).pontos }))
         .sort((a, b) => b.p - a.p)
         .map(x => x.c);
-      $("contagem").textContent = filtrados.length + (filtrados.length === 1 ? " golpe encontrado" : " golpes encontrados");
+      $("contagem").textContent = filtrados.length + " de " + cards.length + ' golpes encontrados para "' + bruto + '"';
     }
   }
   else {
     filtrados = cards.filter(c => categoriaAtiva === "todas" || c.categoria === categoriaAtiva);
-    $("contagem").textContent = filtrados.length + (filtrados.length === 1 ? " golpe no atlas" : " golpes no atlas");
+    $("contagem").textContent = filtrados.length + " de " + cards.length + " golpes no atlas";
   }
 
   $("btnLimpar").classList.toggle("visivel", situacaoAtiva !== null || tokensDigitados.length > 0);
   const termosDestaque = tokensDigitados.length ? expandirTokens(tokensDigitados) : [];
 
-  /* Marcação acessível do card (05): article + botão esticado, com <mark> do 04 */
-  $("grade").innerHTML = filtrados.length ? filtrados.map(c =>
-    `<article class="card">
-       <div class="cat">${c.categoria_nome}</div>
+  /* Card v3 (03+09): numero do atlas, linha de fonte verificada, divisores
+     de categoria e 1 destaque por categoria — so na vista de indice, para
+     nao quebrar a ordem de relevancia da busca. */
+  const vistaIndice = situacaoAtiva === null && !tokensDigitados.length;
+  const montaCard = (c, destaque) =>
+    `<article class="card${destaque ? " card--destaque" : ""}">
+       <div class="card-topo"><span class="cat">${c.categoria_nome}</span><span class="card-num">Nº ${String(cards.indexOf(c) + 1).padStart(3, "0")}</span></div>
        <h3>${destacar(c.titulo, termosDestaque)}</h3>
        <p>${destacar(c.frase.replace(/\*\*/g, ""), termosDestaque)}</p>
+       <div class="card-fonte">Fonte · ${c.fonte}${c.fontes_qtd > 1 ? " +" + (c.fontes_qtd - 1) : ""} · ✓ verificado ${fmtData(c.verificado_em)}</div>
        <button type="button" class="card-abrir" data-arq="${c.arquivo}" aria-label="Ver o golpe: ${escaparAttr(c.titulo)}">Ver como se proteger →</button>
-     </article>`).join("")
-    : estadoVazioHtml();
+     </article>`;
+  if (!filtrados.length) $("grade").innerHTML = estadoVazioHtml();
+  else if (vistaIndice){
+    let ultimaCat = null, htmlGrade = "";
+    for (const c of filtrados){
+      const primeiraDaCat = c.categoria !== ultimaCat;
+      if (primeiraDaCat){
+        ultimaCat = c.categoria;
+        const totalCat = cards.filter(x => x.categoria === c.categoria).length;
+        htmlGrade += `<div class="divisor-cat"><span class="dc-nome">${c.categoria_nome}</span><span class="dc-meta">${totalCat} golpes</span></div>`;
+      }
+      htmlGrade += montaCard(c, primeiraDaCat && categoriaAtiva === "todas");
+    }
+    $("grade").innerHTML = htmlGrade;
+  }
+  else $("grade").innerHTML = filtrados.map(c => montaCard(c, false)).join("");
 
   document.querySelectorAll(".card").forEach(el => {
     el.addEventListener("pointerdown", () => {

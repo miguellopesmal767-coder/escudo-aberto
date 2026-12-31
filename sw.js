@@ -1,7 +1,7 @@
 /* Escudo Aberto — Service Worker
    Estratégia: índice e emergência = cache primeiro (com atualização ao fundo);
    cards .md = cache primeiro; o resto = rede, caindo para o cache. */
-const VERSAO = "escudo-v2";            // subir a cada publicação (v3, v4…)
+const VERSAO = "escudo-v3";            // subir a cada publicação (v3, v4…)
 const ESSENCIAL = ["./", "./index.html"];
 
 self.addEventListener("install", e => {
