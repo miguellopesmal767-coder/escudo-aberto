@@ -1,0 +1,722 @@
+[
+ {
+  "titulo": "Cashback falso",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um aplicativo ou site promete cashback alto por compras e tarefas, mostra um \"saldo\" crescendo na tela — mas, para sacar, exige que você deposite mais dinheiro. O saque nunca acontece.",
+  "outros_nomes": "golpe do cashback, aplicativo de cashback falso, plataforma de recompensas falsa",
+  "arquivo": "golpes/compras/golpe-do-cashback-falso.md"
+ },
+ {
+  "titulo": "Falsa passagem e pacote de viagem",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Uma \"agência\" ou site anuncia passagem e pacote de viagem muito abaixo do preço normal, recebe o pagamento — e some, ou entrega uma reserva que é cancelada antes do embarque.",
+  "outros_nomes": "golpe da agência de viagem falsa, passagem aérea falsa, pacote de viagem falso",
+  "arquivo": "golpes/compras/falsa-passagem-e-pacote-de-viagem.md"
+ },
+ {
+  "titulo": "Falsa recarga e gift card com desconto",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um site ou perfil vende recarga de celular, gift cards e créditos de jogos com desconto grande demais; você paga e recebe um código inválido, já usado — ou não recebe nada.",
+  "outros_nomes": "gift card barato falso, recarga com bônus falso, crédito de jogo com desconto",
+  "arquivo": "golpes/compras/falsa-recarga-e-gift-card.md"
+ },
+ {
+  "titulo": "Falsa venda de veículo",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um anúncio de carro ou moto muito abaixo da tabela pede um sinal para \"segurar\" o veículo ou cobra taxas inventadas de transferência — e a vítima nunca vê o veículo, que nem era do anunciante.",
+  "outros_nomes": "golpe do carro barato, anúncio falso de veículo, golpe do sinal do carro",
+  "arquivo": "golpes/compras/falsa-venda-de-veiculo.md"
+ },
+ {
+  "titulo": "Falsa venda em grupo de compras e importados",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um grupo de mensagens cheio de \"ofertas imperdíveis\" tem um administrador que recebe os pagamentos por Pix e some — ou entrega um produto falso, usado ou totalmente diferente do anunciado.",
+  "outros_nomes": "grupo de ofertas falso, grupo de importados, administrador de grupo que some",
+  "arquivo": "golpes/compras/falsa-venda-em-grupo-de-compras.md"
+ },
+ {
+  "titulo": "Falso aluguel de temporada",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um anúncio lindo de casa ou apartamento para as férias, com fotos roubadas de um imóvel de verdade e preço abaixo do normal, pede um sinal para \"garantir a reserva\" — e o anunciante some com o dinheiro.",
+  "outros_nomes": "golpe da casa de temporada, anúncio falso de imóvel para férias, aluguel falso de praia",
+  "arquivo": "golpes/compras/falso-aluguel-de-temporada.md"
+ },
+ {
+  "titulo": "Falso consórcio",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um falso vendedor oferece consórcio \"já contemplado\" ou com contemplação garantida em poucos meses, cobra uma taxa de adesão alta — e a contemplação não existe, porque consórcio de verdade não promete data para ninguém.",
+  "outros_nomes": "golpe do consórcio contemplado, cota contemplada falsa, consórcio com contemplação garantida",
+  "arquivo": "golpes/compras/falso-consorcio.md"
+ },
+ {
+  "titulo": "Falso ingresso",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Ingressos para shows, jogos e eventos vendidos fora dos canais oficiais — em redes sociais, grupos ou sites desconhecidos — que são falsos, duplicados ou simplesmente não existem. Você só descobre na porta.",
+  "outros_nomes": "golpe do ingresso, ingresso falso de show, ingresso duplicado",
+  "arquivo": "golpes/compras/falso-ingresso.md"
+ },
+ {
+  "titulo": "Falso leilão online",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um site que imita um leilão de verdade — inclusive usando nome e aparência de órgão público ou de leiloeiro conhecido — anuncia veículos e bens muito baratos, cobra cadastro e \"taxa de arremate\" e some com o dinheiro.",
+  "outros_nomes": "golpe do leilão, site de leilão falso, leilão falso de veículos",
+  "arquivo": "golpes/compras/falso-leilao-online.md"
+ },
+ {
+  "titulo": "Falso marketplace de pets e filhotes",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um anúncio vende o filhote dos sonhos por preço baixo, com fotos roubadas de criadores de verdade; depois do pagamento, surgem taxas inventadas de transporte e vacina — e o animal nunca chega, porque nunca existiu.",
+  "outros_nomes": "golpe do filhote online, venda falsa de pet, taxa de transporte do filhote",
+  "arquivo": "golpes/compras/falso-marketplace-de-pets.md"
+ },
+ {
+  "titulo": "Falso presente com taxa na maquininha",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um entregador aparece com um \"presente\" que você não esperava e cobra uma pequena \"taxa de entrega\" só no cartão — numa maquininha adulterada, que debita um valor muito maior do que o mostrado.",
+  "outros_nomes": "golpe do presente, golpe do brinde, golpe da taxa de entrega do presente",
+  "arquivo": "golpes/compras/falso-presente-com-taxa.md"
+ },
+ {
+  "titulo": "Falso produto de saúde \"milagroso\"",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um anúncio vende medicamento ou produto de saúde famoso como se fosse a solução milagrosa — pede Pix adiantado e entrega produto falso, adulterado ou nada. Além do dinheiro, você arrisca a sua saúde.",
+  "outros_nomes": "golpe do emagrecedor, remédio falso vendido online, produto de saúde falso",
+  "arquivo": "golpes/compras/falso-produto-de-saude.md"
+ },
+ {
+  "titulo": "Golpe da assinatura escondida",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Você aceita uma \"amostra grátis\" ou um teste pagando só o frete — e, sem perceber, entra numa assinatura cara que desconta todo mês, com o cancelamento escondido de propósito.",
+  "outros_nomes": "amostra grátis que vira assinatura, teste gratuito cobrado, assinatura recorrente escondida",
+  "arquivo": "golpes/compras/golpe-da-assinatura-escondida.md"
+ },
+ {
+  "titulo": "Golpe do sinal para reserva",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Em qualquer compra — carro, imóvel, serviço, festa — o \"vendedor\" pressiona você a pagar um sinal imediato por Pix \"para não perder a oportunidade\"; pago o sinal, ele some, e a oportunidade nunca existiu.",
+  "outros_nomes": "golpe da entrada para segurar, sinal urgente por Pix, reserva falsa",
+  "arquivo": "golpes/compras/golpe-do-sinal-para-reserva.md"
+ },
+ {
+  "titulo": "Loja virtual falsa",
+  "categoria": "compras",
+  "categoria_nome": "Compras",
+  "frase": "Um site que imita uma loja conhecida — ou uma loja que nem existe — anuncia produtos com preço muito abaixo do mercado, recebe por Pix ou boleto e nunca entrega nada.",
+  "outros_nomes": "site falso de compras, loja que não existe, site clonado de loja",
+  "arquivo": "golpes/compras/loja-virtual-falsa.md"
+ },
+ {
+  "titulo": "Aluguel de conta (virar laranja)",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Alguém oferece pagar uma \"comissão\" para você **emprestar sua conta bancária** — receber dinheiro nela e repassar para outra pessoa. Esse dinheiro é de golpe e de crime, e quem responde por ele é **você**: sua conta vira conta de laranja.",
+  "outros_nomes": "golpe do aluguel de conta, conta laranja, emprestar a conta por comissão",
+  "arquivo": "golpes/financeiros/aluguel-de-conta-laranja.md"
+ },
+ {
+  "titulo": "Boleto falso",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Você recebe um boleto que parece o de uma conta, compra ou serviço verdadeiro — mas o código de barras direciona o pagamento para a conta do criminoso.",
+  "outros_nomes": "boleto fraudado, boleto adulterado, falso boleto de cobrança",
+  "arquivo": "golpes/financeiros/boleto-falso.md"
+ },
+ {
+  "titulo": "Comprovante de Pix falso ou agendado",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "O \"comprador\" mostra ou manda a foto de um comprovante de Pix — falso, editado ou de um Pix apenas **agendado** (que nunca é pago) — e leva o produto sem ter pago nada.",
+  "outros_nomes": "golpe do comprovante falso, golpe do Pix agendado, falso comprovante de pagamento",
+  "arquivo": "golpes/financeiros/comprovante-de-pix-falso-ou-agendado.md"
+ },
+ {
+  "titulo": "Falsa central telefônica",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Um criminoso liga (ou manda SMS) fingindo ser a central do seu banco, diz que há um problema urgente na sua conta e te conduz a entregar senhas, códigos ou a fazer um Pix — para a conta dele.",
+  "outros_nomes": "falsa central de atendimento, golpe do 0800 falso, call phishing",
+  "arquivo": "golpes/financeiros/falsa-central-telefonica.md"
+ },
+ {
+  "titulo": "Falsa renegociação de dívida",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Uma mensagem oferece quitar sua dívida com um desconto enorme e \"limpar seu nome\" — mas o boleto ou o Pix do \"acordo\" vai para a conta do criminoso, e sua dívida de verdade continua existindo.",
+  "outros_nomes": "golpe do limpa-nome falso, falsa quitação de dívida, falso acordo de renegociação",
+  "arquivo": "golpes/financeiros/falsa-renegociacao-de-divida.md"
+ },
+ {
+  "titulo": "Falso empréstimo com taxa antecipada",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Uma \"empresa\" oferece empréstimo fácil e rápido, até para quem está negativado, mas exige o pagamento **antecipado** de uma \"taxa\", \"seguro\" ou \"custas\" — você paga e o empréstimo nunca chega.",
+  "outros_nomes": "golpe do empréstimo fácil, golpe da taxa antecipada, falso crédito aprovado",
+  "arquivo": "golpes/financeiros/falso-emprestimo-taxa-antecipada.md"
+ },
+ {
+  "titulo": "Falso estorno de compra",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Alguém liga ou manda mensagem dizendo ser da loja ou do banco, afirma que uma compra sua será estornada (devolvida) e pede dados do cartão, um código ou um Pix de \"confirmação\" — e é aí que o dinheiro sai de você, em vez de voltar.",
+  "outros_nomes": "golpe do estorno, falsa devolução, estorno que pede confirmação",
+  "arquivo": "golpes/financeiros/falso-estorno.md"
+ },
+ {
+  "titulo": "Falso suporte técnico e acesso remoto",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Alguém fingindo ser do banco ou do \"suporte\" manda você instalar um aplicativo de **acesso remoto** e, com o controle do seu celular ou computador, faz Pix e transferências da sua conta bem na sua frente — é o chamado golpe da **\"mão fantasma\"**.",
+  "outros_nomes": "golpe da mão fantasma, golpe do acesso remoto, falso suporte do banco",
+  "arquivo": "golpes/financeiros/falso-suporte-tecnico-acesso-remoto.md"
+ },
+ {
+  "titulo": "Maquininha com visor quebrado",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Na hora de pagar com cartão, a maquininha está com o visor quebrado, apagado ou escondido — você não vê o valor, e o criminoso cobra **muito mais** do que o combinado.",
+  "outros_nomes": "golpe da maquininha, golpe do visor danificado, golpe do entregador com maquininha",
+  "arquivo": "golpes/financeiros/maquininha-com-visor-quebrado.md"
+ },
+ {
+  "titulo": "Phishing — link falso de banco",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Você recebe uma mensagem com um link para uma página **falsa**, igualzinha à do seu banco; ao digitar senha e dados lá, você entrega tudo direto para o criminoso.",
+  "outros_nomes": "phishing bancário, link falso por SMS, página falsa do banco, smishing",
+  "arquivo": "golpes/financeiros/phishing-link-falso-de-banco.md"
+ },
+ {
+  "titulo": "Pix \"errado\" e devolução para outra conta",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Um Pix cai na sua conta, alguém diz que mandou por engano e pede que você devolva o dinheiro para **outra chave ou outra conta** — e é aí que mora o golpe: o Pix original veio de uma conta roubada ou clonada, e você acaba perdendo o seu próprio dinheiro.",
+  "outros_nomes": "golpe do Pix errado, golpe da devolução do Pix, falso Pix por engano",
+  "arquivo": "golpes/financeiros/pix-errado-e-devolucao.md"
+ },
+ {
+  "titulo": "Troca de cartão",
+  "categoria": "financeiros",
+  "categoria_nome": "Financeiros",
+  "frase": "Durante um pagamento, o falso vendedor ou entregador observa você digitar a senha e, na hora de devolver o cartão, entrega **outro cartão parecido** no lugar — ficando com o seu cartão **e** a sua senha para gastar tudo.",
+  "outros_nomes": "golpe da troca do cartão, cartão trocado na maquininha, golpe do falso vendedor",
+  "arquivo": "golpes/financeiros/troca-de-cartao.md"
+ },
+ {
+  "titulo": "Falsa dívida ativa",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Você recebe uma cobrança de \"dívida ativa\" ou de protesto com boleto ou Pix e ameaça de bloqueio do CPF ou da conta — mas a cobrança é falsa, e o dinheiro vai para o criminoso.",
+  "outros_nomes": "falsa cobrança de dívida ativa, falso protesto, boleto falso da Procuradoria",
+  "arquivo": "golpes/governo/falsa-divida-ativa.md"
+ },
+ {
+  "titulo": "Falsa intimação judicial",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Um falso \"oficial de justiça\" ou \"funcionário do tribunal\" entra em contato por WhatsApp ou telefone dizendo que você será bloqueado ou penhorado — e cobra uma taxa por Pix para \"evitar\" isso, ou pede seus dados.",
+  "outros_nomes": "falso oficial de justiça, falsa cobrança de tribunal, golpe da penhora por WhatsApp",
+  "arquivo": "golpes/governo/falsa-intimacao-judicial.md"
+ },
+ {
+  "titulo": "Falsa restituição de Imposto de Renda",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Uma mensagem avisa que sua restituição do Imposto de Renda está \"disponível\" ou \"bloqueada\" e manda um link para confirmar dados ou pagar uma taxa — o link é uma página falsa da Receita, feita para roubar seus dados ou seu dinheiro.",
+  "outros_nomes": "golpe da restituição do IR, restituição disponível falsa, página falsa da Receita",
+  "arquivo": "golpes/governo/falsa-restituicao-de-imposto-de-renda.md"
+ },
+ {
+  "titulo": "Falsa taxa dos Correios",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Uma mensagem diz que sua encomenda está \"retida\" ou \"aguardando taxa\" e pede um pagamento rápido por link para liberar a entrega — a página imita os Correios, mas a taxa é falsa.",
+  "outros_nomes": "encomenda retida falsa, taxa de liberação dos Correios, taxa de entrega falsa",
+  "arquivo": "golpes/governo/falsa-taxa-dos-correios.md"
+ },
+ {
+  "titulo": "Falso CPF irregular",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Você recebe um aviso de que seu CPF está \"irregular\" ou \"suspenso\" e um link para \"regularizar\" pagando uma taxa — mas o site é falso: a situação do CPF se consulta **de graça** no site verdadeiro da Receita Federal.",
+  "outros_nomes": "falso CPF suspenso, falsa regularização de CPF, golpe do CPF irregular",
+  "arquivo": "golpes/governo/falso-cpf-irregular.md"
+ },
+ {
+  "titulo": "Falso CadÚnico e Bolsa Família",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Alguém cobra para fazer ou atualizar seu Cadastro Único, manda um link ou aplicativo falso do Bolsa Família, ou promete \"liberar\" o benefício — mas cadastro de verdade é gratuito, é feito no CRAS da sua cidade, e nenhum benefício é liberado por mensagem.",
+  "outros_nomes": "golpe do Bolsa Família, falso cadastro do CadÚnico, intermediário do benefício",
+  "arquivo": "golpes/governo/falso-cadunico-e-bolsa-familia.md"
+ },
+ {
+  "titulo": "Falso DAS e golpe do MEI",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "O MEI recebe por e-mail ou WhatsApp um boleto ou Pix falso do DAS (a guia mensal do MEI), ou encontra um site que cobra para abrir/regularizar o MEI — mas o DAS verdadeiro só se gera no gov.br, e abrir MEI é gratuito.",
+  "outros_nomes": "boleto falso do DAS, falso site do MEI, cobrança falsa para abrir MEI",
+  "arquivo": "golpes/governo/falso-das-e-mei.md"
+ },
+ {
+  "titulo": "Falso Detran — multa, licenciamento e CNH",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Chega uma notificação de multa, de licenciamento vencido ou de \"CNH suspensa por pontos\" com um link ou boleto para pagar na hora — é falsa, e o pagamento vai para o criminoso.",
+  "outros_nomes": "multa falsa por mensagem, CNH suspensa falsa, licenciamento falso",
+  "arquivo": "golpes/governo/falso-detran-multa-e-cnh.md"
+ },
+ {
+  "titulo": "Falso FGTS — saque e saque-aniversário",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Um site, anúncio ou mensagem promete consultar ou liberar seu FGTS (ou o saque-aniversário) rapidinho — mas é falso: rouba sua senha, seus dados ou cobra uma \"taxa\" por um serviço que é gratuito e só existe nos canais da Caixa.",
+  "outros_nomes": "golpe do FGTS, site falso do FGTS, liberação falsa do saque-aniversário",
+  "arquivo": "golpes/governo/falso-fgts-saque.md"
+ },
+ {
+  "titulo": "Falso INSS — benefício bloqueado",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Alguém liga ou manda mensagem dizendo ser do INSS e avisa que seu benefício será bloqueado se você não fizer \"prova de vida\" ou \"recadastramento\" urgente por um link ou telefone — é golpe para roubar seus dados ou seu dinheiro.",
+  "outros_nomes": "golpe da prova de vida falsa, recadastramento falso do INSS, falso servidor do INSS",
+  "arquivo": "golpes/governo/falso-inss-beneficio-bloqueado.md"
+ },
+ {
+  "titulo": "Falso IPVA e licenciamento estadual",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Você recebe uma cobrança de IPVA ou licenciamento com desconto grande para pagar por Pix ou boleto — mas o dinheiro vai para o criminoso, e o imposto de verdade continua sem pagar.",
+  "outros_nomes": "boleto falso de IPVA, desconto falso de IPVA, falso licenciamento de veículo",
+  "arquivo": "golpes/governo/falso-ipva-e-licenciamento-estadual.md"
+ },
+ {
+  "titulo": "Falso alvará e taxa de prefeitura",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Sua empresa recebe um boleto ou e-mail cobrando \"taxa de alvará\" ou \"taxa de fiscalização\" da prefeitura — mas a cobrança é falsa, e quem recebe é o criminoso.",
+  "outros_nomes": "falsa taxa de fiscalização, falso boleto de alvará, falsa cobrança municipal para empresas",
+  "arquivo": "golpes/governo/falso-alvara-e-taxa-de-prefeitura.md"
+ },
+ {
+  "titulo": "Falso atendimento gov.br",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Um site, aplicativo ou \"suporte\" falso imita o gov.br e rouba sua senha da conta gov.br — a conta que abre a porta de quase todos os serviços do governo no seu nome.",
+  "outros_nomes": "site falso do gov.br, falso suporte gov.br, roubo da conta gov.br",
+  "arquivo": "golpes/governo/falso-atendimento-govbr.md"
+ },
+ {
+  "titulo": "Falso concurso público",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Um site ou anúncio divulga um concurso que não existe (ou copia um verdadeiro) e cobra a \"taxa de inscrição\" para a conta do criminoso — ou vende uma apostila \"oficial\" de um órgão que não vende apostila nenhuma.",
+  "outros_nomes": "concurso falso, edital falso, apostila oficial falsa",
+  "arquivo": "golpes/governo/falso-concurso-publico.md"
+ },
+ {
+  "titulo": "Falso consignado do INSS",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Um empréstimo consignado ou cartão de benefício aparece descontando do seu pagamento do INSS sem você ter pedido — ou um falso correspondente te convence a fazer uma \"portabilidade\" e desvia o dinheiro que deveria cair na sua conta.",
+  "outros_nomes": "consignado sem autorização, portabilidade falsa do INSS, empréstimo de aposentado sem pedido",
+  "arquivo": "golpes/governo/falso-consignado-inss.md"
+ },
+ {
+  "titulo": "Falso imposto de importação",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Chega uma mensagem dizendo que sua encomenda internacional foi taxada e que você precisa pagar o \"imposto\" por um link ou Pix — mas a cobrança é falsa e o dinheiro vai para o criminoso.",
+  "outros_nomes": "taxa de importação falsa, imposto da encomenda internacional, taxa alfandegária falsa",
+  "arquivo": "golpes/governo/falso-imposto-de-importacao.md"
+ },
+ {
+  "titulo": "Falso precatório",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Um \"advogado\" ou \"servidor\" avisa que você tem um precatório (dinheiro de processo ganho contra o governo) pronto para receber — mas, antes, pede um depósito de \"custas\" ou \"imposto\" para liberar. É golpe: tribunal nenhum pede depósito para liberar precatório.",
+  "outros_nomes": "golpe do precatório, liberação falsa de processo, falso advogado de precatório",
+  "arquivo": "golpes/governo/falso-precatorio.md"
+ },
+ {
+  "titulo": "Falso programa habitacional",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Um site, anúncio ou \"intermediário\" cobra taxa para cadastrar você no Minha Casa Minha Vida ou em programa de moradia do governo — mas o cadastro verdadeiro é **gratuito**, e o dinheiro da taxa some com o criminoso.",
+  "outros_nomes": "cadastro pago do Minha Casa Minha Vida, falso cadastro de moradia, golpe da casa própria",
+  "arquivo": "golpes/governo/falso-programa-habitacional.md"
+ },
+ {
+  "titulo": "Falso recadastramento de aposentado",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Alguém liga ou manda mensagem dizendo que você precisa fazer um \"recadastramento urgente\" do benefício, coleta seus dados e uma selfie — e usa isso para abrir contas e fazer empréstimos no seu nome.",
+  "outros_nomes": "falso recadastramento do INSS, falsa atualização cadastral de aposentado, golpe da selfie do aposentado",
+  "arquivo": "golpes/governo/falso-recadastramento-de-aposentado.md"
+ },
+ {
+  "titulo": "Falso título de eleitor",
+  "categoria": "governo",
+  "categoria_nome": "Governo",
+  "frase": "Você recebe uma mensagem dizendo que tem multa eleitoral, que seu título foi cancelado ou que precisa \"regularizar\" pagando uma taxa — mas é um site ou Pix falso criado para roubar seu dinheiro e seus dados.",
+  "outros_nomes": "falsa multa eleitoral, falso cancelamento de título, falsa regularização eleitoral",
+  "arquivo": "golpes/governo/falso-titulo-de-eleitor.md"
+ },
+ {
+  "titulo": "Falsa corretora de forex e ações internacionais",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Um site com cara de corretora estrangeira, um cadastro facílimo e um \"gerente de conta\" atencioso convencem você a depositar cada vez mais — na tela o saldo cresce, mas o saque nunca é liberado, porque a corretora não existe.",
+  "outros_nomes": "falsa corretora internacional, golpe do gerente de conta, plataforma falsa de forex",
+  "arquivo": "golpes/investimentos/falsa-corretora-e-forex.md"
+ },
+ {
+  "titulo": "Falso assessor e deepfake de famoso",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Golpistas criam perfis falsos de assessores e influenciadores de finanças — ou anúncios com **vídeos falsos gerados por inteligência artificial** (deepfake) de famosos recomendando um investimento — para levar você a depositar em plataformas falsas ou fazer Pix para contas deles.",
+  "outros_nomes": "perfil falso de influenciador de finanças, anúncio com vídeo falso de famoso, falso especialista de investimentos",
+  "arquivo": "golpes/investimentos/falso-assessor-e-deepfake-de-famoso.md"
+ },
+ {
+  "titulo": "Falso day trade e mentoria de renda garantida",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Um \"mentor\" que exibe carros, viagens e prints de lucros vende a promessa de renda garantida com day trade — você paga o curso, segue as orientações (ou o \"robô\" indicado) e perde o dinheiro; no fim, a culpa é jogada em você.",
+  "outros_nomes": "golpe do mentor de day trade, curso de renda garantida, robô trader milagroso",
+  "arquivo": "golpes/investimentos/falso-day-trade-e-mentoria.md"
+ },
+ {
+  "titulo": "Falso fundo e clube de investimento",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Um \"fundo\" ou clube fechado, divulgado por conhecidos e redes sociais, promete rendimento alto todo mês e mostra extratos impecáveis — mas não tem registro na CVM, e o resgate é adiado até o esquema travar e o dinheiro sumir.",
+  "outros_nomes": "fundo fechado falso, clube de investimento de conhecidos, rentabilidade mensal garantida",
+  "arquivo": "golpes/investimentos/falso-fundo-e-clube-de-investimento.md"
+ },
+ {
+  "titulo": "Falso robô de investimento e de apostas",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Um \"robô\" vendido como capaz de operar no mercado — ou de acertar apostas — automaticamente e **com lucro garantido**: ou o robô não existe, ou ele só serve para levar você a depositar numa plataforma falsa, onde o dinheiro some.",
+  "outros_nomes": "robô de operações, robô de sinais, bot de lucro garantido, robô de apostas esportivas",
+  "arquivo": "golpes/investimentos/falso-robo-de-investimento-e-apostas.md"
+ },
+ {
+  "titulo": "Golpe da herança internacional",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Você recebe a notícia de uma herança de um parente distante, um prêmio de loteria estrangeira ou um \"fundo\" milionário no exterior em seu nome — mas, para liberar, precisa pagar taxas antecipadas, uma atrás da outra, por um dinheiro que **não existe**.",
+  "outros_nomes": "herança de parente distante no exterior, prêmio de loteria estrangeira, fundo internacional bloqueado, golpe do adiantamento de taxas",
+  "arquivo": "golpes/investimentos/golpe-da-heranca-internacional.md"
+ },
+ {
+  "titulo": "Golpe do airdrop e da carteira cripto conectada",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Uma mensagem anuncia tokens gratuitos ou uma recompensa para quem \"conectar a carteira\" num site — o site é falso, e ao conectar e confirmar, a vítima autoriza sem perceber a saída das suas criptomoedas, que somem em minutos.",
+  "outros_nomes": "airdrop falso, token gratuito falso, site falso de recompensa cripto",
+  "arquivo": "golpes/investimentos/golpe-do-airdrop-e-carteira-cripto.md"
+ },
+ {
+  "titulo": "Golpe do empréstimo para investir",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Alguém convence você de que uma oportunidade de investimento é tão certa que vale pegar empréstimo ou usar todo o limite do cartão para entrar — o investimento é falso, e você fica com a dívida de verdade e sem o dinheiro.",
+  "outros_nomes": "empréstimo para aplicar no investimento, investir com dinheiro emprestado, usar o limite do cartão para investir",
+  "arquivo": "golpes/investimentos/golpe-do-emprestimo-para-investir.md"
+ },
+ {
+  "titulo": "Pirâmide financeira",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Um \"investimento\" que promete rendimento alto e garantido, mas não investe em nada: ele paga quem entrou antes com o dinheiro de quem entra depois — e ainda dá bônus por recrutar gente nova. Quando param de entrar pessoas, o esquema quebra e **quem entrou por último perde tudo**.",
+  "outros_nomes": "esquema de pirâmide, esquema Ponzi, investimento com bônus por indicação",
+  "arquivo": "golpes/investimentos/golpe-da-piramide-financeira.md"
+ },
+ {
+  "titulo": "Plataforma falsa de cripto",
+  "categoria": "investimentos",
+  "categoria_nome": "Investimentos",
+  "frase": "Um site ou aplicativo que imita uma corretora de criptomoedas mostra seu dinheiro \"rendendo\" na tela — mas é tudo encenação: quando você tenta sacar, pedem mais dinheiro de \"taxa\", e no fim a plataforma some com tudo o que você depositou.",
+  "outros_nomes": "falso investimento em criptomoedas, aplicativo falso de investimento, falsa corretora de cripto",
+  "arquivo": "golpes/investimentos/plataforma-falsa-de-cripto.md"
+ },
+ {
+  "titulo": "Clonagem de WhatsApp (código de 6 dígitos)",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "O golpista cadastra o seu número em outro celular e faz você entregar o código de 6 dígitos que o WhatsApp manda por SMS — com esse código, ele assume a sua conta e pede dinheiro aos seus contatos fingindo ser você.",
+  "outros_nomes": "golpe do código do WhatsApp, roubo de conta do WhatsApp, sequestro de WhatsApp",
+  "arquivo": "golpes/mensagens/clonagem-de-whatsapp.md"
+ },
+ {
+  "titulo": "Emprego de tarefas por mensagem",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Um falso \"emprego\" por WhatsApp ou Telegram paga valores pequenos por tarefas simples no começo — e depois exige depósitos cada vez maiores para você \"sacar\" ganhos que não existem.",
+  "outros_nomes": "golpe da tarefa, emprego de curtir vídeos, renda extra por tarefas, golpe do \"trabalho online\"",
+  "arquivo": "golpes/mensagens/emprego-de-tarefas-por-mensagem.md"
+ },
+ {
+  "titulo": "Falsa atualização cadastral por mensagem",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Uma mensagem fingindo ser seu banco, sua operadora ou um órgão do governo diz que você precisa \"atualizar o cadastro urgente\" por um link, sob ameaça de bloqueio — a página é falsa e rouba suas senhas e seus dados.",
+  "outros_nomes": "atualização cadastral urgente, recadastramento falso, golpe do cadastro bloqueado",
+  "arquivo": "golpes/mensagens/falsa-atualizacao-cadastral-por-mensagem.md"
+ },
+ {
+  "titulo": "Falsa pesquisa remunerada",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Uma \"pesquisa remunerada\" promete pagar bem por suas respostas, mas o cadastro serve para roubar seus dados bancários, fazer você instalar um aplicativo perigoso ou pagar uma taxa para liberar um pagamento que não existe.",
+  "outros_nomes": "pesquisa paga falsa, opinião remunerada, golpe da pesquisa com prêmio",
+  "arquivo": "golpes/mensagens/falsa-pesquisa-remunerada.md"
+ },
+ {
+  "titulo": "Falsa recuperação de conta (\"suporte\" falso)",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Um falso \"suporte\" da rede social ou do WhatsApp te procura por mensagem ou e-mail oferecendo recuperar, desbloquear ou \"verificar\" a sua conta — e, no processo, rouba a sua conta ou cobra um pagamento por um serviço que a plataforma faz de graça.",
+  "outros_nomes": "falso suporte de rede social, falsa verificação de conta, suporte falso do WhatsApp",
+  "arquivo": "golpes/mensagens/falsa-recuperacao-de-conta.md"
+ },
+ {
+  "titulo": "Falso anúncio em marketplace",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Um anúncio falso (ou um comprador falso) em marketplace ou site de classificados usa preço muito baixo e pressa para tirar você da plataforma e fazer você pagar — ou \"receber\" — por um link ou Pix falso. Fora da plataforma, não há proteção nenhuma.",
+  "outros_nomes": "golpe do marketplace, vendedor falso na OLX, comprador falso, golpe do frete falso",
+  "arquivo": "golpes/mensagens/falso-anuncio-marketplace.md"
+ },
+ {
+  "titulo": "Falso atendente pós-compra",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Depois de uma compra verdadeira, um falso \"atendente da loja ou da transportadora\" entra em contato sabendo detalhes do seu pedido e pede dados, um código ou o pagamento de uma \"taxa\" para concluir a entrega ou o reembolso — e rouba seu dinheiro ou sua conta.",
+  "outros_nomes": "falso atendente da transportadora, golpe da taxa de entrega, falso suporte da loja",
+  "arquivo": "golpes/mensagens/falso-atendente-pos-compra.md"
+ },
+ {
+  "titulo": "Falso grupo de investimentos",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Um grupo de WhatsApp ou Telegram com um \"professor\" e vários membros mostrando lucros convence você a investir numa plataforma falsa — na tela o dinheiro \"rende\", mas na hora de sacar aparece sempre uma taxa nova, e o valor nunca sai.",
+  "outros_nomes": "grupo VIP de investimentos, golpe do professor de investimentos, plataforma falsa de cripto",
+  "arquivo": "golpes/mensagens/falso-grupo-de-investimentos.md"
+ },
+ {
+  "titulo": "Falso parente no WhatsApp (\"troquei de número\")",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Um número desconhecido manda mensagem com a foto de um parente seu (copiada de rede social), diz que trocou de número e, depois de um pouco de conversa, pede um Pix urgente — o dinheiro vai para o criminoso.",
+  "outros_nomes": "golpe do novo número, falso filho, falso parente",
+  "arquivo": "golpes/mensagens/falso-parente-whatsapp.md"
+ },
+ {
+  "titulo": "Falso prêmio ou sorteio",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Chega a mensagem de que você ganhou um prêmio, sorteio ou campanha — que você nunca participou — e, para \"liberar\" o prêmio, pedem uma taxa, seus dados ou um clique em link: o prêmio não existe, e quem perde dinheiro é você.",
+  "outros_nomes": "golpe do prêmio, falso sorteio, prêmio com taxa, campanha falsa",
+  "arquivo": "golpes/mensagens/falso-premio-ou-sorteio.md"
+ },
+ {
+  "titulo": "Golpe do amor (romance falso)",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Uma pessoa encantadora aparece num aplicativo de namoro ou rede social, constrói um relacionamento de semanas ou meses — sem nunca encontrar você — e, quando a confiança está total, começa a pedir dinheiro: para uma emergência, um investimento \"garantido\" ou para \"viajar e te conhecer\".",
+  "outros_nomes": "golpe do namoro online, romance scam, falso relacionamento, catfish financeiro",
+  "arquivo": "golpes/mensagens/golpe-do-amor-romance.md"
+ },
+ {
+  "titulo": "Golpe dos pontos expirando",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Uma mensagem diz que seus pontos ou milhas vão expirar **hoje** e manda um link para \"resgatar\" — a página é falsa e serve para roubar a senha do seu banco ou cobrar uma taxa por um resgate que nunca acontece.",
+  "outros_nomes": "pontos expirando hoje, golpe das milhas, resgate de pontos falso, pontos do cartão expirando",
+  "arquivo": "golpes/mensagens/golpe-dos-pontos-expirando.md"
+ },
+ {
+  "titulo": "Pedido de código de verificação",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Alguém pede que você repasse um código que chegou por SMS no seu celular — de banco, WhatsApp, rede social ou entrega — com qualquer desculpa: esse código é a chave da **sua** conta, e quem recebe ele entra nela como se fosse você.",
+  "outros_nomes": "golpe do código por SMS, repasse de código, código de confirmação",
+  "arquivo": "golpes/mensagens/pedido-de-codigo-de-verificacao.md"
+ },
+ {
+  "titulo": "Perfil clonado pedindo Pix",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "O golpista cria um perfil novo com a foto e o nome de alguém que você conhece e te aborda pedindo um Pix urgente — a pessoa verdadeira nem sabe: a conta dela não foi invadida, foi **copiada**.",
+  "outros_nomes": "perfil falso de conhecido, clone de WhatsApp sem roubo de conta, falso perfil em rede social",
+  "arquivo": "golpes/mensagens/perfil-clonado-pedindo-pix.md"
+ },
+ {
+  "titulo": "Perfil falso de loja em rede social",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Um perfil que imita uma loja conhecida anuncia uma promoção imperdível, pede o pagamento por Pix para a conta de uma pessoa física — e o produto nunca chega.",
+  "outros_nomes": "loja falsa no Instagram, perfil clonado de loja, promoção falsa em rede social",
+  "arquivo": "golpes/mensagens/perfil-falso-de-loja-em-rede-social.md"
+ },
+ {
+  "titulo": "QR Code falso",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Um QR Code adulterado — colado por cima do verdadeiro ou enviado por mensagem — faz o seu Pix ir para a conta do golpista em vez de ir para a loja, o estacionamento ou a campanha que você queria pagar.",
+  "outros_nomes": "QR Code adulterado, QR Code trocado, golpe do QR Code do Pix",
+  "arquivo": "golpes/mensagens/qr-code-falso.md"
+ },
+ {
+  "titulo": "Sequestro virtual (falso sequestro)",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "Você recebe uma ligação desesperada dizendo que um parente foi sequestrado ou sofreu um acidente, com choro e gritos ao fundo, e a exigência de um Pix imediato — mas o parente está bem: é tudo encenação para você pagar sem pensar.",
+  "outros_nomes": "golpe do falso sequestro, falso acidente de parente, sequestro por telefone",
+  "arquivo": "golpes/mensagens/sequestro-virtual.md"
+ },
+ {
+  "titulo": "Troca de chip (SIM swap)",
+  "categoria": "mensagens",
+  "categoria_nome": "Mensagens e redes",
+  "frase": "O criminoso, usando seus dados vazados, convence a operadora a transferir o **seu número** para um chip dele — seu celular fica sem sinal, e ele passa a receber suas ligações e SMS, incluindo os códigos para entrar no seu WhatsApp, e-mail e banco.",
+  "outros_nomes": "SIM swap, sequestro de linha, portabilidade fraudulenta, clonagem de chip",
+  "arquivo": "golpes/mensagens/troca-de-chip-sim-swap.md"
+ },
+ {
+  "titulo": "Falso ajudante de caixa eletrônico",
+  "categoria": "rua",
+  "categoria_nome": "Rua e presencial",
+  "frase": "No caixa eletrônico, uma pessoa muito \"prestativa\" oferece ajuda, observa sua senha, distrai você e pode **trocar seu cartão** ou induzir você a fazer a operação que ela quer — depois, usa seu cartão e sua senha para esvaziar a conta.",
+  "outros_nomes": "golpe do ajudante no caixa eletrônico, falso funcionário no autoatendimento",
+  "arquivo": "golpes/rua/falso-ajudante-de-caixa-eletronico.md"
+ },
+ {
+  "titulo": "Falso técnico em casa",
+  "categoria": "rua",
+  "categoria_nome": "Rua e presencial",
+  "frase": "Uma pessoa se apresenta como técnico da companhia de energia, água, gás, internet ou de outra empresa, diz que precisa fazer uma \"vistoria\" ou um reparo urgente — e cobra uma taxa no cartão, fotografa seus documentos ou usa a visita para conhecer sua casa e seus dados.",
+  "outros_nomes": "falso funcionário de concessionária, falsa vistoria em casa, falso técnico de empresa",
+  "arquivo": "golpes/rua/falso-tecnico-em-casa.md"
+ },
+ {
+  "titulo": "Golpe da demonstração presencial",
+  "categoria": "rua",
+  "categoria_nome": "Rua e presencial",
+  "frase": "Vendedores fazem uma demonstração envolvente na sua casa — panelas, colchões, purificadores, produtos de \"saúde\" — e, com muita conversa e pressão, fazem você assinar na hora uma compra superfaturada, muitas vezes com um financiamento escondido que você só descobre depois.",
+  "outros_nomes": "venda presencial sob pressão, golpe da panela e do colchão, venda com financiamento escondido",
+  "arquivo": "golpes/rua/golpe-da-demonstracao-presencial.md"
+ },
+ {
+  "titulo": "Golpe do bilhete premiado",
+  "categoria": "rua",
+  "categoria_nome": "Rua e presencial",
+  "frase": "Um estranho diz que tem um bilhete premiado, mas que \"não pode resgatar\", e oferece dividir o prêmio com você — desde que você entregue um dinheiro como \"garantia\". O bilhete não vale nada e o dinheiro some com os golpistas.",
+  "outros_nomes": "golpe do bilhete da loteria, golpe do prêmio dividido",
+  "arquivo": "golpes/rua/golpe-do-bilhete-premiado.md"
+ },
+ {
+  "titulo": "Golpe do troco e da nota",
+  "categoria": "rua",
+  "categoria_nome": "Rua e presencial",
+  "frase": "Na hora de pagar ou devolver o troco, o golpista cria uma confusão rápida com notas e valores — diz que você deu uma nota menor, troca a nota verdadeira por outra ou embaralha o troco — para ficar com dinheiro a mais seu ou do comércio.",
+  "outros_nomes": "golpe do troco errado, golpe da nota trocada, golpe da nota falsa",
+  "arquivo": "golpes/rua/golpe-do-troco-e-da-nota.md"
+ },
+ {
+  "titulo": "Falsa cobrança de assinatura",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Um e-mail ou mensagem diz que o pagamento da sua assinatura foi recusado e pede para \"atualizar o cartão\" num link — a página é falsa e rouba os dados do seu cartão.",
+  "outros_nomes": "pagamento recusado falso, atualização de cartão falsa, falso streaming",
+  "arquivo": "golpes/servicos/falsa-cobranca-de-assinatura.md"
+ },
+ {
+  "titulo": "Falsa mudança de titularidade e religação",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Depois de uma mudança de casa ou de um corte verdadeiro de luz ou água, um falso atendente da companhia cobra uma \"taxa de religação urgente\" por Pix para uma conta de pessoa — a religação de verdade é pedida no canal oficial e cobrada na fatura, nunca assim.",
+  "outros_nomes": "falsa taxa de religação, falso atendente da companhia de energia, golpe da religação urgente",
+  "arquivo": "golpes/servicos/falsa-mudanca-de-titularidade-e-religacao.md"
+ },
+ {
+  "titulo": "Falsa operadora — linha será suspensa",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Uma mensagem diz que sua linha de celular será cancelada por uma fatura atrasada e manda um link para pagar — mas o link é falso e o pagamento vai para o golpista, ou a página rouba seus dados.",
+  "outros_nomes": "golpe da linha cancelada, falsa fatura da operadora, SMS de suspensão da linha",
+  "arquivo": "golpes/servicos/falsa-operadora-linha-suspensa.md"
+ },
+ {
+  "titulo": "Falsa segunda via de conta",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Você recebe uma \"segunda via\" da conta de luz, água ou internet que parece verdadeira, mas o código de barras ou o Pix foi trocado — e o pagamento vai para o golpista, não para a companhia.",
+  "outros_nomes": "segunda via falsa de luz, boleto falso de conta de consumo, conta falsa por WhatsApp",
+  "arquivo": "golpes/servicos/falsa-segunda-via-de-conta.md"
+ },
+ {
+  "titulo": "Falsa taxa de entrega de aplicativo",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Logo depois de um pedido verdadeiro num aplicativo de entrega, alguém entra em contato **por fora do app** pedindo uma taxa extra por Pix para \"liberar\" o pedido, o entregador ou um suposto seguro — e o dinheiro some, porque a taxa não existe.",
+  "outros_nomes": "taxa extra do entregador, golpe do delivery por fora do app, falso seguro de entrega",
+  "arquivo": "golpes/servicos/falsa-taxa-de-entrega-de-aplicativo.md"
+ },
+ {
+  "titulo": "Falsa vistoria e falso seguro",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Depois de uma compra de veículo, de um acidente ou de um sinistro verdadeiro, um falso \"funcionário da seguradora\" cobra por telefone ou Pix uma taxa de vistoria, de renovação ou de \"liberação\" que não existe — e some com o dinheiro e, às vezes, com seus dados.",
+  "outros_nomes": "falsa taxa da seguradora, falsa renovação de seguro, falso vistoriador",
+  "arquivo": "golpes/servicos/falsa-vistoria-e-seguro.md"
+ },
+ {
+  "titulo": "Falso agendamento pago de serviço público",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Um site ou intermediário que imita o órgão público cobra uma \"taxa\" para agendar um atendimento que, no canal oficial, é **gratuito** — você paga e o agendamento não existe, ou seus dados são roubados.",
+  "outros_nomes": "site falso de agendamento, despachante falso online, taxa falsa de agendamento",
+  "arquivo": "golpes/servicos/falso-agendamento-pago-de-servico-publico.md"
+ },
+ {
+  "titulo": "Falso curso com certificado",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Um anúncio de curso \"gratuito do governo\" ou com \"certificado garantido\" pede uma taxa de matrícula ou de certificado — ou rouba seus dados — e o curso, o certificado e a instituição não existem de verdade.",
+  "outros_nomes": "curso gratuito do governo falso, taxa falsa de certificado, curso falso com emprego garantido",
+  "arquivo": "golpes/servicos/falso-curso-com-certificado.md"
+ },
+ {
+  "titulo": "Falso plano de saúde",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Um \"plano de saúde\" muito barato, um falso reembolso ou uma \"atualização cadastral\" do seu plano coletam seu dinheiro e seus dados — e, na hora de usar, você descobre que não tem cobertura nenhuma.",
+  "outros_nomes": "plano de saúde falso barato, falso reembolso do plano, falsa atualização cadastral do plano",
+  "arquivo": "golpes/servicos/falso-plano-de-saude.md"
+ },
+ {
+  "titulo": "Falso suporte de provedor de internet",
+  "categoria": "servicos",
+  "categoria_nome": "Serviços",
+  "frase": "Um falso \"suporte do seu provedor\" liga dizendo que sua internet será cortada ou que há um vírus na sua rede, e manda você instalar um aplicativo no celular ou pagar uma \"taxa técnica\" por Pix — o aplicativo entrega seu aparelho ao golpista, e a taxa some.",
+  "outros_nomes": "falsa taxa técnica, falso técnico de internet, golpe do acesso remoto do provedor",
+  "arquivo": "golpes/servicos/falso-suporte-de-provedor-de-internet.md"
+ }
+]

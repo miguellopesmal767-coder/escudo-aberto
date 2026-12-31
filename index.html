@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escudo Aberto — Atlas Aberto de Golpes do Brasil</title>
+<meta name="description" content="Antes de pagar, consulta o Escudo. Todo golpe conhecido no Brasil, em linguagem simples, com fontes oficiais.">
+<style>
+  :root{
+    --verde:#0b6e4f; --verde-escuro:#084c37; --fundo:#f6f8f7; --cartao:#ffffff;
+    --texto:#14201b; --suave:#5a6b64; --borda:#dde7e2; --alerta:#b3261e; --alerta-fundo:#fdecea;
+    --raio:16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.55;}
+  header{background:linear-gradient(135deg,var(--verde-escuro),var(--verde)); color:#fff; padding:40px 20px 30px; text-align:center;}
+  header .escudo{font-size:52px; line-height:1;}
+  header h1{font-size:34px; letter-spacing:.5px; margin-top:8px;}
+  header p{font-size:18px; opacity:.95; margin-top:6px;}
+  header .lema{font-weight:700; font-size:20px; margin-top:14px; background:rgba(255,255,255,.14); display:inline-block; padding:8px 18px; border-radius:999px;}
+  main{max-width:980px; margin:0 auto; padding:22px 16px 60px;}
+  .emergencia{display:block; width:100%; text-align:center; background:var(--alerta); color:#fff; font-size:19px; font-weight:700; border:none; border-radius:var(--raio); padding:16px; cursor:pointer; margin-bottom:22px; box-shadow:0 4px 14px rgba(179,38,30,.25);}
+  .emergencia small{display:block; font-weight:400; font-size:14px; opacity:.92; margin-top:2px;}
+  .busca{position:sticky; top:10px; z-index:5;}
+  .busca input{width:100%; font-size:19px; padding:16px 18px; border:2px solid var(--borda); border-radius:var(--raio); background:var(--cartao); box-shadow:0 4px 16px rgba(0,0,0,.06); outline:none;}
+  .busca input:focus{border-color:var(--verde);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 6px;}
+  .chip{border:2px solid var(--borda); background:var(--cartao); color:var(--texto); padding:8px 14px; border-radius:999px; font-size:15px; cursor:pointer;}
+  .chip.ativo{background:var(--verde); border-color:var(--verde); color:#fff; font-weight:700;}
+  .contagem{color:var(--suave); font-size:14px; margin:10px 2px;}
+  .grade{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px;}
+  .card{background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:18px; cursor:pointer; text-align:left; width:100%; transition:transform .08s ease, box-shadow .08s ease;}
+  .card:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.08);}
+  .card .cat{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--verde);}
+  .card h3{font-size:19px; margin:6px 0 8px;}
+  .card p{font-size:15px; color:var(--suave);}
+  .vazio{grid-column:1/-1; text-align:center; color:var(--suave); padding:30px 10px; font-size:16px;}
+  #leitura{display:none;}
+  .voltar{background:var(--cartao); border:2px solid var(--borda); border-radius:999px; padding:10px 18px; font-size:16px; cursor:pointer; margin-bottom:18px;}
+  .artigo{background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:26px 22px;}
+  .artigo h1{font-size:28px; margin-bottom:14px; color:var(--verde-escuro);}
+  .artigo h2{font-size:21px; margin:24px 0 8px; color:var(--verde-escuro);}
+  .artigo p,.artigo li{font-size:17px;}
+  .artigo ul,.artigo ol{margin:8px 0 8px 22px;}
+  .artigo li{margin-bottom:5px;}
+  .artigo a{color:var(--verde); word-break:break-word;}
+  .fonte-github{display:inline-block; margin-top:22px; color:var(--verde); font-weight:700;}
+  footer{text-align:center; color:var(--suave); font-size:14px; padding:0 16px 36px;}
+  footer a{color:var(--verde);}
+</style>
+</head>
+<body>
+<header>
+  <div class="escudo">🛡️</div>
+  <h1>ESCUDO ABERTO</h1>
+  <p>Atlas Aberto de Golpes do Brasil</p>
+  <div class="lema">Antes de pagar, consulta o Escudo.</div>
+</header>
+
+<main>
+  <div id="lista">
+    <button class="emergencia" id="btnEmergencia">🚨 Caí num golpe agora<small>Toque aqui: o que fazer nos primeiros minutos</small></button>
+    <div class="busca"><input id="campoBusca" type="search" placeholder="🔎 Digite o golpe: pix, boleto, whatsapp, inss..." aria-label="Buscar golpe"></div>
+    <div class="chips" id="chips"></div>
+    <div class="contagem" id="contagem"></div>
+    <div class="grade" id="grade"></div>
+  </div>
+
+  <div id="leitura">
+    <button class="voltar" id="btnVoltar">← Voltar para a lista</button>
+    <article class="artigo" id="artigo"></article>
+  </div>
+</main>
+
+<footer>
+  Conteúdo aberto e gratuito, com fontes oficiais (Banco Central, Febraban, Polícia Federal, Procons, Receita, INSS, CVM).<br>
+  Projeto no GitHub: <a href="https://github.com/miguellopesmal767-coder/escudo-aberto">github.com/miguellopesmal767-coder/escudo-aberto</a><br>
+  Em emergência, ligue <strong>190</strong>. Este site não substitui o seu banco nem a polícia.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+const REPO = "https://github.com/miguellopesmal767-coder/escudo-aberto/blob/main/";
+let cards = [], categoriaAtiva = "todas";
+
+const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const $ = id => document.getElementById(id);
+
+function renderChips(){
+  const cats = [["todas","Todos"]];
+  const vistos = {};
+  cards.forEach(c => { vistos[c.categoria] = c.categoria_nome; });
+  Object.keys(vistos).sort((a,b)=>vistos[a].localeCompare(vistos[b])).forEach(k => cats.push([k, vistos[k]]));
+  $("chips").innerHTML = cats.map(([k,n]) =>
+    `<button class="chip ${k===categoriaAtiva?'ativo':''}" data-cat="${k}">${n}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(ch => ch.onclick = () => { categoriaAtiva = ch.dataset.cat; renderChips(); renderGrade(); });
+}
+
+function renderGrade(){
+  const q = norm($("campoBusca").value);
+  const filtrados = cards.filter(c =>
+    (categoriaAtiva==="todas" || c.categoria===categoriaAtiva) &&
+    (!q || norm(c.titulo+" "+c.frase+" "+c.outros_nomes+" "+c.categoria_nome).includes(q)));
+  $("contagem").textContent = filtrados.length + (filtrados.length===1 ? " golpe no atlas" : " golpes no atlas");
+  $("grade").innerHTML = filtrados.length ? filtrados.map((c,i) =>
+    `<button class="card" data-arq="${c.arquivo}">
+       <div class="cat">${c.categoria_nome}</div>
+       <h3>${c.titulo}</h3>
+       <p>${c.frase}</p>
+     </button>`).join("")
+    : `<div class="vazio">Nenhum golpe encontrado com essa busca.<br>Tente outra palavra: pix, boleto, whatsapp, banco, inss, amor, emprego...</div>`;
+  document.querySelectorAll(".card").forEach(el => el.onclick = () => abrirCard(el.dataset.arq));
+}
+
+function limparFrontmatter(md){
+  return md.replace(/^---[\s\S]*?---\s*/, "");
+}
+
+function renderSimples(md){
+  // Renderizador de emergência, caso a biblioteca externa não carregue.
+  return md.split("\n").map(l => {
+    l = l.trim();
+    if (l.startsWith("## ")) return "<h2>" + l.slice(3) + "</h2>";
+    if (l.startsWith("# ")) return "<h1>" + l.slice(2) + "</h1>";
+    if (l.startsWith("- ") || /^\d+\.\s/.test(l)) return "<p>• " + l.replace(/^(-|\d+\.)\s*/,"") + "</p>";
+    if (!l) return "";
+    return "<p>" + l.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>") + "</p>";
+  }).join("");
+}
+
+async function abrirArquivo(caminho, tituloFallback){
+  try{
+    const resp = await fetch(caminho);
+    if (!resp.ok) throw new Error("falha");
+    const md = limparFrontmatter(await resp.text());
+    $("artigo").innerHTML = (window.marked ? marked.parse(md) : renderSimples(md)) +
+      `<a class="fonte-github" href="${REPO}${caminho}" target="_blank" rel="noopener">Ver este arquivo no GitHub →</a>`;
+  }catch(e){
+    $("artigo").innerHTML = `<h1>${tituloFallback||"Não foi possível carregar"}</h1>
+      <p>Toque para abrir direto no GitHub:</p>
+      <p><a class="fonte-github" href="${REPO}${caminho}" target="_blank" rel="noopener">Abrir no GitHub →</a></p>`;
+  }
+  $("lista").style.display = "none";
+  $("leitura").style.display = "block";
+  window.scrollTo({top:0});
+}
+
+function abrirCard(arq){ abrirArquivo(arq, "Golpe"); }
+
+$("btnVoltar").onclick = () => {
+  $("leitura").style.display = "none";
+  $("lista").style.display = "block";
+  window.scrollTo({top:0});
+};
+$("btnEmergencia").onclick = () => abrirArquivo("caiu/README.md", "Caí num golpe — o que fazer");
+$("campoBusca").addEventListener("input", renderGrade);
+
+fetch("cards.json").then(r => r.json()).then(d => { cards = d; renderChips(); renderGrade(); })
+  .catch(() => { $("contagem").textContent = "Não foi possível carregar o atlas. Tente recarregar a página."; });
+</script>
+</body>
+</html>

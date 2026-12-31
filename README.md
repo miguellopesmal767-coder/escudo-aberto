@@ -3,6 +3,8 @@
 > **Antes de pagar, consulta o Escudo.**
 > Todo golpe conhecido no Brasil, explicado em linguagem simples, com fonte oficial — de graça, para qualquer pessoa e qualquer IA.
 
+🌐 **Site (com busca, para qualquer pessoa):** https://miguellopesmal767-coder.github.io/escudo-aberto/
+
 **English:** *Open Shield — the Open Scam Atlas of Brazil. Every known scam in Brazil, explained in plain language with official sources — free, for every person and every AI. See [README.en.md](README.en.md).*
 
 ---
