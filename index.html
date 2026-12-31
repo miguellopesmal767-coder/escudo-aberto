@@ -3,160 +3,1406 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>Escudo Aberto — Atlas Aberto de Golpes do Brasil</title>
 <meta name="description" content="Antes de pagar, consulta o Escudo. Todo golpe conhecido no Brasil, em linguagem simples, com fontes oficiais.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%23084c37'/%3E%3Cpath d='M48 13 74 22v23c0 18.5-10.5 30.5-26 38C32.5 75.5 22 63.5 22 45V22Z' fill='%23ffffff'/%3E%3Cpath d='M35 47.5 44.5 57 62 38.5' fill='none' stroke='%230b6e4f' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- Fontes (02): Public Sans + Inter, carregadas SEM bloquear a página -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Public+Sans:wght@700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Public+Sans:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Public+Sans:wght@700;800&display=swap" rel="stylesheet"></noscript>
 <style>
+  /* ============ :root — paleta (01) + correções de contraste (05) + tipografia (02) + layout (03) + motion (06) ============ */
   :root{
-    --verde:#0b6e4f; --verde-escuro:#084c37; --fundo:#f6f8f7; --cartao:#ffffff;
-    --texto:#14201b; --suave:#5a6b64; --borda:#dde7e2; --alerta:#b3261e; --alerta-fundo:#fdecea;
+    /* Verde-escudo — escala completa (01) */
+    --verde-950:#04231a;
+    --verde-900:#06392a;
+    --verde-escuro:#084c37;
+    --verde:#0b6e4f;
+    --verde-600:#0e8562;
+    --verde-100:#e2efe9;
+    --verde-50:#eff6f2;
+    /* Dourado-selo — SÓ detalhe gráfico de verificação, nunca texto (01) */
+    --dourado:#c08a00;
+    --dourado-claro:#f3d98b;
+    /* Neutros (01) */
+    --fundo:#f4f7f5;
+    --cartao:#ffffff;
+    --texto:#17211c;
+    --suave:#51645a;
+    --borda:#d8e2dc;
+    /* Correções de contraste (05) */
+    --suave-forte:#43564d;
+    --borda-forte:#5f7269;
+    --verde-aaa:#09573e;
+    /* Alerta (01) */
+    --alerta:#b3261e;
+    --alerta-escuro:#8c1d18;
+    --alerta-fundo:#fdecea;
+    --foco:#f5b921;
+    /* Sombras (01) */
+    --sombra-card:0 1px 2px rgba(6,57,42,.05), 0 4px 14px rgba(6,57,42,.06);
+    --sombra-alta:0 8px 24px rgba(6,57,42,.13);
+    --sombra-emergencia:0 4px 14px rgba(179,38,30,.25);
+    /* Raios (01) */
+    --raio-sm:10px;
     --raio:16px;
+    --raio-lg:20px;
+    /* Espaçamento 8pt (01) e escala base 4px (03) */
+    --esp-1:8px;  --esp-2:16px;  --esp-3:24px;  --esp-4:32px;  --esp-5:48px;
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+    /* Medidas estruturais (03) */
+    --largura:1200px;
+    --largura-leitura:720px;
+    /* Tipografia (02) */
+    --fonte-titulo:"Public Sans","Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --fonte-texto:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --t-corpo:17px;
+    --t-artigo:18px;
+    --t-card-titulo:20px;
+    --t-h2:23px;
+    --t-h1-artigo:30px;
+    --t-h1-site:clamp(34px,9vw,48px);
+    /* Motion (06, bloco 1) */
+    --dur-rapida:.16s;
+    --dur-media:.28s;
+    --curva:cubic-bezier(.22,.61,.36,1);
   }
+
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.55;}
-  header{background:linear-gradient(135deg,var(--verde-escuro),var(--verde)); color:#fff; padding:40px 20px 30px; text-align:center;}
-  header .escudo{font-size:52px; line-height:1;}
-  header h1{font-size:34px; letter-spacing:.5px; margin-top:8px;}
-  header p{font-size:18px; opacity:.95; margin-top:6px;}
-  header .lema{font-weight:700; font-size:20px; margin-top:14px; background:rgba(255,255,255,.14); display:inline-block; padding:8px 18px; border-radius:999px;}
-  main{max-width:980px; margin:0 auto; padding:22px 16px 60px;}
-  .emergencia{display:block; width:100%; text-align:center; background:var(--alerta); color:#fff; font-size:19px; font-weight:700; border:none; border-radius:var(--raio); padding:16px; cursor:pointer; margin-bottom:22px; box-shadow:0 4px 14px rgba(179,38,30,.25);}
-  .emergencia small{display:block; font-weight:400; font-size:14px; opacity:.92; margin-top:2px;}
-  .busca{position:sticky; top:10px; z-index:5;}
-  .busca input{width:100%; font-size:19px; padding:16px 18px; border:2px solid var(--borda); border-radius:var(--raio); background:var(--cartao); box-shadow:0 4px 16px rgba(0,0,0,.06); outline:none;}
-  .busca input:focus{border-color:var(--verde);}
-  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 6px;}
-  .chip{border:2px solid var(--borda); background:var(--cartao); color:var(--texto); padding:8px 14px; border-radius:999px; font-size:15px; cursor:pointer;}
+  body{
+    font-family:var(--fonte-texto);
+    font-size:var(--t-corpo);
+    font-weight:400;
+    line-height:1.6;
+    background:var(--fundo); color:var(--texto);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    font-variant-numeric:tabular-nums;
+  }
+  button{font:inherit;}
+  :focus-visible{outline:3px solid var(--verde); outline-offset:2px; border-radius:6px;}
+
+  /* ---------- CABEÇALHO (03, com gradiente sóbrio do 01) ---------- */
+  header{
+    position:relative; overflow:hidden;
+    background:linear-gradient(165deg, var(--verde-900) 0%, var(--verde-escuro) 58%, var(--verde) 130%);
+    color:#fff; text-align:center;
+    padding:clamp(48px, 8vw, 84px) var(--s5) clamp(40px, 6vw, 64px);
+  }
+  header::before{
+    content:""; position:absolute; left:50%; top:-140px;
+    width:560px; height:560px; transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 62%);
+    pointer-events:none;
+  }
+  header::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:rgba(255,255,255,.25);
+  }
+  header .escudo{
+    position:relative;
+    width:92px; height:92px; margin:0 auto;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+  }
+  header .escudo svg{width:70px; height:70px; display:block;}
+  header h1{
+    position:relative;
+    font-family:var(--fonte-titulo);
+    font-size:var(--t-h1-site);
+    font-weight:800; letter-spacing:.01em; line-height:1.05;
+    margin-top:var(--s5);
+  }
+  header p{
+    position:relative;
+    font-size:19px; font-weight:500; line-height:1.4;
+    margin-top:var(--s2);
+  }
+  header .lema{
+    position:relative;
+    font-family:var(--fonte-titulo);
+    font-weight:700; font-size:20px; line-height:1.35;
+    margin-top:var(--s6);
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.22);
+    display:inline-block; padding:10px 22px; border-radius:999px;
+  }
+  header .stats{
+    position:relative;
+    display:flex; flex-wrap:wrap; justify-content:center;
+    gap:var(--s2) var(--s6);
+    margin-top:var(--s6);
+    font-size:15px; opacity:.95;
+  }
+  header .stats strong{font-size:19px; font-weight:800; margin-right:6px;}
+
+  /* ---------- ESTRUTURA (03) ---------- */
+  main{
+    max-width:var(--largura);
+    margin:0 auto;
+    padding:var(--s6) clamp(16px, 4vw, 40px) var(--s8);
+  }
+
+  /* ---------- EMERGÊNCIA (03 + tipografia 02) ---------- */
+  .emergencia{
+    display:block; width:100%; text-align:center;
+    background:var(--alerta); color:#fff;
+    font-family:var(--fonte-titulo);
+    font-size:21px; font-weight:800; line-height:1.3; letter-spacing:.01em;
+    border:none; border-radius:var(--raio);
+    padding:18px var(--s5); cursor:pointer;
+    margin-bottom:var(--s5);
+    box-shadow:var(--sombra-emergencia);
+  }
+  .emergencia:hover{background:var(--alerta-escuro);}
+  .emergencia small{
+    display:block; font-family:var(--fonte-texto);
+    font-weight:500; font-size:17px; line-height:1.4; opacity:1; margin-top:3px;
+  }
+
+  /* ---------- BUSCA FIXA (03 + tipografia 02) ---------- */
+  .busca{
+    position:sticky; top:12px; z-index:10;
+    padding:var(--s2);
+    margin:0 calc(var(--s2) * -1);
+    background:rgba(244,247,245,.88);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-radius:calc(var(--raio) + 6px);
+  }
+  .busca input{
+    width:100%;
+    font-family:var(--fonte-texto);
+    font-size:19px; font-weight:500; line-height:1.4;
+    padding:17px 20px;
+    border:2px solid var(--borda); border-radius:var(--raio);
+    background:var(--cartao);
+    box-shadow:0 6px 20px rgba(20,32,27,.08);
+    outline:none; color:var(--texto);
+  }
+  .busca input:focus{border-color:var(--verde); box-shadow:0 6px 20px rgba(11,110,79,.16);}
+
+  /* ---------- CHIPS (03) ---------- */
+  .chips{display:flex; flex-wrap:wrap; gap:var(--s2); margin:var(--s5) 0 var(--s1);}
+  .chip{
+    border:2px solid var(--borda); background:var(--cartao); color:var(--texto);
+    padding:9px 16px; border-radius:999px;
+    font-size:var(--t-corpo); font-weight:500; line-height:1.35; cursor:pointer; white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--verde);}
   .chip.ativo{background:var(--verde); border-color:var(--verde); color:#fff; font-weight:700;}
-  .contagem{color:var(--suave); font-size:14px; margin:10px 2px;}
-  .grade{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px;}
-  .card{background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:18px; cursor:pointer; text-align:left; width:100%; transition:transform .08s ease, box-shadow .08s ease;}
-  .card:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.08);}
-  .card .cat{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--verde);}
-  .card h3{font-size:19px; margin:6px 0 8px;}
-  .card p{font-size:15px; color:var(--suave);}
-  .vazio{grid-column:1/-1; text-align:center; color:var(--suave); padding:30px 10px; font-size:16px;}
+
+  /* ---------- CONTAGEM (03 + 02) ---------- */
+  .contagem{color:var(--suave-forte); font-size:16px; line-height:1.5; margin:var(--s3) 2px var(--s4);}
+
+  /* ---------- GRADE DE CARDS (03 + content-visibility do 10) ---------- */
+  .grade{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap:var(--s5);
+    align-items:stretch;
+  }
+  .card{
+    position:relative;
+    display:flex; flex-direction:column;
+    height:100%; width:100%;
+    background:var(--cartao);
+    border:1px solid var(--borda); border-radius:var(--raio);
+    padding:22px;
+    text-align:left;
+    box-shadow:var(--sombra-card);
+    content-visibility:auto; contain-intrinsic-size:auto 150px;
+  }
+  .card .cat{
+    font-size:14px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.07em; line-height:1.3;
+    color:var(--verde-escuro);
+  }
+  .card h3{
+    font-family:var(--fonte-titulo);
+    font-size:var(--t-card-titulo); font-weight:700; line-height:1.25;
+    margin:var(--s2) 0;
+  }
+  .card p{
+    font-size:var(--t-corpo); font-weight:400; line-height:1.55;
+    color:var(--suave-forte);
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .vazio{
+    grid-column:1 / -1; text-align:center; color:var(--suave-forte);
+    background:var(--cartao); border:1px dashed var(--borda); border-radius:var(--raio);
+    padding:var(--s7) var(--s5); font-size:var(--t-corpo); line-height:1.6;
+  }
+
+  /* ---------- LEITURA DO CARD / ARTIGO (03 + tipografia 02) ---------- */
   #leitura{display:none;}
-  .voltar{background:var(--cartao); border:2px solid var(--borda); border-radius:999px; padding:10px 18px; font-size:16px; cursor:pointer; margin-bottom:18px;}
-  .artigo{background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:26px 22px;}
-  .artigo h1{font-size:28px; margin-bottom:14px; color:var(--verde-escuro);}
-  .artigo h2{font-size:21px; margin:24px 0 8px; color:var(--verde-escuro);}
-  .artigo p,.artigo li{font-size:17px;}
-  .artigo ul,.artigo ol{margin:8px 0 8px 22px;}
-  .artigo li{margin-bottom:5px;}
-  .artigo a{color:var(--verde); word-break:break-word;}
-  .fonte-github{display:inline-block; margin-top:22px; color:var(--verde); font-weight:700;}
-  footer{text-align:center; color:var(--suave); font-size:14px; padding:0 16px 36px;}
-  footer a{color:var(--verde);}
+  #leitura .voltar{
+    background:var(--cartao); border:2px solid var(--borda); border-radius:999px;
+    padding:10px 20px; font-size:var(--t-corpo); font-weight:600; line-height:1.4; cursor:pointer;
+    margin:0 auto var(--s5); display:block;
+  }
+  #leitura .voltar:hover{border-color:var(--verde);}
+  .artigo{
+    max-width:var(--largura-leitura);
+    margin:0 auto;
+    background:var(--cartao);
+    border:1px solid var(--borda); border-radius:var(--raio-lg);
+    box-shadow:var(--sombra-card);
+    padding:clamp(24px, 5vw, 44px);
+  }
+  /* O miniMD (10) rebaixa os títulos um nível (# → h2, ## → h3):
+     h2 faz o papel de título do card e h3 o de seção. */
+  .artigo h1, .artigo h2{font-family:var(--fonte-titulo); font-size:var(--t-h1-artigo); font-weight:800; line-height:1.2; margin-bottom:var(--s4); color:var(--verde-escuro);}
+  .artigo h2{margin-top:0;}
+  .artigo h3{font-family:var(--fonte-titulo); font-size:var(--t-h2); font-weight:700; line-height:1.3; margin:var(--s6) 0 var(--s2); color:var(--verde-escuro);}
+  .artigo h4{font-family:var(--fonte-titulo); font-size:20px; font-weight:700; line-height:1.3; margin:var(--s5) 0 var(--s2); color:var(--verde-escuro);}
+  .artigo p,.artigo li{font-size:var(--t-artigo); font-weight:400; line-height:1.65;}
+  .artigo p{margin-bottom:var(--s3);}
+  .artigo ul,.artigo ol{margin:var(--s2) 0 var(--s4) 24px;}
+  .artigo li{margin-bottom:6px;}
+  .artigo strong{font-weight:700;}
+  .artigo a{color:var(--verde-aaa); font-weight:600; word-break:break-word;}
+  .artigo blockquote{border-left:4px solid var(--verde); padding:4px 0 4px 16px; margin:var(--s3) 0; color:var(--suave-forte);}
+  .artigo hr{border:none; border-top:1px solid var(--borda); margin:var(--s5) 0;}
+  .artigo code{background:var(--verde-50); padding:1px 6px; border-radius:6px; font-size:.92em;}
+  .fonte-github{display:inline-block; margin-top:var(--s6); color:var(--verde-aaa); font-size:var(--t-corpo); font-weight:700;}
+
+  /* ---------- RODAPÉ (03) ---------- */
+  footer{
+    border-top:1px solid var(--borda);
+    background:#eef3f1;
+    text-align:center; color:var(--suave-forte);
+    font-size:16px; font-weight:400; line-height:1.6;
+    padding:var(--s7) var(--s5) var(--s8);
+    margin-top:var(--s5);
+  }
+  footer a{color:var(--verde-aaa); font-weight:600;}
+  footer strong{color:var(--texto); font-weight:700;}
+
+  /* ============ RESPONSIVO (03) ============ */
+  @media (min-width:641px){
+    .emergencia{font-size:21px;}
+  }
+  @media (min-width:1024px){
+    .grade{grid-template-columns:repeat(3, 1fr); gap:28px;}
+    .chips{margin-top:var(--s6);}
+  }
+  @media (max-width:640px){
+    header{padding:44px var(--s4) 36px;}
+    header .escudo{width:76px; height:76px; border-radius:22px;}
+    header .escudo svg{width:56px; height:56px;}
+    header .stats{gap:var(--s1) var(--s4); font-size:14px;}
+    main{padding:var(--s5) var(--s4) var(--s7);}
+    .emergencia{font-size:19px; padding:16px var(--s4);}
+    .busca{top:8px;}
+    .busca input{font-size:17px; padding:15px 16px;}
+    .chips{
+      flex-wrap:nowrap; overflow-x:auto;
+      margin-left:calc(var(--s4) * -1); margin-right:calc(var(--s4) * -1);
+      padding:2px var(--s4) var(--s2);
+      scrollbar-width:none;
+    }
+    .chips::-webkit-scrollbar{display:none;}
+    .grade{grid-template-columns:1fr; gap:var(--s4);}
+    .card{padding:18px;}
+    .artigo{padding:24px 18px;}
+  }
+
+  /* ============ BUSCA UX (04) ============ */
+  .situacoes{margin:18px 0 4px;}
+  .situacoes h2, .frequentes h2{font-size:16px; color:var(--verde-escuro); margin-bottom:10px;}
+  .situacoes .grade-situacoes{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px;}
+  .situacao{display:flex; align-items:center; gap:10px; background:var(--cartao); border:2px solid var(--borda-forte); border-radius:var(--raio); padding:14px 16px; font-size:16px; font-weight:600; color:var(--texto); cursor:pointer; text-align:left; width:100%; min-height:48px;}
+  .situacao:hover{border-color:var(--verde);}
+  .situacao.ativa{border-color:var(--verde); background:#eef7f3;}
+  .frequentes{margin:16px 0 2px;}
+  .freq{display:inline-block; border:2px solid var(--borda-forte); background:var(--cartao); color:var(--verde-escuro); padding:7px 13px; border-radius:999px; font-size:14px; cursor:pointer; margin:0 6px 8px 0; min-height:48px;}
+  .freq:hover{border-color:var(--verde);}
+  .limpar{display:none; margin:10px 2px 0; background:none; border:none; color:var(--verde-aaa); font-size:15px; font-weight:700; cursor:pointer; padding:12px 4px; min-height:48px;}
+  .limpar.visivel{display:inline-block;}
+  .card mark{background:#ffe58a; color:inherit; padding:0 2px; border-radius:3px;}
+  .vazio-util{grid-column:1/-1; background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:24px 20px; text-align:center;}
+  .vazio-util h3{font-size:19px; color:var(--verde-escuro); margin-bottom:8px;}
+  .vazio-util p{color:var(--suave-forte); font-size:16px; margin-bottom:14px;}
+  .vazio-util .acoes{display:flex; flex-wrap:wrap; gap:10px; justify-content:center;}
+  .vazio-util .acoes button{border-radius:999px; padding:11px 18px; font-size:15px; font-weight:700; cursor:pointer; min-height:48px;}
+  .vazio-util .btn-emerg{background:var(--alerta); border:2px solid var(--alerta); color:#fff;}
+  .vazio-util .btn-todos{background:var(--cartao); border:2px solid var(--verde); color:var(--verde-aaa);}
+
+  /* ============ CONFIANÇA (09) ============ */
+  .contador-atlas{position:relative; margin-top:16px; font-size:15px; opacity:.95;}
+  .contador-atlas strong{font-size:17px;}
+  .contador-atlas .ponto{margin:0 8px; opacity:.6;}
+  .fontes-oficiais{background:var(--cartao); border-bottom:1px solid var(--borda); padding:14px 20px; text-align:center;}
+  .fontes-oficiais .rotulo{display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--verde-escuro); margin-bottom:6px;}
+  .fontes-oficiais .nomes{font-size:15px; color:var(--texto); font-weight:600; line-height:1.7;}
+  .fontes-oficiais .nomes span{white-space:nowrap;}
+  .fontes-oficiais .nomes i{font-style:normal; color:var(--borda-forte); margin:0 6px;}
+  .selos{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0 2px;}
+  .selo{border:1.5px solid var(--verde); color:var(--verde-escuro); background:#eef6f2; padding:7px 13px; border-radius:999px; font-size:14px; font-weight:700;}
+  .autoria{max-width:var(--largura); margin:0 auto; padding:0 clamp(16px, 4vw, 40px) 26px;}
+  .autoria .caixa{background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:20px 22px;}
+  .autoria h2{font-size:19px; color:var(--verde-escuro); margin-bottom:8px; font-family:var(--fonte-titulo);}
+  .autoria p{font-size:15.5px; margin-bottom:8px;}
+  .autoria p:last-child{margin-bottom:0;}
+  .autoria a{color:var(--verde-aaa); font-weight:600;}
+  .aviso-antiphishing{max-width:980px; margin:0 auto 18px; background:#fff8e5; border:1.5px solid #e3b505; border-radius:var(--raio); padding:14px 18px; font-size:15.5px; text-align:left;}
+  .aviso-antiphishing strong{color:#7a5b00;}
+  footer .independencia{max-width:760px; margin:10px auto 0; font-size:13px;}
+
+  /* ============ MODO EMERGÊNCIA — SOS (08) ============ */
+  .barra-sos{position:fixed; left:0; right:0; bottom:0; z-index:20; display:flex; gap:10px; align-items:stretch;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96);
+    border-top:1px solid var(--borda); box-shadow:0 -4px 18px rgba(0,0,0,.08);}
+  .barra-sos a{text-decoration:none; display:flex; align-items:center; justify-content:center; border-radius:999px; font-weight:700;}
+  .barra-sos .ligar190{flex:0 0 auto; padding:12px 16px; border:2px solid var(--borda-forte); color:var(--texto); font-size:15px; background:var(--cartao); min-height:48px;}
+  .barra-sos .abrir-sos{flex:1; padding:12px 16px; background:var(--alerta); color:#fff; font-size:17px; border:none; cursor:pointer; font-family:inherit; border-radius:999px; font-weight:700; min-height:48px;}
+  body.modo-sos .barra-sos{display:none;}
+  body.tem-barra-sos main{padding-bottom:110px;}
+  body.tem-barra-sos footer{padding-bottom:110px;}
+
+  #emergenciaView{display:none;}
+  .sos-wrap{max-width:640px; margin:0 auto;}
+  .sos-cartao{background:var(--cartao); border:1px solid var(--borda); border-radius:24px; padding:34px 24px 28px; text-align:center;}
+  .sos-cartao h1{font-family:var(--fonte-titulo); font-size:29px; line-height:1.25; color:var(--verde-escuro); margin-bottom:14px;}
+  .sos-cartao p{font-size:18px; color:var(--texto);}
+  .sos-cartao .sos-suave{color:var(--suave-forte); font-size:16px; margin-top:12px;}
+  .sos-respira{width:120px; height:120px; margin:26px auto 10px; border-radius:50%;
+    background:radial-gradient(circle at 50% 45%, #bfe6d6, var(--verde));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:16px;
+    animation:sosRespira 8s ease-in-out infinite;}
+  @keyframes sosRespira{0%,100%{transform:scale(.78);}50%{transform:scale(1);}}
+  .sos-respira-legenda{font-size:15px; color:var(--suave-forte); min-height:24px;}
+
+  .sos-btn{display:block; width:100%; min-height:58px; border:none; border-radius:var(--raio); cursor:pointer;
+    font-family:inherit; font-size:19px; font-weight:700; padding:16px; margin-top:14px;}
+  .sos-btn-primario{background:var(--verde); color:#fff;}
+  .sos-btn-190{background:var(--alerta); color:#fff; font-size:23px; min-height:76px; text-decoration:none;
+    display:flex; align-items:center; justify-content:center;}
+  .sos-btn-secundario{background:var(--cartao); color:var(--texto); border:2px solid var(--borda-forte); font-weight:600; font-size:16px; min-height:52px;}
+  .sos-link{display:inline-block; margin-top:18px; background:none; border:none; cursor:pointer; font-family:inherit;
+    color:var(--verde-aaa); font-size:16px; text-decoration:underline; padding:8px; min-height:48px;}
+
+  .sos-triagem{text-align:left;}
+  .sos-triagem h1{text-align:center;}
+  .sos-opcao{display:flex; gap:14px; align-items:flex-start; width:100%; text-align:left; background:var(--cartao);
+    border:2px solid var(--borda-forte); border-radius:var(--raio); padding:18px; margin-top:12px; cursor:pointer; font-family:inherit;}
+  .sos-opcao:hover{border-color:var(--verde);}
+  .sos-opcao .icone{font-size:28px; line-height:1.2;}
+  .sos-opcao strong{display:block; font-size:19px; color:var(--texto);}
+  .sos-opcao span{font-size:15px; color:var(--suave-forte);}
+
+  .sos-topo{display:flex; justify-content:space-between; align-items:baseline; font-size:14px; color:var(--suave-forte); margin-bottom:8px;}
+  .sos-topo strong{color:var(--verde-escuro); text-transform:uppercase; letter-spacing:.5px; font-size:13px;}
+  .sos-progresso{height:8px; background:var(--borda); border-radius:999px; overflow:hidden; margin-bottom:22px;}
+  .sos-progresso i{display:block; height:100%; background:var(--verde); border-radius:999px; transition:width .3s ease;}
+  .sos-passo{text-align:left;}
+  .sos-passo h1{text-align:left;}
+  .sos-trilha{background:var(--fundo); border:1px dashed var(--verde); border-radius:12px; padding:12px 16px;
+    font-size:17px; margin-top:14px; text-align:center; font-weight:600;}
+  .sos-alternativa{display:none; background:var(--alerta-fundo); border-radius:12px; padding:14px 16px; margin-top:14px; font-size:16px; text-align:left;}
+  .sos-alternativa.aberta{display:block;}
+  .sos-rodape{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:center; margin-top:24px;}
+  .sos-rodape a,.sos-rodape button{color:var(--suave-forte); font-size:15px; background:none; border:none; cursor:pointer; font-family:inherit; text-decoration:underline; padding:6px; min-height:48px;}
+  .sos-copia{width:100%; margin-top:12px; padding:12px; font-size:16px; border:1px solid var(--borda-forte); border-radius:12px; background:var(--fundo); color:var(--texto);}
+  .sos-final .sos-destaque{background:#e7f4ee; border-radius:12px; padding:16px; margin-top:16px; font-size:17px;}
+
+  /* ============ MOTION (06) ============ */
+  /* Bloco 2 — troca de tela lista ↔ leitura ↔ emergência */
+  @keyframes ea-entrar-tela{
+    from{opacity:0; transform:translateY(8px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  #lista, #leitura, #emergenciaView{animation:ea-entrar-tela var(--dur-media) var(--curva);}
+  /* Bloco 3 — entrada dos cards em cascata com teto */
+  @keyframes ea-entrar-card{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .grade .card{animation:ea-entrar-card var(--dur-media) var(--curva) backwards;}
+  .grade .card:nth-child(1){animation-delay:.00s}
+  .grade .card:nth-child(2){animation-delay:.03s}
+  .grade .card:nth-child(3){animation-delay:.06s}
+  .grade .card:nth-child(4){animation-delay:.09s}
+  .grade .card:nth-child(5){animation-delay:.12s}
+  .grade .card:nth-child(6){animation-delay:.15s}
+  .grade .card:nth-child(7){animation-delay:.18s}
+  .grade .card:nth-child(8){animation-delay:.21s}
+  .grade .card:nth-child(9){animation-delay:.24s}
+  .grade .card:nth-child(10){animation-delay:.27s}
+  .grade .card:nth-child(11){animation-delay:.30s}
+  .grade .card:nth-child(12){animation-delay:.33s}
+  .grade .card:nth-child(n+13){animation-delay:.33s}
+  .grade.sem-entrada .card{animation:none;}
+  /* Bloco 4 — hover refinado do card (o foco visível fica com o bloco de acessibilidade, 05) */
+  .card:hover{border-color:var(--verde);}
+  /* Bloco 5 — feedback de toque */
+  .card, .chip, .voltar, .emergencia{
+    transition:transform var(--dur-rapida) var(--curva),
+               box-shadow var(--dur-rapida) var(--curva),
+               border-color var(--dur-rapida) var(--curva),
+               background-color var(--dur-rapida) var(--curva),
+               color var(--dur-rapida) var(--curva);
+  }
+  .card:active, .chip:active, .voltar:active{transform:scale(.98);}
+  .emergencia:active{transform:scale(.99);}
+  .chip.ativo{box-shadow:0 2px 8px rgba(11,110,79,.25);}
+  .card:hover{transform:translateY(-2px); box-shadow:var(--sombra-alta);}
+  /* Bloco 6 — busca e contagem */
+  .busca input{
+    transition:border-color var(--dur-rapida) var(--curva),
+               box-shadow var(--dur-rapida) var(--curva);
+  }
+  .busca input:focus{box-shadow:0 4px 16px rgba(11,110,79,.14);}
+  @keyframes ea-trocar-texto{from{opacity:.35;} to{opacity:1;}}
+  .contagem{animation:ea-trocar-texto var(--dur-rapida) var(--curva);}
+  /* Bloco 7 — skeleton de carregamento */
+  .esqueleto{
+    border:1px solid var(--borda); border-radius:var(--raio);
+    background:var(--cartao); padding:18px; min-height:118px; overflow:hidden;
+    position:relative;
+  }
+  .esqueleto::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(100deg,transparent 30%,rgba(11,110,79,.06) 50%,transparent 70%);
+    animation:ea-brilho 1.2s linear infinite;
+  }
+  @keyframes ea-brilho{from{transform:translateX(-100%);} to{transform:translateX(100%);}}
+  .esqueleto .linha{height:14px; border-radius:7px; background:var(--fundo); margin-bottom:10px;}
+  .esqueleto .linha.curta{width:38%;}
+  .esqueleto .linha.media{width:64%;}
+  .artigo .esqueleto{border:none; padding:0; min-height:0;}
+  /* Bloco 8 — escudo do cabeçalho: entrada + respiro */
+  @keyframes ea-escudo-entra{
+    from{opacity:0; transform:scale(.92);}
+    to{opacity:1; transform:scale(1);}
+  }
+  @keyframes ea-escudo-respira{
+    from{transform:scale(1);}
+    to{transform:scale(1.03);}
+  }
+  header .escudo{
+    animation:ea-escudo-entra .45s var(--curva) backwards,
+              ea-escudo-respira 5s ease-in-out 1s infinite alternate;
+  }
+  @keyframes ea-sobe{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  header h1{animation:ea-sobe .4s var(--curva) .08s backwards;}
+  header .lema{animation:ea-sobe .4s var(--curva) .16s backwards;}
+
+  /* ============ ACESSIBILIDADE (05) ============ */
+  .busca input{border-color:var(--borda-forte);}
+  .voltar{border-color:var(--borda-forte);}
+  .chip{border-color:var(--borda-forte);}
+  .chip{min-height:48px; padding:12px 18px; display:inline-flex; align-items:center;}
+  .voltar{min-height:48px; padding:12px 20px;}
+  .chips{gap:10px;}
+  .artigo a, footer a, .fonte-github{text-decoration:underline; text-underline-offset:3px;}
+  header .lema{background:rgba(8,44,32,.45);}
+  .chip.ativo{background:var(--verde-aaa); border-color:var(--verde-aaa);}
+  .busca input::placeholder{color:var(--suave-forte); opacity:1;}
+  .rotulo-busca{display:block; font-size:17px; font-weight:700; margin:0 2px 8px; color:var(--verde-escuro);}
+  :focus{outline:none;}
+  :focus-visible{outline:3px solid var(--texto); outline-offset:2px; box-shadow:0 0 0 5px #ffffff;}
+  .busca input:focus{border-color:var(--verde-aaa); outline:3px solid var(--texto); outline-offset:2px; box-shadow:0 0 0 5px #ffffff;}
+  .pular{position:absolute; left:12px; top:-60px; z-index:50; background:var(--texto); color:#fff; padding:14px 20px; border-radius:0 0 12px 12px; font-size:16px; font-weight:700; transition:top .15s ease;}
+  .pular:focus{top:0; color:#fff;}
+  .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+  footer a{overflow-wrap:anywhere;}
+  /* Card acessível (05): article + botão de ação esticado */
+  .card-abrir{display:inline-block; margin-top:auto; padding:12px 4px; min-height:48px; background:none; border:none; font-size:16px; font-weight:700; color:var(--verde-aaa); cursor:pointer; text-align:left;}
+  .card p{margin-bottom:12px;}
+  .card-abrir::after{content:""; position:absolute; inset:0; border-radius:var(--raio);}
+  .card:has(.card-abrir:hover){transform:translateY(-2px); box-shadow:var(--sombra-alta);}
+  .card:has(.card-abrir:focus-visible){outline:3px solid var(--texto); outline-offset:2px; box-shadow:0 0 0 5px #ffffff;}
+
+  /* ============ MODO ESCURO (07) + variáveis novas dos docs 05/04/08/09 ============ */
+  @media (prefers-color-scheme: dark){
+    :root{
+      color-scheme:dark;
+      --verde:#3ecf8e;
+      --verde-escuro:#8fe3bb;
+      --verde-titulo:#8fe3bb;
+      --sobre-verde:#052e21;
+      --fundo:#0d1512;
+      --cartao:#182420;
+      --texto:#eaf3ee;
+      --suave:#a9bdb1;
+      --borda:#4a7263;
+      --alerta:#ce332b;
+      --alerta-fundo:#2a1210;
+      /* variáveis que nasceram depois do doc 07 (05) — equivalentes escuros */
+      --suave-forte:#c4d6cb;
+      --borda-forte:#7d9a8c;
+      --verde-aaa:#3ecf8e;
+    }
+    header{background:linear-gradient(135deg,#06231a,#0b4a35);}
+    .busca{background:rgba(13,21,18,.88);}
+    .busca input{box-shadow:0 4px 16px rgba(0,0,0,.45);}
+    .card:hover{box-shadow:0 8px 22px rgba(0,0,0,.5); background:#1e2c26;}
+    .emergencia{box-shadow:0 4px 18px rgba(206,51,43,.35);}
+    .busca input::placeholder{color:var(--suave); opacity:1;}
+    .chip.ativo{color:var(--sobre-verde);}
+    ::selection{background:#0b6e4f; color:#fff;}
+    footer{background:#101a15;}
+    /* componentes novos (04/08/09) em fundo escuro */
+    .situacao.ativa{background:#1e2c26;}
+    .card mark{color:#14201b;}
+    .selo{background:rgba(62,207,142,.12);}
+    .sos-final .sos-destaque{background:#1e2c26;}
+    .barra-sos{background:rgba(13,21,18,.96);}
+    .aviso-antiphishing{background:#33270a; border-color:#e3b505; color:#f3e5c0;}
+    .aviso-antiphishing strong{color:#f3d98b;}
+  }
+
+  /* ============ MOTION: reduced motion — SEMPRE o último bloco do <style> (06, bloco 9) ============ */
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+    }
+    .esqueleto::after{display:none;}
+    .sos-respira{animation:none;}
+    html{scroll-behavior:auto;}
+  }
 </style>
 </head>
 <body>
+<a class="pular" href="#campoBusca">Pular para a busca de golpes</a>
 <header>
-  <div class="escudo">🛡️</div>
+  <div class="escudo" aria-hidden="true">
+    <svg width="76" height="76" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+      <path d="M48 5 79 15.5V45c0 20.5-12.5 34.5-31 45C29.5 79.5 17 65.5 17 45V15.5Z" fill="#ffffff"/>
+      <path d="M48 13.2 71 20.9V45c0 17-10.4 28.7-23 37.3C35.4 73.7 25 62 25 45V20.9Z" fill="none" stroke="#c08a00" stroke-width="2.4"/>
+      <path d="M34.5 47.5 44.5 57.5 62.5 38" fill="none" stroke="#0b6e4f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
   <h1>ESCUDO ABERTO</h1>
   <p>Atlas Aberto de Golpes do Brasil</p>
   <div class="lema">Antes de pagar, consulta o Escudo.</div>
+  <div class="contador-atlas">
+    <strong><span id="contadorAtlas">90</span> golpes catalogados</strong><span class="ponto">·</span><span id="contadorCategorias">7</span> categorias<span class="ponto">·</span>atualizado em 30 de dezembro de 2026
+  </div>
+  <div class="stats">
+    <span><strong>90</strong>golpes mapeados</span>
+    <span><strong>7</strong>categorias</span>
+    <span><strong>100%</strong>fontes oficiais</span>
+  </div>
 </header>
+
+<div class="fontes-oficiais">
+  <span class="rotulo">Cada golpe é descrito a partir de alertas e orientações publicados por</span>
+  <div class="nomes">
+    <span>Banco Central</span><i>·</i><span>Febraban</span><i>·</i><span>Polícia Federal</span><i>·</i><span>Receita Federal</span><i>·</i><span>INSS</span><i>·</i><span>CVM</span><i>·</i><span>Procons</span><i>·</i><span>gov.br</span>
+  </div>
+</div>
 
 <main>
   <div id="lista">
-    <button class="emergencia" id="btnEmergencia">🚨 Caí num golpe agora<small>Toque aqui: o que fazer nos primeiros minutos</small></button>
-    <div class="busca"><input id="campoBusca" type="search" placeholder="🔎 Digite o golpe: pix, boleto, whatsapp, inss..." aria-label="Buscar golpe"></div>
-    <div class="chips" id="chips"></div>
-    <div class="contagem" id="contagem"></div>
-    <div class="grade" id="grade"></div>
+    <button class="emergencia" id="btnEmergencia" type="button"><span aria-hidden="true">🚨 </span>Caí num golpe agora<small>Toque aqui: a gente resolve junto, um passo de cada vez</small></button>
+    <label class="rotulo-busca" for="campoBusca">Qual golpe você quer consultar?</label>
+    <div class="busca"><input id="campoBusca" type="search" placeholder="Ex.: pix, boleto, whatsapp, inss..." aria-label="Buscar golpe"></div>
+    <div class="selos">
+      <span class="selo">100% gratuito</span>
+      <span class="selo">Sem cadastro</span>
+      <span class="selo">Não pedimos nenhum dado seu</span>
+      <span class="selo">Conteúdo aberto — pode copiar e compartilhar</span>
+    </div>
+    <section class="situacoes" id="situacoes">
+      <h2>Ou toque na sua situação:</h2>
+      <div class="grade-situacoes" id="gradeSituacoes"></div>
+    </section>
+    <section class="frequentes" id="frequentes">
+      <h2>Buscas frequentes:</h2>
+      <div id="listaFrequentes"></div>
+    </section>
+    <button class="limpar" id="btnLimpar" type="button">✕ Limpar busca e mostrar todos os golpes</button>
+    <div class="chips" id="chips" role="group" aria-label="Categorias de golpes"></div>
+    <div class="contagem" id="contagem" role="status" aria-live="polite" aria-atomic="true">Carregando o atlas...</div>
+    <div class="grade" id="grade" aria-label="Lista de golpes">
+      <div class="esqueleto"><div class="linha curta"></div><div class="linha media"></div><div class="linha"></div></div>
+      <div class="esqueleto"><div class="linha curta"></div><div class="linha media"></div><div class="linha"></div></div>
+      <div class="esqueleto"><div class="linha curta"></div><div class="linha media"></div><div class="linha"></div></div>
+      <div class="esqueleto"><div class="linha curta"></div><div class="linha media"></div><div class="linha"></div></div>
+      <div class="esqueleto"><div class="linha curta"></div><div class="linha media"></div><div class="linha"></div></div>
+      <div class="esqueleto"><div class="linha curta"></div><div class="linha media"></div><div class="linha"></div></div>
+    </div>
   </div>
 
   <div id="leitura">
-    <button class="voltar" id="btnVoltar">← Voltar para a lista</button>
+    <button class="voltar" id="btnVoltar" type="button">← Voltar para a lista</button>
     <article class="artigo" id="artigo"></article>
   </div>
+
+  <div id="emergenciaView">
+    <div class="sos-wrap">
+
+      <!-- TELA 1 · ACOLHIMENTO -->
+      <section class="sos-tela" id="sosTelaInicio">
+        <div class="sos-cartao">
+          <h1 tabindex="-1">Respira. Você fez certo vindo aqui.</h1>
+          <p>Cair num golpe não é vergonha: é um crime feito para enganar qualquer pessoa, até quem entende de banco e de celular.</p>
+          <div class="sos-respira" aria-hidden="true"></div>
+          <div class="sos-respira-legenda" id="sosRespiraTexto" aria-hidden="true">inspira…</div>
+          <p class="sos-suave">A gente resolve um passo de cada vez. O primeiro passo é o mais importante — e é agora.</p>
+          <button class="sos-btn sos-btn-primario" id="sosComecar" type="button">Vamos lá, me ajuda →</button>
+          <button class="sos-link" id="sosInicioTexto" type="button">Prefiro ler tudo em texto</button>
+        </div>
+      </section>
+
+      <!-- TELA 2 · TRIAGEM -->
+      <section class="sos-tela" id="sosTelaTriagem" hidden>
+        <div class="sos-cartao sos-triagem">
+          <h1 tabindex="-1">O que aconteceu com você?</h1>
+          <p style="text-align:center">Toque na opção mais parecida. Sem pressa: você pode voltar se errar.</p>
+          <button class="sos-opcao" data-fluxo="pix" type="button"><span class="icone" aria-hidden="true">💸</span><span><strong>Fiz um Pix ou transferência</strong><span>Para alguém que não devia, ou por uma história falsa</span></span></button>
+          <button class="sos-opcao" data-fluxo="senha" type="button"><span class="icone" aria-hidden="true">🔑</span><span><strong>Passei minha senha ou um código</strong><span>Por telefone, mensagem ou site que parecia de verdade</span></span></button>
+          <button class="sos-opcao" data-fluxo="whats" type="button"><span class="icone" aria-hidden="true">💬</span><span><strong>Clonaram meu WhatsApp</strong><span>Ou estão pedindo dinheiro se passando por mim</span></span></button>
+          <button class="sos-opcao" data-fluxo="app" type="button"><span class="icone" aria-hidden="true">📲</span><span><strong>Instalei um aplicativo que me pediram</strong><span>A pedido de um falso banco, suporte ou atendente</span></span></button>
+          <button class="sos-opcao" data-fluxo="perigo" type="button"><span class="icone" aria-hidden="true">🆘</span><span><strong>Estou em perigo ou sendo ameaçado agora</strong><span>Alguém ameaçando você ou sua família neste momento</span></span></button>
+          <div style="text-align:center">
+            <button class="sos-link" id="sosTriagemTexto" type="button">Prefiro ler tudo em texto</button><br>
+            <button class="sos-link" id="sosTriagemVoltar" type="button">← Voltar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA · PERIGO (190) -->
+      <section class="sos-tela" id="sosTelaPerigo" hidden>
+        <div class="sos-cartao">
+          <h1 tabindex="-1">Ligue para a polícia agora</h1>
+          <p>Se você ou sua família estão em perigo ou sendo ameaçados, isso vem antes de qualquer dinheiro.</p>
+          <a class="sos-btn sos-btn-190" href="tel:190">📞 Ligar 190</a>
+          <p class="sos-suave">A ligação é gratuita e funciona em todo o Brasil.</p>
+          <button class="sos-btn sos-btn-secundario" id="sosPerigoPassou" type="button">A ameaça passou — continuar aqui</button>
+          <button class="sos-link" id="sosPerigoVoltar" type="button">← Voltar</button>
+        </div>
+      </section>
+
+      <!-- TELA · PASSO (preenchida pelo JS) -->
+      <section class="sos-tela" id="sosTelaPasso" hidden>
+        <div class="sos-cartao sos-passo">
+          <div class="sos-topo"><strong id="sosPassoFluxo"></strong><span id="sosPassoNumero"></span></div>
+          <div class="sos-progresso"><i id="sosBarra"></i></div>
+          <h1 tabindex="-1" id="sosPassoTitulo"></h1>
+          <div id="sosPassoCorpo"></div>
+          <div class="sos-alternativa" id="sosAlternativa"></div>
+          <button class="sos-btn sos-btn-primario" id="sosFeito" type="button">Fiz isso ✓</button>
+          <button class="sos-btn sos-btn-secundario" id="sosNaoConsigo" type="button" hidden>Não consigo / não é meu caso</button>
+        </div>
+      </section>
+
+      <!-- TELA · FINAL -->
+      <section class="sos-tela" id="sosTelaFinal" hidden>
+        <div class="sos-cartao sos-final">
+          <h1 tabindex="-1">Pronto. Você fez a parte mais importante.</h1>
+          <p>Agir rápido é o que mais aumenta a chance de recuperar o dinheiro — e você agiu. O banco pode demorar a responder, mas o seu pedido já está valendo a partir de agora.</p>
+          <div class="sos-destaque">Vergonha não ajuda e não é sua: golpe é engenharia feita para enganar qualquer pessoa. Quem errou foi quem cometeu o crime.</div>
+          <p class="sos-suave">Guarde os prints e o número de protocolo do banco. Se o golpista voltar a falar com você, não responda: tire print e bloqueie.</p>
+          <button class="sos-btn sos-btn-primario" id="sosFinalEntender" type="button">Entender o golpe que aconteceu comigo</button>
+          <button class="sos-btn sos-btn-secundario" id="sosFinalTexto" type="button">Ler o guia completo em texto</button>
+        </div>
+      </section>
+
+      <div class="sos-rodape">
+        <a href="tel:190">📞 Ligar 190</a>
+        <button id="sosRodapeTexto" type="button">Ver tudo em texto</button>
+        <button id="sosSair" type="button">Sair da emergência</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Emergência em texto, embutida (10): o botão "ver tudo em texto" funciona sem rede -->
+  <template id="tplEmergencia">
+# CAIU NUM GOLPE? RESPIRA E FAÇA ISTO.
+
+Sem texto longo. Aja nesta ordem:
+
+## Se foi Pix ou transferência
+1. Abra o app do **seu banco** e conteste na hora — peça o **MED**.
+2. Se não resolver pelo app, ligue para o número oficial do **verso do cartão**.
+3. Guarde **prints de tudo**: conversa, comprovante, número, horários.
+4. Faça **boletim de ocorrência** (delegacia online do seu estado).
+
+## Se passou senha ou código
+1. Troque a senha do banco e do e-mail **de outro aparelho**, se possível.
+2. Avise o banco e peça bloqueio preventivo.
+
+## Se clonaram seu WhatsApp
+1. Tente entrar de novo no WhatsApp com seu número e o código SMS.
+2. Ative a **confirmação em duas etapas**.
+3. Avise seus contatos por ligação ou outra rede: "se pedirem dinheiro, não sou eu".
+
+## Se instalaram um aplicativo a pedido do "banco"
+1. Desinstale o aplicativo.
+2. Não use o aparelho para banco até falar com o banco.
+
+## Emergência ou ameaça em curso
+**Ligue 190.**
+
+---
+Vergonha não ajuda e não é sua: golpe é engenharia feita para enganar qualquer pessoa. Agir rápido é o que recupera dinheiro.
+Protocolos completos por tipo de golpe: veja os cards em [`golpes/`](../golpes/).
+  </template>
 </main>
 
+<section class="autoria">
+  <div class="caixa">
+    <h2>Quem fez o Escudo Aberto</h2>
+    <p>O Escudo Aberto é um projeto brasileiro, independente e sem fins lucrativos, criado por <strong>Miguel Lopes</strong> para juntar num lugar só o que os órgãos oficiais já publicam sobre golpes — em linguagem que qualquer pessoa entende.</p>
+    <p>Tudo aqui é <strong>aberto</strong>: os 90 cards, as fontes de cada um e o histórico de cada mudança estão públicos no GitHub, para qualquer pessoa conferir, copiar e corrigir. Se um card estiver errado, o erro pode ser apontado lá — e a correção fica visível para todos.</p>
+    <p><a href="https://github.com/miguellopesmal767-coder/escudo-aberto">Ver o projeto completo no GitHub →</a></p>
+  </div>
+</section>
+
 <footer>
+  <div class="aviso-antiphishing">
+    <strong>🔒 Como saber que este é o site verdadeiro:</strong>
+    o Escudo Aberto <strong>nunca</strong> pede senha, código de verificação, CPF, número de cartão nem Pix — nem aqui, nem por WhatsApp, nem por e-mail.
+    Se alguém pedir qualquer dessas coisas dizendo ser do Escudo, <strong>é golpe</strong>. Este site só lê: não tem login, não tem pagamento, não tem formulário.
+  </div>
   Conteúdo aberto e gratuito, com fontes oficiais (Banco Central, Febraban, Polícia Federal, Procons, Receita, INSS, CVM).<br>
   Projeto no GitHub: <a href="https://github.com/miguellopesmal767-coder/escudo-aberto">github.com/miguellopesmal767-coder/escudo-aberto</a><br>
   Em emergência, ligue <strong>190</strong>. Este site não substitui o seu banco nem a polícia.
+  <p class="independencia">
+    O Escudo Aberto é um projeto independente, criado por Miguel Lopes, <strong>sem vínculo com o governo, com bancos ou com os órgãos citados</strong>. Os órgãos são citados apenas como fonte, para você conferir cada informação na origem. Conteúdo sob licença CC BY-SA 4.0 · código sob MIT.
+  </p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script>
-const REPO = "https://github.com/miguellopesmal767-coder/escudo-aberto/blob/main/";
-let cards = [], categoriaAtiva = "todas";
+<div class="barra-sos" id="barraSos">
+  <a class="ligar190" href="tel:190">📞 190</a>
+  <button class="abrir-sos" id="btnEmergenciaFixo" type="button"><span aria-hidden="true">🚨 </span>Caí num golpe — preciso de ajuda</button>
+</div>
 
+<script>
+"use strict";
+const REPO = "https://github.com/miguellopesmal767-coder/escudo-aberto/blob/main/";
+const CATEGORIAS = {financeiros:"Financeiros", mensagens:"Mensagens e redes",
+  governo:"Governo", servicos:"Serviços", compras:"Compras",
+  rua:"Rua e presencial", investimentos:"Investimentos"};
+const CARDS = [{"t":"Cashback falso","c":"compras","f":"Um aplicativo ou site promete cashback alto por compras e tarefas, mostra um \"saldo\" crescendo na tela — mas, para sacar, exige que você deposite mais dinheiro. O saque nunca acontece.","n":"golpe do cashback, aplicativo de cashback falso, plataforma de recompensas falsa","a":"golpes/compras/golpe-do-cashback-falso.md"},{"t":"Falsa passagem e pacote de viagem","c":"compras","f":"Uma \"agência\" ou site anuncia passagem e pacote de viagem muito abaixo do preço normal, recebe o pagamento — e some, ou entrega uma reserva que é cancelada antes do embarque.","n":"golpe da agência de viagem falsa, passagem aérea falsa, pacote de viagem falso","a":"golpes/compras/falsa-passagem-e-pacote-de-viagem.md"},{"t":"Falsa recarga e gift card com desconto","c":"compras","f":"Um site ou perfil vende recarga de celular, gift cards e créditos de jogos com desconto grande demais; você paga e recebe um código inválido, já usado — ou não recebe nada.","n":"gift card barato falso, recarga com bônus falso, crédito de jogo com desconto","a":"golpes/compras/falsa-recarga-e-gift-card.md"},{"t":"Falsa venda de veículo","c":"compras","f":"Um anúncio de carro ou moto muito abaixo da tabela pede um sinal para \"segurar\" o veículo ou cobra taxas inventadas de transferência — e a vítima nunca vê o veículo, que nem era do anunciante.","n":"golpe do carro barato, anúncio falso de veículo, golpe do sinal do carro","a":"golpes/compras/falsa-venda-de-veiculo.md"},{"t":"Falsa venda em grupo de compras e importados","c":"compras","f":"Um grupo de mensagens cheio de \"ofertas imperdíveis\" tem um administrador que recebe os pagamentos por Pix e some — ou entrega um produto falso, usado ou totalmente diferente do anunciado.","n":"grupo de ofertas falso, grupo de importados, administrador de grupo que some","a":"golpes/compras/falsa-venda-em-grupo-de-compras.md"},{"t":"Falso aluguel de temporada","c":"compras","f":"Um anúncio lindo de casa ou apartamento para as férias, com fotos roubadas de um imóvel de verdade e preço abaixo do normal, pede um sinal para \"garantir a reserva\" — e o anunciante some com o dinheiro.","n":"golpe da casa de temporada, anúncio falso de imóvel para férias, aluguel falso de praia","a":"golpes/compras/falso-aluguel-de-temporada.md"},{"t":"Falso consórcio","c":"compras","f":"Um falso vendedor oferece consórcio \"já contemplado\" ou com contemplação garantida em poucos meses, cobra uma taxa de adesão alta — e a contemplação não existe, porque consórcio de verdade não promete data para ninguém.","n":"golpe do consórcio contemplado, cota contemplada falsa, consórcio com contemplação garantida","a":"golpes/compras/falso-consorcio.md"},{"t":"Falso ingresso","c":"compras","f":"Ingressos para shows, jogos e eventos vendidos fora dos canais oficiais — em redes sociais, grupos ou sites desconhecidos — que são falsos, duplicados ou simplesmente não existem. Você só descobre na porta.","n":"golpe do ingresso, ingresso falso de show, ingresso duplicado","a":"golpes/compras/falso-ingresso.md"},{"t":"Falso leilão online","c":"compras","f":"Um site que imita um leilão de verdade — inclusive usando nome e aparência de órgão público ou de leiloeiro conhecido — anuncia veículos e bens muito baratos, cobra cadastro e \"taxa de arremate\" e some com o dinheiro.","n":"golpe do leilão, site de leilão falso, leilão falso de veículos","a":"golpes/compras/falso-leilao-online.md"},{"t":"Falso marketplace de pets e filhotes","c":"compras","f":"Um anúncio vende o filhote dos sonhos por preço baixo, com fotos roubadas de criadores de verdade; depois do pagamento, surgem taxas inventadas de transporte e vacina — e o animal nunca chega, porque nunca existiu.","n":"golpe do filhote online, venda falsa de pet, taxa de transporte do filhote","a":"golpes/compras/falso-marketplace-de-pets.md"},{"t":"Falso presente com taxa na maquininha","c":"compras","f":"Um entregador aparece com um \"presente\" que você não esperava e cobra uma pequena \"taxa de entrega\" só no cartão — numa maquininha adulterada, que debita um valor muito maior do que o mostrado.","n":"golpe do presente, golpe do brinde, golpe da taxa de entrega do presente","a":"golpes/compras/falso-presente-com-taxa.md"},{"t":"Falso produto de saúde \"milagroso\"","c":"compras","f":"Um anúncio vende medicamento ou produto de saúde famoso como se fosse a solução milagrosa — pede Pix adiantado e entrega produto falso, adulterado ou nada. Além do dinheiro, você arrisca a sua saúde.","n":"golpe do emagrecedor, remédio falso vendido online, produto de saúde falso","a":"golpes/compras/falso-produto-de-saude.md"},{"t":"Golpe da assinatura escondida","c":"compras","f":"Você aceita uma \"amostra grátis\" ou um teste pagando só o frete — e, sem perceber, entra numa assinatura cara que desconta todo mês, com o cancelamento escondido de propósito.","n":"amostra grátis que vira assinatura, teste gratuito cobrado, assinatura recorrente escondida","a":"golpes/compras/golpe-da-assinatura-escondida.md"},{"t":"Golpe do sinal para reserva","c":"compras","f":"Em qualquer compra — carro, imóvel, serviço, festa — o \"vendedor\" pressiona você a pagar um sinal imediato por Pix \"para não perder a oportunidade\"; pago o sinal, ele some, e a oportunidade nunca existiu.","n":"golpe da entrada para segurar, sinal urgente por Pix, reserva falsa","a":"golpes/compras/golpe-do-sinal-para-reserva.md"},{"t":"Loja virtual falsa","c":"compras","f":"Um site que imita uma loja conhecida — ou uma loja que nem existe — anuncia produtos com preço muito abaixo do mercado, recebe por Pix ou boleto e nunca entrega nada.","n":"site falso de compras, loja que não existe, site clonado de loja","a":"golpes/compras/loja-virtual-falsa.md"},{"t":"Aluguel de conta (virar laranja)","c":"financeiros","f":"Alguém oferece pagar uma \"comissão\" para você **emprestar sua conta bancária** — receber dinheiro nela e repassar para outra pessoa. Esse dinheiro é de golpe e de crime, e quem responde por ele é **você**: sua conta vira conta de laranja.","n":"golpe do aluguel de conta, conta laranja, emprestar a conta por comissão","a":"golpes/financeiros/aluguel-de-conta-laranja.md"},{"t":"Boleto falso","c":"financeiros","f":"Você recebe um boleto que parece o de uma conta, compra ou serviço verdadeiro — mas o código de barras direciona o pagamento para a conta do criminoso.","n":"boleto fraudado, boleto adulterado, falso boleto de cobrança","a":"golpes/financeiros/boleto-falso.md"},{"t":"Comprovante de Pix falso ou agendado","c":"financeiros","f":"O \"comprador\" mostra ou manda a foto de um comprovante de Pix — falso, editado ou de um Pix apenas **agendado** (que nunca é pago) — e leva o produto sem ter pago nada.","n":"golpe do comprovante falso, golpe do Pix agendado, falso comprovante de pagamento","a":"golpes/financeiros/comprovante-de-pix-falso-ou-agendado.md"},{"t":"Falsa central telefônica","c":"financeiros","f":"Um criminoso liga (ou manda SMS) fingindo ser a central do seu banco, diz que há um problema urgente na sua conta e te conduz a entregar senhas, códigos ou a fazer um Pix — para a conta dele.","n":"falsa central de atendimento, golpe do 0800 falso, call phishing","a":"golpes/financeiros/falsa-central-telefonica.md"},{"t":"Falsa renegociação de dívida","c":"financeiros","f":"Uma mensagem oferece quitar sua dívida com um desconto enorme e \"limpar seu nome\" — mas o boleto ou o Pix do \"acordo\" vai para a conta do criminoso, e sua dívida de verdade continua existindo.","n":"golpe do limpa-nome falso, falsa quitação de dívida, falso acordo de renegociação","a":"golpes/financeiros/falsa-renegociacao-de-divida.md"},{"t":"Falso empréstimo com taxa antecipada","c":"financeiros","f":"Uma \"empresa\" oferece empréstimo fácil e rápido, até para quem está negativado, mas exige o pagamento **antecipado** de uma \"taxa\", \"seguro\" ou \"custas\" — você paga e o empréstimo nunca chega.","n":"golpe do empréstimo fácil, golpe da taxa antecipada, falso crédito aprovado","a":"golpes/financeiros/falso-emprestimo-taxa-antecipada.md"},{"t":"Falso estorno de compra","c":"financeiros","f":"Alguém liga ou manda mensagem dizendo ser da loja ou do banco, afirma que uma compra sua será estornada (devolvida) e pede dados do cartão, um código ou um Pix de \"confirmação\" — e é aí que o dinheiro sai de você, em vez de voltar.","n":"golpe do estorno, falsa devolução, estorno que pede confirmação","a":"golpes/financeiros/falso-estorno.md"},{"t":"Falso suporte técnico e acesso remoto","c":"financeiros","f":"Alguém fingindo ser do banco ou do \"suporte\" manda você instalar um aplicativo de **acesso remoto** e, com o controle do seu celular ou computador, faz Pix e transferências da sua conta bem na sua frente — é o chamado golpe da **\"mão fantasma\"**.","n":"golpe da mão fantasma, golpe do acesso remoto, falso suporte do banco","a":"golpes/financeiros/falso-suporte-tecnico-acesso-remoto.md"},{"t":"Maquininha com visor quebrado","c":"financeiros","f":"Na hora de pagar com cartão, a maquininha está com o visor quebrado, apagado ou escondido — você não vê o valor, e o criminoso cobra **muito mais** do que o combinado.","n":"golpe da maquininha, golpe do visor danificado, golpe do entregador com maquininha","a":"golpes/financeiros/maquininha-com-visor-quebrado.md"},{"t":"Phishing — link falso de banco","c":"financeiros","f":"Você recebe uma mensagem com um link para uma página **falsa**, igualzinha à do seu banco; ao digitar senha e dados lá, você entrega tudo direto para o criminoso.","n":"phishing bancário, link falso por SMS, página falsa do banco, smishing","a":"golpes/financeiros/phishing-link-falso-de-banco.md"},{"t":"Pix \"errado\" e devolução para outra conta","c":"financeiros","f":"Um Pix cai na sua conta, alguém diz que mandou por engano e pede que você devolva o dinheiro para **outra chave ou outra conta** — e é aí que mora o golpe: o Pix original veio de uma conta roubada ou clonada, e você acaba perdendo o seu próprio dinheiro.","n":"golpe do Pix errado, golpe da devolução do Pix, falso Pix por engano","a":"golpes/financeiros/pix-errado-e-devolucao.md"},{"t":"Troca de cartão","c":"financeiros","f":"Durante um pagamento, o falso vendedor ou entregador observa você digitar a senha e, na hora de devolver o cartão, entrega **outro cartão parecido** no lugar — ficando com o seu cartão **e** a sua senha para gastar tudo.","n":"golpe da troca do cartão, cartão trocado na maquininha, golpe do falso vendedor","a":"golpes/financeiros/troca-de-cartao.md"},{"t":"Falsa dívida ativa","c":"governo","f":"Você recebe uma cobrança de \"dívida ativa\" ou de protesto com boleto ou Pix e ameaça de bloqueio do CPF ou da conta — mas a cobrança é falsa, e o dinheiro vai para o criminoso.","n":"falsa cobrança de dívida ativa, falso protesto, boleto falso da Procuradoria","a":"golpes/governo/falsa-divida-ativa.md"},{"t":"Falsa intimação judicial","c":"governo","f":"Um falso \"oficial de justiça\" ou \"funcionário do tribunal\" entra em contato por WhatsApp ou telefone dizendo que você será bloqueado ou penhorado — e cobra uma taxa por Pix para \"evitar\" isso, ou pede seus dados.","n":"falso oficial de justiça, falsa cobrança de tribunal, golpe da penhora por WhatsApp","a":"golpes/governo/falsa-intimacao-judicial.md"},{"t":"Falsa restituição de Imposto de Renda","c":"governo","f":"Uma mensagem avisa que sua restituição do Imposto de Renda está \"disponível\" ou \"bloqueada\" e manda um link para confirmar dados ou pagar uma taxa — o link é uma página falsa da Receita, feita para roubar seus dados ou seu dinheiro.","n":"golpe da restituição do IR, restituição disponível falsa, página falsa da Receita","a":"golpes/governo/falsa-restituicao-de-imposto-de-renda.md"},{"t":"Falsa taxa dos Correios","c":"governo","f":"Uma mensagem diz que sua encomenda está \"retida\" ou \"aguardando taxa\" e pede um pagamento rápido por link para liberar a entrega — a página imita os Correios, mas a taxa é falsa.","n":"encomenda retida falsa, taxa de liberação dos Correios, taxa de entrega falsa","a":"golpes/governo/falsa-taxa-dos-correios.md"},{"t":"Falso CPF irregular","c":"governo","f":"Você recebe um aviso de que seu CPF está \"irregular\" ou \"suspenso\" e um link para \"regularizar\" pagando uma taxa — mas o site é falso: a situação do CPF se consulta **de graça** no site verdadeiro da Receita Federal.","n":"falso CPF suspenso, falsa regularização de CPF, golpe do CPF irregular","a":"golpes/governo/falso-cpf-irregular.md"},{"t":"Falso CadÚnico e Bolsa Família","c":"governo","f":"Alguém cobra para fazer ou atualizar seu Cadastro Único, manda um link ou aplicativo falso do Bolsa Família, ou promete \"liberar\" o benefício — mas cadastro de verdade é gratuito, é feito no CRAS da sua cidade, e nenhum benefício é liberado por mensagem.","n":"golpe do Bolsa Família, falso cadastro do CadÚnico, intermediário do benefício","a":"golpes/governo/falso-cadunico-e-bolsa-familia.md"},{"t":"Falso DAS e golpe do MEI","c":"governo","f":"O MEI recebe por e-mail ou WhatsApp um boleto ou Pix falso do DAS (a guia mensal do MEI), ou encontra um site que cobra para abrir/regularizar o MEI — mas o DAS verdadeiro só se gera no gov.br, e abrir MEI é gratuito.","n":"boleto falso do DAS, falso site do MEI, cobrança falsa para abrir MEI","a":"golpes/governo/falso-das-e-mei.md"},{"t":"Falso Detran — multa, licenciamento e CNH","c":"governo","f":"Chega uma notificação de multa, de licenciamento vencido ou de \"CNH suspensa por pontos\" com um link ou boleto para pagar na hora — é falsa, e o pagamento vai para o criminoso.","n":"multa falsa por mensagem, CNH suspensa falsa, licenciamento falso","a":"golpes/governo/falso-detran-multa-e-cnh.md"},{"t":"Falso FGTS — saque e saque-aniversário","c":"governo","f":"Um site, anúncio ou mensagem promete consultar ou liberar seu FGTS (ou o saque-aniversário) rapidinho — mas é falso: rouba sua senha, seus dados ou cobra uma \"taxa\" por um serviço que é gratuito e só existe nos canais da Caixa.","n":"golpe do FGTS, site falso do FGTS, liberação falsa do saque-aniversário","a":"golpes/governo/falso-fgts-saque.md"},{"t":"Falso INSS — benefício bloqueado","c":"governo","f":"Alguém liga ou manda mensagem dizendo ser do INSS e avisa que seu benefício será bloqueado se você não fizer \"prova de vida\" ou \"recadastramento\" urgente por um link ou telefone — é golpe para roubar seus dados ou seu dinheiro.","n":"golpe da prova de vida falsa, recadastramento falso do INSS, falso servidor do INSS","a":"golpes/governo/falso-inss-beneficio-bloqueado.md"},{"t":"Falso IPVA e licenciamento estadual","c":"governo","f":"Você recebe uma cobrança de IPVA ou licenciamento com desconto grande para pagar por Pix ou boleto — mas o dinheiro vai para o criminoso, e o imposto de verdade continua sem pagar.","n":"boleto falso de IPVA, desconto falso de IPVA, falso licenciamento de veículo","a":"golpes/governo/falso-ipva-e-licenciamento-estadual.md"},{"t":"Falso alvará e taxa de prefeitura","c":"governo","f":"Sua empresa recebe um boleto ou e-mail cobrando \"taxa de alvará\" ou \"taxa de fiscalização\" da prefeitura — mas a cobrança é falsa, e quem recebe é o criminoso.","n":"falsa taxa de fiscalização, falso boleto de alvará, falsa cobrança municipal para empresas","a":"golpes/governo/falso-alvara-e-taxa-de-prefeitura.md"},{"t":"Falso atendimento gov.br","c":"governo","f":"Um site, aplicativo ou \"suporte\" falso imita o gov.br e rouba sua senha da conta gov.br — a conta que abre a porta de quase todos os serviços do governo no seu nome.","n":"site falso do gov.br, falso suporte gov.br, roubo da conta gov.br","a":"golpes/governo/falso-atendimento-govbr.md"},{"t":"Falso concurso público","c":"governo","f":"Um site ou anúncio divulga um concurso que não existe (ou copia um verdadeiro) e cobra a \"taxa de inscrição\" para a conta do criminoso — ou vende uma apostila \"oficial\" de um órgão que não vende apostila nenhuma.","n":"concurso falso, edital falso, apostila oficial falsa","a":"golpes/governo/falso-concurso-publico.md"},{"t":"Falso consignado do INSS","c":"governo","f":"Um empréstimo consignado ou cartão de benefício aparece descontando do seu pagamento do INSS sem você ter pedido — ou um falso correspondente te convence a fazer uma \"portabilidade\" e desvia o dinheiro que deveria cair na sua conta.","n":"consignado sem autorização, portabilidade falsa do INSS, empréstimo de aposentado sem pedido","a":"golpes/governo/falso-consignado-inss.md"},{"t":"Falso imposto de importação","c":"governo","f":"Chega uma mensagem dizendo que sua encomenda internacional foi taxada e que você precisa pagar o \"imposto\" por um link ou Pix — mas a cobrança é falsa e o dinheiro vai para o criminoso.","n":"taxa de importação falsa, imposto da encomenda internacional, taxa alfandegária falsa","a":"golpes/governo/falso-imposto-de-importacao.md"},{"t":"Falso precatório","c":"governo","f":"Um \"advogado\" ou \"servidor\" avisa que você tem um precatório (dinheiro de processo ganho contra o governo) pronto para receber — mas, antes, pede um depósito de \"custas\" ou \"imposto\" para liberar. É golpe: tribunal nenhum pede depósito para liberar precatório.","n":"golpe do precatório, liberação falsa de processo, falso advogado de precatório","a":"golpes/governo/falso-precatorio.md"},{"t":"Falso programa habitacional","c":"governo","f":"Um site, anúncio ou \"intermediário\" cobra taxa para cadastrar você no Minha Casa Minha Vida ou em programa de moradia do governo — mas o cadastro verdadeiro é **gratuito**, e o dinheiro da taxa some com o criminoso.","n":"cadastro pago do Minha Casa Minha Vida, falso cadastro de moradia, golpe da casa própria","a":"golpes/governo/falso-programa-habitacional.md"},{"t":"Falso recadastramento de aposentado","c":"governo","f":"Alguém liga ou manda mensagem dizendo que você precisa fazer um \"recadastramento urgente\" do benefício, coleta seus dados e uma selfie — e usa isso para abrir contas e fazer empréstimos no seu nome.","n":"falso recadastramento do INSS, falsa atualização cadastral de aposentado, golpe da selfie do aposentado","a":"golpes/governo/falso-recadastramento-de-aposentado.md"},{"t":"Falso título de eleitor","c":"governo","f":"Você recebe uma mensagem dizendo que tem multa eleitoral, que seu título foi cancelado ou que precisa \"regularizar\" pagando uma taxa — mas é um site ou Pix falso criado para roubar seu dinheiro e seus dados.","n":"falsa multa eleitoral, falso cancelamento de título, falsa regularização eleitoral","a":"golpes/governo/falso-titulo-de-eleitor.md"},{"t":"Falsa corretora de forex e ações internacionais","c":"investimentos","f":"Um site com cara de corretora estrangeira, um cadastro facílimo e um \"gerente de conta\" atencioso convencem você a depositar cada vez mais — na tela o saldo cresce, mas o saque nunca é liberado, porque a corretora não existe.","n":"falsa corretora internacional, golpe do gerente de conta, plataforma falsa de forex","a":"golpes/investimentos/falsa-corretora-e-forex.md"},{"t":"Falso assessor e deepfake de famoso","c":"investimentos","f":"Golpistas criam perfis falsos de assessores e influenciadores de finanças — ou anúncios com **vídeos falsos gerados por inteligência artificial** (deepfake) de famosos recomendando um investimento — para levar você a depositar em plataformas falsas ou fazer Pix para contas deles.","n":"perfil falso de influenciador de finanças, anúncio com vídeo falso de famoso, falso especialista de investimentos","a":"golpes/investimentos/falso-assessor-e-deepfake-de-famoso.md"},{"t":"Falso day trade e mentoria de renda garantida","c":"investimentos","f":"Um \"mentor\" que exibe carros, viagens e prints de lucros vende a promessa de renda garantida com day trade — você paga o curso, segue as orientações (ou o \"robô\" indicado) e perde o dinheiro; no fim, a culpa é jogada em você.","n":"golpe do mentor de day trade, curso de renda garantida, robô trader milagroso","a":"golpes/investimentos/falso-day-trade-e-mentoria.md"},{"t":"Falso fundo e clube de investimento","c":"investimentos","f":"Um \"fundo\" ou clube fechado, divulgado por conhecidos e redes sociais, promete rendimento alto todo mês e mostra extratos impecáveis — mas não tem registro na CVM, e o resgate é adiado até o esquema travar e o dinheiro sumir.","n":"fundo fechado falso, clube de investimento de conhecidos, rentabilidade mensal garantida","a":"golpes/investimentos/falso-fundo-e-clube-de-investimento.md"},{"t":"Falso robô de investimento e de apostas","c":"investimentos","f":"Um \"robô\" vendido como capaz de operar no mercado — ou de acertar apostas — automaticamente e **com lucro garantido**: ou o robô não existe, ou ele só serve para levar você a depositar numa plataforma falsa, onde o dinheiro some.","n":"robô de operações, robô de sinais, bot de lucro garantido, robô de apostas esportivas","a":"golpes/investimentos/falso-robo-de-investimento-e-apostas.md"},{"t":"Golpe da herança internacional","c":"investimentos","f":"Você recebe a notícia de uma herança de um parente distante, um prêmio de loteria estrangeira ou um \"fundo\" milionário no exterior em seu nome — mas, para liberar, precisa pagar taxas antecipadas, uma atrás da outra, por um dinheiro que **não existe**.","n":"herança de parente distante no exterior, prêmio de loteria estrangeira, fundo internacional bloqueado, golpe do adiantamento de taxas","a":"golpes/investimentos/golpe-da-heranca-internacional.md"},{"t":"Golpe do airdrop e da carteira cripto conectada","c":"investimentos","f":"Uma mensagem anuncia tokens gratuitos ou uma recompensa para quem \"conectar a carteira\" num site — o site é falso, e ao conectar e confirmar, a vítima autoriza sem perceber a saída das suas criptomoedas, que somem em minutos.","n":"airdrop falso, token gratuito falso, site falso de recompensa cripto","a":"golpes/investimentos/golpe-do-airdrop-e-carteira-cripto.md"},{"t":"Golpe do empréstimo para investir","c":"investimentos","f":"Alguém convence você de que uma oportunidade de investimento é tão certa que vale pegar empréstimo ou usar todo o limite do cartão para entrar — o investimento é falso, e você fica com a dívida de verdade e sem o dinheiro.","n":"empréstimo para aplicar no investimento, investir com dinheiro emprestado, usar o limite do cartão para investir","a":"golpes/investimentos/golpe-do-emprestimo-para-investir.md"},{"t":"Pirâmide financeira","c":"investimentos","f":"Um \"investimento\" que promete rendimento alto e garantido, mas não investe em nada: ele paga quem entrou antes com o dinheiro de quem entra depois — e ainda dá bônus por recrutar gente nova. Quando param de entrar pessoas, o esquema quebra e **quem entrou por último perde tudo**.","n":"esquema de pirâmide, esquema Ponzi, investimento com bônus por indicação","a":"golpes/investimentos/golpe-da-piramide-financeira.md"},{"t":"Plataforma falsa de cripto","c":"investimentos","f":"Um site ou aplicativo que imita uma corretora de criptomoedas mostra seu dinheiro \"rendendo\" na tela — mas é tudo encenação: quando você tenta sacar, pedem mais dinheiro de \"taxa\", e no fim a plataforma some com tudo o que você depositou.","n":"falso investimento em criptomoedas, aplicativo falso de investimento, falsa corretora de cripto","a":"golpes/investimentos/plataforma-falsa-de-cripto.md"},{"t":"Clonagem de WhatsApp (código de 6 dígitos)","c":"mensagens","f":"O golpista cadastra o seu número em outro celular e faz você entregar o código de 6 dígitos que o WhatsApp manda por SMS — com esse código, ele assume a sua conta e pede dinheiro aos seus contatos fingindo ser você.","n":"golpe do código do WhatsApp, roubo de conta do WhatsApp, sequestro de WhatsApp","a":"golpes/mensagens/clonagem-de-whatsapp.md"},{"t":"Emprego de tarefas por mensagem","c":"mensagens","f":"Um falso \"emprego\" por WhatsApp ou Telegram paga valores pequenos por tarefas simples no começo — e depois exige depósitos cada vez maiores para você \"sacar\" ganhos que não existem.","n":"golpe da tarefa, emprego de curtir vídeos, renda extra por tarefas, golpe do \"trabalho online\"","a":"golpes/mensagens/emprego-de-tarefas-por-mensagem.md"},{"t":"Falsa atualização cadastral por mensagem","c":"mensagens","f":"Uma mensagem fingindo ser seu banco, sua operadora ou um órgão do governo diz que você precisa \"atualizar o cadastro urgente\" por um link, sob ameaça de bloqueio — a página é falsa e rouba suas senhas e seus dados.","n":"atualização cadastral urgente, recadastramento falso, golpe do cadastro bloqueado","a":"golpes/mensagens/falsa-atualizacao-cadastral-por-mensagem.md"},{"t":"Falsa pesquisa remunerada","c":"mensagens","f":"Uma \"pesquisa remunerada\" promete pagar bem por suas respostas, mas o cadastro serve para roubar seus dados bancários, fazer você instalar um aplicativo perigoso ou pagar uma taxa para liberar um pagamento que não existe.","n":"pesquisa paga falsa, opinião remunerada, golpe da pesquisa com prêmio","a":"golpes/mensagens/falsa-pesquisa-remunerada.md"},{"t":"Falsa recuperação de conta (\"suporte\" falso)","c":"mensagens","f":"Um falso \"suporte\" da rede social ou do WhatsApp te procura por mensagem ou e-mail oferecendo recuperar, desbloquear ou \"verificar\" a sua conta — e, no processo, rouba a sua conta ou cobra um pagamento por um serviço que a plataforma faz de graça.","n":"falso suporte de rede social, falsa verificação de conta, suporte falso do WhatsApp","a":"golpes/mensagens/falsa-recuperacao-de-conta.md"},{"t":"Falso anúncio em marketplace","c":"mensagens","f":"Um anúncio falso (ou um comprador falso) em marketplace ou site de classificados usa preço muito baixo e pressa para tirar você da plataforma e fazer você pagar — ou \"receber\" — por um link ou Pix falso. Fora da plataforma, não há proteção nenhuma.","n":"golpe do marketplace, vendedor falso na OLX, comprador falso, golpe do frete falso","a":"golpes/mensagens/falso-anuncio-marketplace.md"},{"t":"Falso atendente pós-compra","c":"mensagens","f":"Depois de uma compra verdadeira, um falso \"atendente da loja ou da transportadora\" entra em contato sabendo detalhes do seu pedido e pede dados, um código ou o pagamento de uma \"taxa\" para concluir a entrega ou o reembolso — e rouba seu dinheiro ou sua conta.","n":"falso atendente da transportadora, golpe da taxa de entrega, falso suporte da loja","a":"golpes/mensagens/falso-atendente-pos-compra.md"},{"t":"Falso grupo de investimentos","c":"mensagens","f":"Um grupo de WhatsApp ou Telegram com um \"professor\" e vários membros mostrando lucros convence você a investir numa plataforma falsa — na tela o dinheiro \"rende\", mas na hora de sacar aparece sempre uma taxa nova, e o valor nunca sai.","n":"grupo VIP de investimentos, golpe do professor de investimentos, plataforma falsa de cripto","a":"golpes/mensagens/falso-grupo-de-investimentos.md"},{"t":"Falso parente no WhatsApp (\"troquei de número\")","c":"mensagens","f":"Um número desconhecido manda mensagem com a foto de um parente seu (copiada de rede social), diz que trocou de número e, depois de um pouco de conversa, pede um Pix urgente — o dinheiro vai para o criminoso.","n":"golpe do novo número, falso filho, falso parente","a":"golpes/mensagens/falso-parente-whatsapp.md"},{"t":"Falso prêmio ou sorteio","c":"mensagens","f":"Chega a mensagem de que você ganhou um prêmio, sorteio ou campanha — que você nunca participou — e, para \"liberar\" o prêmio, pedem uma taxa, seus dados ou um clique em link: o prêmio não existe, e quem perde dinheiro é você.","n":"golpe do prêmio, falso sorteio, prêmio com taxa, campanha falsa","a":"golpes/mensagens/falso-premio-ou-sorteio.md"},{"t":"Golpe do amor (romance falso)","c":"mensagens","f":"Uma pessoa encantadora aparece num aplicativo de namoro ou rede social, constrói um relacionamento de semanas ou meses — sem nunca encontrar você — e, quando a confiança está total, começa a pedir dinheiro: para uma emergência, um investimento \"garantido\" ou para \"viajar e te conhecer\".","n":"golpe do namoro online, romance scam, falso relacionamento, catfish financeiro","a":"golpes/mensagens/golpe-do-amor-romance.md"},{"t":"Golpe dos pontos expirando","c":"mensagens","f":"Uma mensagem diz que seus pontos ou milhas vão expirar **hoje** e manda um link para \"resgatar\" — a página é falsa e serve para roubar a senha do seu banco ou cobrar uma taxa por um resgate que nunca acontece.","n":"pontos expirando hoje, golpe das milhas, resgate de pontos falso, pontos do cartão expirando","a":"golpes/mensagens/golpe-dos-pontos-expirando.md"},{"t":"Pedido de código de verificação","c":"mensagens","f":"Alguém pede que você repasse um código que chegou por SMS no seu celular — de banco, WhatsApp, rede social ou entrega — com qualquer desculpa: esse código é a chave da **sua** conta, e quem recebe ele entra nela como se fosse você.","n":"golpe do código por SMS, repasse de código, código de confirmação","a":"golpes/mensagens/pedido-de-codigo-de-verificacao.md"},{"t":"Perfil clonado pedindo Pix","c":"mensagens","f":"O golpista cria um perfil novo com a foto e o nome de alguém que você conhece e te aborda pedindo um Pix urgente — a pessoa verdadeira nem sabe: a conta dela não foi invadida, foi **copiada**.","n":"perfil falso de conhecido, clone de WhatsApp sem roubo de conta, falso perfil em rede social","a":"golpes/mensagens/perfil-clonado-pedindo-pix.md"},{"t":"Perfil falso de loja em rede social","c":"mensagens","f":"Um perfil que imita uma loja conhecida anuncia uma promoção imperdível, pede o pagamento por Pix para a conta de uma pessoa física — e o produto nunca chega.","n":"loja falsa no Instagram, perfil clonado de loja, promoção falsa em rede social","a":"golpes/mensagens/perfil-falso-de-loja-em-rede-social.md"},{"t":"QR Code falso","c":"mensagens","f":"Um QR Code adulterado — colado por cima do verdadeiro ou enviado por mensagem — faz o seu Pix ir para a conta do golpista em vez de ir para a loja, o estacionamento ou a campanha que você queria pagar.","n":"QR Code adulterado, QR Code trocado, golpe do QR Code do Pix","a":"golpes/mensagens/qr-code-falso.md"},{"t":"Sequestro virtual (falso sequestro)","c":"mensagens","f":"Você recebe uma ligação desesperada dizendo que um parente foi sequestrado ou sofreu um acidente, com choro e gritos ao fundo, e a exigência de um Pix imediato — mas o parente está bem: é tudo encenação para você pagar sem pensar.","n":"golpe do falso sequestro, falso acidente de parente, sequestro por telefone","a":"golpes/mensagens/sequestro-virtual.md"},{"t":"Troca de chip (SIM swap)","c":"mensagens","f":"O criminoso, usando seus dados vazados, convence a operadora a transferir o **seu número** para um chip dele — seu celular fica sem sinal, e ele passa a receber suas ligações e SMS, incluindo os códigos para entrar no seu WhatsApp, e-mail e banco.","n":"SIM swap, sequestro de linha, portabilidade fraudulenta, clonagem de chip","a":"golpes/mensagens/troca-de-chip-sim-swap.md"},{"t":"Falso ajudante de caixa eletrônico","c":"rua","f":"No caixa eletrônico, uma pessoa muito \"prestativa\" oferece ajuda, observa sua senha, distrai você e pode **trocar seu cartão** ou induzir você a fazer a operação que ela quer — depois, usa seu cartão e sua senha para esvaziar a conta.","n":"golpe do ajudante no caixa eletrônico, falso funcionário no autoatendimento","a":"golpes/rua/falso-ajudante-de-caixa-eletronico.md"},{"t":"Falso técnico em casa","c":"rua","f":"Uma pessoa se apresenta como técnico da companhia de energia, água, gás, internet ou de outra empresa, diz que precisa fazer uma \"vistoria\" ou um reparo urgente — e cobra uma taxa no cartão, fotografa seus documentos ou usa a visita para conhecer sua casa e seus dados.","n":"falso funcionário de concessionária, falsa vistoria em casa, falso técnico de empresa","a":"golpes/rua/falso-tecnico-em-casa.md"},{"t":"Golpe da demonstração presencial","c":"rua","f":"Vendedores fazem uma demonstração envolvente na sua casa — panelas, colchões, purificadores, produtos de \"saúde\" — e, com muita conversa e pressão, fazem você assinar na hora uma compra superfaturada, muitas vezes com um financiamento escondido que você só descobre depois.","n":"venda presencial sob pressão, golpe da panela e do colchão, venda com financiamento escondido","a":"golpes/rua/golpe-da-demonstracao-presencial.md"},{"t":"Golpe do bilhete premiado","c":"rua","f":"Um estranho diz que tem um bilhete premiado, mas que \"não pode resgatar\", e oferece dividir o prêmio com você — desde que você entregue um dinheiro como \"garantia\". O bilhete não vale nada e o dinheiro some com os golpistas.","n":"golpe do bilhete da loteria, golpe do prêmio dividido","a":"golpes/rua/golpe-do-bilhete-premiado.md"},{"t":"Golpe do troco e da nota","c":"rua","f":"Na hora de pagar ou devolver o troco, o golpista cria uma confusão rápida com notas e valores — diz que você deu uma nota menor, troca a nota verdadeira por outra ou embaralha o troco — para ficar com dinheiro a mais seu ou do comércio.","n":"golpe do troco errado, golpe da nota trocada, golpe da nota falsa","a":"golpes/rua/golpe-do-troco-e-da-nota.md"},{"t":"Falsa cobrança de assinatura","c":"servicos","f":"Um e-mail ou mensagem diz que o pagamento da sua assinatura foi recusado e pede para \"atualizar o cartão\" num link — a página é falsa e rouba os dados do seu cartão.","n":"pagamento recusado falso, atualização de cartão falsa, falso streaming","a":"golpes/servicos/falsa-cobranca-de-assinatura.md"},{"t":"Falsa mudança de titularidade e religação","c":"servicos","f":"Depois de uma mudança de casa ou de um corte verdadeiro de luz ou água, um falso atendente da companhia cobra uma \"taxa de religação urgente\" por Pix para uma conta de pessoa — a religação de verdade é pedida no canal oficial e cobrada na fatura, nunca assim.","n":"falsa taxa de religação, falso atendente da companhia de energia, golpe da religação urgente","a":"golpes/servicos/falsa-mudanca-de-titularidade-e-religacao.md"},{"t":"Falsa operadora — linha será suspensa","c":"servicos","f":"Uma mensagem diz que sua linha de celular será cancelada por uma fatura atrasada e manda um link para pagar — mas o link é falso e o pagamento vai para o golpista, ou a página rouba seus dados.","n":"golpe da linha cancelada, falsa fatura da operadora, SMS de suspensão da linha","a":"golpes/servicos/falsa-operadora-linha-suspensa.md"},{"t":"Falsa segunda via de conta","c":"servicos","f":"Você recebe uma \"segunda via\" da conta de luz, água ou internet que parece verdadeira, mas o código de barras ou o Pix foi trocado — e o pagamento vai para o golpista, não para a companhia.","n":"segunda via falsa de luz, boleto falso de conta de consumo, conta falsa por WhatsApp","a":"golpes/servicos/falsa-segunda-via-de-conta.md"},{"t":"Falsa taxa de entrega de aplicativo","c":"servicos","f":"Logo depois de um pedido verdadeiro num aplicativo de entrega, alguém entra em contato **por fora do app** pedindo uma taxa extra por Pix para \"liberar\" o pedido, o entregador ou um suposto seguro — e o dinheiro some, porque a taxa não existe.","n":"taxa extra do entregador, golpe do delivery por fora do app, falso seguro de entrega","a":"golpes/servicos/falsa-taxa-de-entrega-de-aplicativo.md"},{"t":"Falsa vistoria e falso seguro","c":"servicos","f":"Depois de uma compra de veículo, de um acidente ou de um sinistro verdadeiro, um falso \"funcionário da seguradora\" cobra por telefone ou Pix uma taxa de vistoria, de renovação ou de \"liberação\" que não existe — e some com o dinheiro e, às vezes, com seus dados.","n":"falsa taxa da seguradora, falsa renovação de seguro, falso vistoriador","a":"golpes/servicos/falsa-vistoria-e-seguro.md"},{"t":"Falso agendamento pago de serviço público","c":"servicos","f":"Um site ou intermediário que imita o órgão público cobra uma \"taxa\" para agendar um atendimento que, no canal oficial, é **gratuito** — você paga e o agendamento não existe, ou seus dados são roubados.","n":"site falso de agendamento, despachante falso online, taxa falsa de agendamento","a":"golpes/servicos/falso-agendamento-pago-de-servico-publico.md"},{"t":"Falso curso com certificado","c":"servicos","f":"Um anúncio de curso \"gratuito do governo\" ou com \"certificado garantido\" pede uma taxa de matrícula ou de certificado — ou rouba seus dados — e o curso, o certificado e a instituição não existem de verdade.","n":"curso gratuito do governo falso, taxa falsa de certificado, curso falso com emprego garantido","a":"golpes/servicos/falso-curso-com-certificado.md"},{"t":"Falso plano de saúde","c":"servicos","f":"Um \"plano de saúde\" muito barato, um falso reembolso ou uma \"atualização cadastral\" do seu plano coletam seu dinheiro e seus dados — e, na hora de usar, você descobre que não tem cobertura nenhuma.","n":"plano de saúde falso barato, falso reembolso do plano, falsa atualização cadastral do plano","a":"golpes/servicos/falso-plano-de-saude.md"},{"t":"Falso suporte de provedor de internet","c":"servicos","f":"Um falso \"suporte do seu provedor\" liga dizendo que sua internet será cortada ou que há um vírus na sua rede, e manda você instalar um aplicativo no celular ou pagar uma \"taxa técnica\" por Pix — o aplicativo entrega seu aparelho ao golpista, e a taxa some.","n":"falsa taxa técnica, falso técnico de internet, golpe do acesso remoto do provedor","a":"golpes/servicos/falso-suporte-de-provedor-de-internet.md"}];
 const norm = s => (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const $ = id => document.getElementById(id);
 
-function renderChips(){
-  const cats = [["todas","Todos"]];
-  const vistos = {};
-  cards.forEach(c => { vistos[c.categoria] = c.categoria_nome; });
-  Object.keys(vistos).sort((a,b)=>vistos[a].localeCompare(vistos[b])).forEach(k => cats.push([k, vistos[k]]));
-  $("chips").innerHTML = cats.map(([k,n]) =>
-    `<button class="chip ${k===categoriaAtiva?'ativo':''}" data-cat="${k}">${n}</button>`).join("");
-  document.querySelectorAll(".chip").forEach(ch => ch.onclick = () => { categoriaAtiva = ch.dataset.cat; renderChips(); renderGrade(); });
-}
+/* Índice embutido (10): campos enxutos + texto de busca pré-normalizado,
+   calculado uma única vez na abertura — nunca a cada tecla. */
+let cards = CARDS.map(c => ({
+  titulo: c.t, categoria: c.c, categoria_nome: CATEGORIAS[c.c],
+  frase: c.f, outros_nomes: c.n, arquivo: c.a,
+  _t: norm(c.t), _n: norm(c.n), _f: norm(c.f),
+  _b: norm(c.t + " " + c.f + " " + c.n + " " + CATEGORIAS[c.c])
+}));
+let categoriaAtiva = "todas";
+let animarEntrada = true;      // (06, ajuste A)
+let ultimoFoco = null;         // (05, foco na troca de telas)
+let vendoTextoEmergencia = false;
 
-function renderGrade(){
-  const q = norm($("campoBusca").value);
-  const filtrados = cards.filter(c =>
-    (categoriaAtiva==="todas" || c.categoria===categoriaAtiva) &&
-    (!q || norm(c.titulo+" "+c.frase+" "+c.outros_nomes+" "+c.categoria_nome).includes(q)));
-  $("contagem").textContent = filtrados.length + (filtrados.length===1 ? " golpe no atlas" : " golpes no atlas");
-  $("grade").innerHTML = filtrados.length ? filtrados.map((c,i) =>
-    `<button class="card" data-arq="${c.arquivo}">
-       <div class="cat">${c.categoria_nome}</div>
-       <h3>${c.titulo}</h3>
-       <p>${c.frase}</p>
-     </button>`).join("")
-    : `<div class="vazio">Nenhum golpe encontrado com essa busca.<br>Tente outra palavra: pix, boleto, whatsapp, banco, inss, amor, emprego...</div>`;
-  document.querySelectorAll(".card").forEach(el => el.onclick = () => abrirCard(el.dataset.arq));
+if ($("contadorAtlas")) $("contadorAtlas").textContent = cards.length;
+if ($("contadorCategorias")) $("contadorCategorias").textContent = new Set(cards.map(c => c.categoria)).size;
+
+/* ===== miniMD (10, Plano B) — renderizador Markdown mínimo, sem CDN ===== */
+function miniMD(md){
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const inline = s => esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]])/g,
+             '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  const linhas = md.replace(/\r\n?/g, "\n").split("\n");
+  let html = "", lista = null;
+  const fechaLista = () => { if (lista) { html += `</${lista}>`; lista = null; } };
+  for (const bruta of linhas) {
+    const l = bruta.replace(/\s+$/, "");
+    const t = l.trim();
+    if (!t) { fechaLista(); continue; }
+    if (/^---+$/.test(t) || /^\*\*\*+$/.test(t)) { fechaLista(); html += "<hr>"; continue; }
+    const h = t.match(/^(#{1,4})\s+(.*)$/);
+    if (h) { fechaLista(); const n = Math.min(h[1].length + 1, 4);
+             html += `<h${n}>${inline(h[2])}</h${n}>`; continue; }
+    if (t.startsWith("> ")) { fechaLista(); html += `<blockquote>${inline(t.slice(2))}</blockquote>`; continue; }
+    const ul = l.match(/^\s*[-*]\s+(.*)$/);
+    const ol = l.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (ul || ol) {
+      const tipo = ul ? "ul" : "ol";
+      if (lista !== tipo) { fechaLista(); html += `<${tipo}>`; lista = tipo; }
+      html += `<li>${inline((ul || ol)[1])}</li>`; continue;
+    }
+    fechaLista();
+    html += `<p>${inline(t)}</p>`;
+  }
+  fechaLista();
+  return html;
 }
 
 function limparFrontmatter(md){
   return md.replace(/^---[\s\S]*?---\s*/, "");
 }
 
-function renderSimples(md){
-  // Renderizador de emergência, caso a biblioteca externa não carregue.
-  return md.split("\n").map(l => {
-    l = l.trim();
-    if (l.startsWith("## ")) return "<h2>" + l.slice(3) + "</h2>";
-    if (l.startsWith("# ")) return "<h1>" + l.slice(2) + "</h1>";
-    if (l.startsWith("- ") || /^\d+\.\s/.test(l)) return "<p>• " + l.replace(/^(-|\d+\.)\s*/,"") + "</p>";
-    if (!l) return "";
-    return "<p>" + l.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>") + "</p>";
-  }).join("");
+const linkGithub = caminho =>
+  `<a class="fonte-github" href="${REPO}${caminho}" target="_blank" rel="noopener">Ver este arquivo no GitHub → <span class="sr-only">(abre em nova aba)</span></a>`;
+
+/* ===== Cache de textos .md em memória + prefetch no toque (10, P1-2) ===== */
+const cacheMD = new Map();
+function baixarMD(caminho){
+  if (!cacheMD.has(caminho)){
+    const p = fetch(caminho).then(r => { if (!r.ok) throw new Error("falha"); return r.text(); });
+    p.catch(() => cacheMD.delete(caminho));
+    cacheMD.set(caminho, p);
+  }
+  return cacheMD.get(caminho);
 }
 
+function focarTituloArtigo(){
+  const h1 = $("artigo").querySelector("h1, h2");
+  if (h1){ h1.setAttribute("tabindex","-1"); h1.focus({preventScroll:true}); }
+}
+
+/* ===== Abrir arquivo: tela de leitura aparece na hora, com skeleton (06, ajuste B) ===== */
 async function abrirArquivo(caminho, tituloFallback){
+  ultimoFoco = document.activeElement;
+  vendoTextoEmergencia = false;
+  $("artigo").innerHTML = `<div class="esqueleto"><div class="linha media"></div><div class="linha"></div><div class="linha"></div><div class="linha curta"></div></div>`;
+  $("lista").style.display = "none";
+  $("emergenciaView").style.display = "none";
+  document.body.classList.remove("modo-sos");
+  sosAlternarRespira(false);
+  $("leitura").style.display = "block";
+  window.scrollTo({top:0});
+  $("btnVoltar").focus({preventScroll:true});
   try{
-    const resp = await fetch(caminho);
-    if (!resp.ok) throw new Error("falha");
-    const md = limparFrontmatter(await resp.text());
-    $("artigo").innerHTML = (window.marked ? marked.parse(md) : renderSimples(md)) +
-      `<a class="fonte-github" href="${REPO}${caminho}" target="_blank" rel="noopener">Ver este arquivo no GitHub →</a>`;
+    const md = limparFrontmatter(await baixarMD(caminho));
+    $("artigo").innerHTML = miniMD(md) + linkGithub(caminho);
   }catch(e){
     $("artigo").innerHTML = `<h1>${tituloFallback||"Não foi possível carregar"}</h1>
       <p>Toque para abrir direto no GitHub:</p>
-      <p><a class="fonte-github" href="${REPO}${caminho}" target="_blank" rel="noopener">Abrir no GitHub →</a></p>`;
+      <p><a class="fonte-github" href="${REPO}${caminho}" target="_blank" rel="noopener">Abrir no GitHub → <span class="sr-only">(abre em nova aba)</span></a></p>`;
   }
-  $("lista").style.display = "none";
-  $("leitura").style.display = "block";
-  window.scrollTo({top:0});
+  focarTituloArtigo();
 }
 
 function abrirCard(arq){ abrirArquivo(arq, "Golpe"); }
 
 $("btnVoltar").onclick = () => {
+  vendoTextoEmergencia = false;
   $("leitura").style.display = "none";
   $("lista").style.display = "block";
   window.scrollTo({top:0});
+  if (ultimoFoco && document.contains(ultimoFoco) && $("lista").contains(ultimoFoco)) ultimoFoco.focus({preventScroll:true});
+  else $("btnEmergencia").focus({preventScroll:true});
 };
-$("btnEmergencia").onclick = () => abrirArquivo("caiu/README.md", "Caí num golpe — o que fazer");
-$("campoBusca").addEventListener("input", renderGrade);
 
-fetch("cards.json").then(r => r.json()).then(d => { cards = d; renderChips(); renderGrade(); })
-  .catch(() => { $("contagem").textContent = "Não foi possível carregar o atlas. Tente recarregar a página."; });
+/* ===== Chips de categoria (10 + aria-pressed do 05 + motion do 06) ===== */
+function renderChips(){
+  const cats = [["todas","Todos"]];
+  Object.keys(CATEGORIAS).forEach(k => cats.push([k, CATEGORIAS[k]]));
+  $("chips").innerHTML = cats.map(([k,n]) =>
+    `<button type="button" class="chip ${k===categoriaAtiva?'ativo':''}" data-cat="${k}" aria-pressed="${k===categoriaAtiva}">${n}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(ch => ch.onclick = () => {
+    categoriaAtiva = ch.dataset.cat; animarEntrada = true; renderChips(); renderGrade();
+  });
+}
+
+/* ===== BUSCA UX (04): situações, sinônimos, destaque, ranking ===== */
+const SITUACOES = [
+  { rotulo: "📞 Ligaram dizendo que era do meu banco",
+    arquivos: ["golpes/financeiros/falsa-central-telefonica.md",
+               "golpes/financeiros/falso-suporte-tecnico-acesso-remoto.md",
+               "golpes/financeiros/phishing-link-falso-de-banco.md"] },
+  { rotulo: "💸 Estão pedindo um Pix para \"liberar\" alguma coisa",
+    arquivos: ["golpes/mensagens/falso-premio-ou-sorteio.md",
+               "golpes/governo/falsa-taxa-dos-correios.md",
+               "golpes/financeiros/falso-emprestimo-taxa-antecipada.md",
+               "golpes/investimentos/golpe-da-heranca-internacional.md"] },
+  { rotulo: "📱 Clonaram meu WhatsApp ou pediram um código",
+    arquivos: ["golpes/mensagens/clonagem-de-whatsapp.md",
+               "golpes/mensagens/pedido-de-codigo-de-verificacao.md",
+               "golpes/mensagens/troca-de-chip-sim-swap.md"] },
+  { rotulo: "👨‍👩‍👧 Um \"parente\" pediu Pix por um número novo",
+    arquivos: ["golpes/mensagens/falso-parente-whatsapp.md",
+               "golpes/mensagens/perfil-clonado-pedindo-pix.md",
+               "golpes/mensagens/sequestro-virtual.md"] },
+  { rotulo: "🔁 Caiu um Pix \"errado\" e pedem para eu devolver",
+    arquivos: ["golpes/financeiros/pix-errado-e-devolucao.md"] },
+  { rotulo: "🧾 Chegou um boleto ou conta estranha para pagar",
+    arquivos: ["golpes/financeiros/boleto-falso.md",
+               "golpes/servicos/falsa-segunda-via-de-conta.md",
+               "golpes/governo/falso-das-e-mei.md"] },
+  { rotulo: "🏛️ Mensagem do INSS, da Receita ou do governo cobrando",
+    arquivos: ["golpes/governo/falso-inss-beneficio-bloqueado.md",
+               "golpes/governo/falso-cpf-irregular.md",
+               "golpes/governo/falsa-restituicao-de-imposto-de-renda.md",
+               "golpes/governo/falso-atendimento-govbr.md"] },
+  { rotulo: "📈 Prometeram lucro alto e garantido",
+    arquivos: ["golpes/investimentos/golpe-da-piramide-financeira.md",
+               "golpes/investimentos/plataforma-falsa-de-cripto.md",
+               "golpes/mensagens/falso-grupo-de-investimentos.md",
+               "golpes/investimentos/falso-robo-de-investimento-e-apostas.md"] },
+  { rotulo: "🛍️ Comprei online e a loja sumiu / não entregou",
+    arquivos: ["golpes/compras/loja-virtual-falsa.md",
+               "golpes/mensagens/perfil-falso-de-loja-em-rede-social.md",
+               "golpes/mensagens/falso-anuncio-marketplace.md"] },
+  { rotulo: "❤️ Conheci alguém online que começou a pedir dinheiro",
+    arquivos: ["golpes/mensagens/golpe-do-amor-romance.md",
+               "golpes/investimentos/falso-assessor-e-deepfake-de-famoso.md"] }
+];
+
+const FREQUENTES = ["pix errado", "boleto falso", "whatsapp clonado", "ligação do banco",
+  "inss bloqueado", "parente pedindo pix", "investimento garantido", "encomenda retida",
+  "maquininha", "empréstimo fácil"];
+
+const SINONIMOS = {
+  "zap": ["whatsapp"], "zapzap": ["whatsapp"], "wpp": ["whatsapp"],
+  "hackearam": ["clonagem", "invadida"], "hackeado": ["clonagem"], "invadiram": ["clonagem"],
+  "roubaram": ["clonagem", "falso"], "sumiu": ["falsa", "sumiu"],
+  "ligaram": ["central", "telefonica"], "ligacao": ["central"], "telefonema": ["central"],
+  "mae": ["parente"], "pai": ["parente"], "filho": ["parente"], "filha": ["parente"],
+  "irmao": ["parente"], "tio": ["parente"], "vo": ["parente"],
+  "enganado": ["falso"], "enganaram": ["falso"], "enrolaram": ["falso"],
+  "perna": ["falso"], "cai": ["falso"], "cairam": ["falso"],
+  "liberar": ["taxa", "premio"], "liberacao": ["taxa"], "desbloquear": ["taxa", "bloqueado"],
+  "cobraram": ["taxa"], "cobrando": ["taxa"], "pagar": ["taxa", "boleto"],
+  "aposentadoria": ["inss", "aposentado"], "aposentado": ["inss"], "beneficio": ["inss"],
+  "salario": ["inss", "beneficio"], "pencao": ["inss"], "pensao": ["inss"],
+  "carro": ["veiculo"], "moto": ["veiculo"], "caminhao": ["veiculo"],
+  "show": ["ingresso"], "jogo": ["ingresso"], "futebol": ["ingresso"],
+  "aviao": ["viagem", "passagem"], "ferias": ["temporada", "viagem"],
+  "casa": ["aluguel", "habitacional", "tecnico"], "apartamento": ["aluguel"],
+  "namorado": ["amor", "romance"], "namorada": ["amor", "romance"], "namoro": ["amor", "romance"],
+  "emprego": ["tarefas", "trabalho"], "trabalho": ["tarefas"], "renda": ["tarefas", "investimento"],
+  "extra": ["tarefas"], "curtir": ["tarefas"], "videos": ["tarefas"],
+  "lucro": ["investimento", "piramide"], "render": ["investimento"], "rendendo": ["investimento"],
+  "garantido": ["garantido", "garantida"], "bitcoin": ["cripto"], "criptomoeda": ["cripto"],
+  "correio": ["correios"], "correios": ["correios"], "encomenda": ["correios", "importacao"],
+  "pacote": ["correios", "viagem"], "retida": ["correios"], "retido": ["correios"],
+  "multa": ["detran", "eleitor"], "carteira": ["cnh", "cripto"], "habilitacao": ["cnh"],
+  "nome": ["divida", "sujo"], "sujo": ["divida", "renegociacao"], "divida": ["divida"],
+  "devendo": ["divida"], "limpar": ["renegociacao", "divida"],
+  "emprestimo": ["emprestimo"], "credito": ["emprestimo"],
+  "sinal": ["chip", "operadora", "reserva"], "chip": ["chip"],
+  "presente": ["presente", "premio"], "brinde": ["presente"], "ganhei": ["premio", "presente"],
+  "sorteio": ["premio", "sorteio"], "premio": ["premio"],
+  "heranca": ["heranca"], "loteria": ["heranca", "bilhete"], "bilhete": ["bilhete"],
+  "cachorro": ["pets", "filhote"], "filhote": ["filhote", "pets"], "gato": ["pets"],
+  "luz": ["conta", "religacao"], "agua": ["conta"], "energia": ["conta", "religacao"],
+  "internet": ["provedor", "conta"], "celular": ["operadora", "recarga"],
+  "recarga": ["recarga"], "creditos": ["recarga", "gift"],
+  "curso": ["curso"], "certificado": ["curso"],
+  "saude": ["saude", "plano"], "convenio": ["plano", "saude"], "remedio": ["saude"],
+  "emagrecer": ["saude"], "emagrecedor": ["saude"],
+  "sequestro": ["sequestro"], "sequestraram": ["sequestro"], "acidente": ["sequestro"],
+  "codigo": ["codigo", "verificacao"], "sms": ["codigo"],
+  "comprovante": ["comprovante"], "agendado": ["agendado", "comprovante"],
+  "devolver": ["devolucao", "errado"], "devolucao": ["devolucao"],
+  "estorno": ["estorno"], "reembolso": ["estorno", "plano"],
+  "famoso": ["deepfake", "famoso"], "video": ["deepfake", "tarefas"],
+  "grupo": ["grupo", "compras"], "professor": ["grupo", "investimentos"],
+  "robo": ["robo"], "apostas": ["apostas", "robo"], "aposta": ["apostas"],
+  "seguro": ["seguro", "vistoria"], "seguradora": ["seguro"],
+  "concurso": ["concurso"], "prova": ["concurso", "vida"],
+  "processo": ["precatorio", "judicial"], "advogado": ["precatorio"],
+  "oficial": ["judicial", "intimacao"], "justica": ["judicial"],
+  "prefeitura": ["alvara", "prefeitura"], "empresa": ["alvara", "mei", "das"],
+  "mei": ["mei", "das"], "imposto": ["imposto", "renda", "importacao"],
+  "receita": ["receita", "restituicao", "cpf"], "eleitor": ["eleitor", "titulo"],
+  "titulo": ["eleitor"], "votacao": ["eleitor"],
+  "agendamento": ["agendamento"], "agendar": ["agendamento"],
+  "entrega": ["entrega", "presente"], "entregador": ["entrega", "maquininha"],
+  "delivery": ["entrega"], "comida": ["entrega"],
+  "milhas": ["pontos"], "pontos": ["pontos"], "expirando": ["pontos", "expirando"],
+  "pesquisa": ["pesquisa"], "opniao": ["pesquisa"], "opiniao": ["pesquisa"],
+  "assinatura": ["assinatura"], "streaming": ["assinatura"], "netflix": ["assinatura"],
+  "amostra": ["assinatura", "gratis"], "gratis": ["assinatura", "curso", "airdrop"],
+  "troco": ["troco"], "nota": ["nota", "troco"],
+  "caixa": ["caixa", "eletronico", "fgts"], "eletronico": ["eletronico"],
+  "ajuda": ["ajudante"], "ajudante": ["ajudante"],
+  "tecnico": ["tecnico", "suporte"], "vistoria": ["vistoria", "tecnico"],
+  "panela": ["demonstracao"], "colchao": ["demonstracao"], "demonstracao": ["demonstracao"],
+  "consorcio": ["consorcio"], "contemplado": ["consorcio"],
+  "leilao": ["leilao"], "arremate": ["leilao"],
+  "cashback": ["cashback"], "recompensa": ["cashback", "airdrop"],
+  "loja": ["loja"], "site": ["loja", "falso"], "instagram": ["loja", "perfil"],
+  "perfil": ["perfil"], "clonado": ["clonado", "clonagem"], "clonaram": ["clonagem", "clonado"],
+  "fatura": ["operadora", "conta", "assinatura"], "atrasada": ["operadora"],
+  "cancelada": ["operadora"], "cancelado": ["operadora", "titulo"],
+  "bloqueado": ["bloqueado"], "bloqueada": ["bloqueado"], "bloquear": ["bloqueado"],
+  "suspenso": ["irregular", "suspensa"], "irregular": ["irregular"],
+  "gov": ["govbr"], "governo": ["govbr", "inss", "receita"],
+  "suporte": ["suporte", "recuperacao"], "recuperar": ["recuperacao"], "recuperacao": ["recuperacao"],
+  "conta": ["conta", "laranja"], "emprestar": ["laranja"], "laranja": ["laranja"],
+  "fundo": ["fundo"], "clube": ["clube", "fundo"], "corretora": ["corretora"],
+  "mentor": ["mentoria", "day"], "trade": ["trade"], "forex": ["forex"],
+  "airdrop": ["airdrop"], "token": ["airdrop", "token"],
+  "segunda": ["segunda", "via"], "via": ["via"]
+};
+
+const FRASES_POPULARES = [
+  { frase: "passaram a perna", situacao: 0 },
+  { frase: "cai no golpe do pix", arquivos: ["golpes/financeiros/pix-errado-e-devolucao.md", "golpes/financeiros/falsa-central-telefonica.md", "golpes/mensagens/qr-code-falso.md"] },
+  { frase: "golpe do pix", arquivos: ["golpes/financeiros/pix-errado-e-devolucao.md", "golpes/financeiros/falsa-central-telefonica.md", "golpes/mensagens/qr-code-falso.md"] },
+  { frase: "minha mae caiu", arquivos: ["golpes/financeiros/falsa-central-telefonica.md", "golpes/mensagens/falso-parente-whatsapp.md", "golpes/governo/falso-inss-beneficio-bloqueado.md"] },
+  { frase: "meu pai caiu", arquivos: ["golpes/financeiros/falsa-central-telefonica.md", "golpes/mensagens/falso-parente-whatsapp.md", "golpes/governo/falso-inss-beneficio-bloqueado.md"] },
+  { frase: "nome sujo", arquivos: ["golpes/financeiros/falsa-renegociacao-de-divida.md", "golpes/governo/falsa-divida-ativa.md"] },
+  { frase: "sem sinal", arquivos: ["golpes/mensagens/troca-de-chip-sim-swap.md", "golpes/servicos/falsa-operadora-linha-suspensa.md"] },
+  { frase: "troquei de numero", arquivos: ["golpes/mensagens/falso-parente-whatsapp.md"] },
+  { frase: "novo numero", arquivos: ["golpes/mensagens/falso-parente-whatsapp.md"] }
+];
+
+let situacaoAtiva = null;
+
+function expandirTokens(brutos){
+  const finais = new Set();
+  brutos.forEach(t => {
+    finais.add(t);
+    (SINONIMOS[t] || []).forEach(s => finais.add(s));
+  });
+  return [...finais];
+}
+
+/* Pontuação sobre os campos JÁ normalizados do índice embutido (10):
+   título vale mais que outros nomes, que vale mais que a frase. */
+function pontuar(card, tokens){
+  let pontos = 0;
+  tokens.forEach(t => {
+    if (card._t.includes(t)) pontos += 10;
+    else if (card._n.includes(t)) pontos += 5;
+    else if (card._f.includes(t)) pontos += 2;
+  });
+  return { pontos };
+}
+
+function corresponde(card, tokensDigitados){
+  return tokensDigitados.every(t => {
+    if (card._b.includes(t)) return true;
+    return (SINONIMOS[t] || []).some(s => card._b.includes(s));
+  });
+}
+
+function escaparHtml(s){
+  return String(s||"").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function escaparAttr(s){
+  return escaparHtml(s).replace(/"/g, "&quot;");
+}
+
+function destacar(texto, tokens){
+  const original = String(texto || "");
+  let normTxt = "", mapa = [];
+  for (let i = 0; i < original.length; i++){
+    const sem = original[i].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    for (const ch of sem){ normTxt += ch; mapa.push(i); }
+  }
+  const intervalos = [];
+  tokens.forEach(t => {
+    if (!t) return;
+    let pos = 0;
+    while (true){
+      const idx = normTxt.indexOf(t, pos);
+      if (idx === -1) break;
+      intervalos.push([mapa[idx], mapa[idx + t.length - 1] + 1]);
+      pos = idx + t.length;
+    }
+  });
+  if (!intervalos.length) return escaparHtml(original);
+  intervalos.sort((a, b) => a[0] - b[0]);
+  let html = "", cursor = 0;
+  intervalos.forEach(([ini, fim]) => {
+    if (ini < cursor) return;
+    html += escaparHtml(original.slice(cursor, ini));
+    html += "<mark>" + escaparHtml(original.slice(ini, fim)) + "</mark>";
+    cursor = fim;
+  });
+  html += escaparHtml(original.slice(cursor));
+  return html;
+}
+
+function renderSituacoes(){
+  $("gradeSituacoes").innerHTML = SITUACOES.map((s, i) =>
+    `<button type="button" class="situacao ${situacaoAtiva===i?'ativa':''}" data-sit="${i}" aria-pressed="${situacaoAtiva===i}">${s.rotulo}</button>`).join("");
+  document.querySelectorAll(".situacao").forEach(el => el.onclick = () => {
+    situacaoAtiva = (situacaoAtiva === Number(el.dataset.sit)) ? null : Number(el.dataset.sit);
+    if (situacaoAtiva !== null) $("campoBusca").value = "";
+    animarEntrada = true;
+    renderSituacoes(); renderGrade();
+  });
+}
+
+function renderFrequentes(){
+  $("listaFrequentes").innerHTML = FREQUENTES.map(f =>
+    `<button type="button" class="freq" data-freq="${f}">${f}</button>`).join("");
+  document.querySelectorAll(".freq").forEach(el => el.onclick = () => {
+    situacaoAtiva = null;
+    $("campoBusca").value = el.dataset.freq;
+    animarEntrada = true;
+    renderSituacoes(); renderGrade();
+    $("campoBusca").focus();
+  });
+}
+
+function estadoVazioHtml(){
+  return `<div class="vazio-util">
+    <h3>Não achei com essas palavras — mas respira, tem caminho:</h3>
+    <p>1) Toque numa <strong>situação</strong> aqui em cima, na lista "Ou toque na sua situação".<br>
+       2) Ou tente <strong>uma palavra só</strong>: pix, boleto, whatsapp, banco, inss, amor, emprego.<br>
+       3) Se o dinheiro acabou de sair, não perca tempo aqui: vá direto à emergência.</p>
+    <div class="acoes">
+      <button type="button" class="btn-emerg" id="vazioEmerg">🚨 Caí num golpe agora</button>
+      <button type="button" class="btn-todos" id="vazioTodos">Ver todos os 90 golpes</button>
+    </div>
+  </div>`;
+}
+
+function renderGrade(){
+  $("grade").classList.toggle("sem-entrada", !animarEntrada);
+  animarEntrada = false;
+  const bruto = $("campoBusca").value.trim();
+  const tokensDigitados = norm(bruto).split(/\s+/).filter(Boolean);
+  let filtrados;
+
+  if (situacaoAtiva !== null){
+    const arqs = SITUACOES[situacaoAtiva].arquivos;
+    filtrados = arqs.map(a => cards.find(c => c.arquivo === a)).filter(Boolean)
+      .filter(c => categoriaAtiva === "todas" || c.categoria === categoriaAtiva);
+    $("contagem").textContent = "Sua situação: " + SITUACOES[situacaoAtiva].rotulo.replace(/^\S+\s/, "") +
+      " — " + filtrados.length + (filtrados.length === 1 ? " golpe para conferir" : " golpes para conferir");
+  }
+  else if (tokensDigitados.length){
+    const fraseNorm = norm(bruto);
+    const fp = FRASES_POPULARES.find(f => f.arquivos && fraseNorm.includes(f.frase));
+    if (fp){
+      filtrados = fp.arquivos.map(a => cards.find(c => c.arquivo === a)).filter(Boolean)
+        .filter(c => categoriaAtiva === "todas" || c.categoria === categoriaAtiva);
+      $("contagem").textContent = filtrados.length + (filtrados.length === 1 ? " golpe encontrado" : " golpes encontrados");
+    } else {
+      const expandidos = expandirTokens(tokensDigitados);
+      filtrados = cards
+        .filter(c => categoriaAtiva === "todas" || c.categoria === categoriaAtiva)
+        .filter(c => corresponde(c, tokensDigitados))
+        .map(c => ({ c, p: pontuar(c, expandidos).pontos }))
+        .sort((a, b) => b.p - a.p)
+        .map(x => x.c);
+      $("contagem").textContent = filtrados.length + (filtrados.length === 1 ? " golpe encontrado" : " golpes encontrados");
+    }
+  }
+  else {
+    filtrados = cards.filter(c => categoriaAtiva === "todas" || c.categoria === categoriaAtiva);
+    $("contagem").textContent = filtrados.length + (filtrados.length === 1 ? " golpe no atlas" : " golpes no atlas");
+  }
+
+  $("btnLimpar").classList.toggle("visivel", situacaoAtiva !== null || tokensDigitados.length > 0);
+  const termosDestaque = tokensDigitados.length ? expandirTokens(tokensDigitados) : [];
+
+  /* Marcação acessível do card (05): article + botão esticado, com <mark> do 04 */
+  $("grade").innerHTML = filtrados.length ? filtrados.map(c =>
+    `<article class="card">
+       <div class="cat">${c.categoria_nome}</div>
+       <h3>${destacar(c.titulo, termosDestaque)}</h3>
+       <p>${destacar(c.frase.replace(/\*\*/g, ""), termosDestaque)}</p>
+       <button type="button" class="card-abrir" data-arq="${c.arquivo}" aria-label="Ver o golpe: ${escaparAttr(c.titulo)}">Ver como se proteger →</button>
+     </article>`).join("")
+    : estadoVazioHtml();
+
+  document.querySelectorAll(".card").forEach(el => {
+    el.addEventListener("pointerdown", () => {
+      const b = el.querySelector(".card-abrir");
+      if (b) baixarMD(b.dataset.arq).catch(() => {});
+    });
+  });
+  document.querySelectorAll(".card-abrir").forEach(el => el.onclick = () => abrirCard(el.dataset.arq));
+  const ve = $("vazioEmerg"), vt = $("vazioTodos");
+  if (ve) ve.onclick = () => $("btnEmergencia").click();
+  if (vt) vt.onclick = limparBusca;
+}
+
+function limparBusca(){
+  $("campoBusca").value = "";
+  situacaoAtiva = null;
+  categoriaAtiva = "todas";
+  animarEntrada = true;
+  renderChips(); renderSituacoes(); renderGrade();
+}
+
+$("btnLimpar").onclick = limparBusca;
+$("campoBusca").addEventListener("input", () => { situacaoAtiva = null; renderSituacoes(); renderGrade(); });
+
+/* ===== MODO EMERGÊNCIA — SOS (08) ===== */
+const SOS_FLUXOS = {
+  pix: { nome: "Golpe do Pix", passos: [
+    { titulo: "Abra o app do seu banco e conteste o Pix",
+      corpo: `<p>Isso se chama <strong>pedir o MED</strong>: é o pedido oficial de devolução do Pix. O banco segura o dinheiro na conta de quem recebeu, se ele ainda estiver lá. Por isso, <strong>cada minuto conta</strong>.</p>
+              <div class="sos-trilha">Abra o app do banco › Extrato › toque no Pix enviado › Contestar / Pedir devolução</div>
+              <p style="margin-top:12px">Conte, com suas palavras, que foi um golpe. Guarde o <strong>número do protocolo</strong> que o banco mostrar.</p>`,
+      naoConsigo: "Sem problemas. Ligue agora para o número que está no <strong>verso do seu cartão</strong> — esse é o número oficial do banco, pode confiar. Peça para <strong>contestar o Pix e abrir o MED</strong>. Não use nenhum número que o golpista tenha te passado." },
+    { titulo: "Guarde as provas — sem apagar nada",
+      corpo: `<p>Tire <strong>prints de tudo</strong>: a conversa inteira, o comprovante do Pix, o número ou perfil de quem recebeu, e os horários.</p>
+              <p style="margin-top:10px">Não apague a conversa, mesmo com raiva ou vergonha. Esses prints são a sua prova no banco e na polícia.</p>` },
+    { titulo: "Faça o boletim de ocorrência (BO)",
+      corpo: `<p>Pode ser pela internet, no site da <strong>delegacia online do seu estado</strong> — não precisa sair de casa.</p>
+              <p style="margin-top:10px">O BO ajuda a recuperar o dinheiro e ajuda a polícia a derrubar a conta do golpista, para ele não fazer o mesmo com outra pessoa.</p>` },
+    { titulo: "Avise quem você conhece",
+      corpo: `<p>Se o golpista chegou se passando por alguém (um parente, o banco, uma loja), avise essa pessoa e seus contatos próximos.</p>
+              <p style="margin-top:10px">Assim, ninguém mais cai na mesma história — e ninguém manda mais dinheiro achando que é para você.</p>` }
+  ]},
+  senha: { nome: "Senha ou código passado", passos: [
+    { titulo: "Troque suas senhas agora",
+      corpo: `<p>Troque a senha do <strong>banco</strong> e a do seu <strong>e-mail</strong> — o e-mail é a chave de quase tudo.</p>
+              <p style="margin-top:10px">Se der, faça isso de <strong>outro aparelho</strong> (o celular de alguém de confiança). Se não der, faça deste mesmo — o importante é trocar já.</p>` },
+    { titulo: "Avise o banco e peça o bloqueio",
+      corpo: `<p>Ligue para o número do <strong>verso do seu cartão</strong> e diga: <em>"Passei minha senha num golpe e quero um bloqueio preventivo."</em></p>
+              <p style="margin-top:10px">Bloquear por um tempo é chato, mas protege o que você tem. O banco está acostumado com isso — acontece todos os dias.</p>` },
+    { titulo: "Guarde as provas e faça o BO",
+      corpo: `<p>Tire prints da conversa, do site ou do número que te ligou. Depois, faça o <strong>boletim de ocorrência</strong> no site da delegacia online do seu estado.</p>` }
+  ]},
+  whats: { nome: "WhatsApp clonado", passos: [
+    { titulo: "Entre de novo no seu WhatsApp",
+      corpo: `<p>Abra o WhatsApp e tente entrar com o <strong>seu número</strong>. Você vai receber um <strong>código por SMS</strong>: digite ele.</p>
+              <p style="margin-top:10px">Isso derruba o golpista na hora. <strong>Nunca passe esse código para ninguém</strong> — nem se pedirem dizendo que é "para ajudar".</p>`,
+      naoConsigo: "Se o código não chegar ou o WhatsApp pedir uma senha que você não criou, o golpista ativou uma proteção extra. Tente de novo mais tarde e, enquanto isso, foque no próximo passo: avisar seus contatos. Isso já impede o prejuízo." },
+    { titulo: "Ligue a confirmação em duas etapas",
+      corpo: `<p>É uma senha extra que impede clonarem seu número de novo. Leva 1 minuto:</p>
+              <div class="sos-trilha">WhatsApp › Configurações › Conta › Confirmação em duas etapas › Ativar</div>
+              <p style="margin-top:12px">Escolha um código de 6 números que você não esqueça — e não use sua data de nascimento.</p>` },
+    { titulo: "Avise seus contatos agora",
+      corpo: `<p>Ligue ou mande mensagem por outra rede para família e amigos próximos. Pode copiar este texto:</p>
+              <textarea class="sos-copia" id="sosTextoAviso" rows="3" readonly>Oi, clonaram meu WhatsApp. Se pedirem dinheiro ou Pix no meu nome, NÃO sou eu. Não manda nada e me liga para confirmar.</textarea>
+              <button class="sos-btn sos-btn-secundario" id="sosCopiarAviso" type="button">Copiar o aviso</button>` }
+  ]},
+  app: { nome: "Aplicativo instalado a pedido", passos: [
+    { titulo: "Pare de usar esse celular para banco",
+      corpo: `<p>Quem te mandou instalar esse aplicativo pode estar <strong>vendo a sua tela</strong>. Ligue o <strong>modo avião</strong> do aparelho agora — isso corta a internet dele e a conexão do golpista.</p>
+              <p style="margin-top:10px">Não abra o app do banco neste celular até terminar os passos.</p>` },
+    { titulo: "Desinstale o aplicativo",
+      corpo: `<p>Com o modo avião ligado, apague o aplicativo que instalaram a pedido deles (geralmente tem nome de "suporte", "segurança" ou "atualização").</p>
+              <div class="sos-trilha">Segure o ícone do aplicativo › Desinstalar</div>` },
+    { titulo: "De outro celular, fale com o banco",
+      corpo: `<p>Use o celular de alguém de confiança: ligue para o número do <strong>verso do seu cartão</strong>, conte o que aconteceu e peça o <strong>bloqueio preventivo</strong>.</p>
+              <p style="margin-top:10px">Depois, troque a senha do banco e do e-mail — também do outro aparelho. Só volte a usar o seu celular para banco depois disso.</p>` }
+  ]}
+};
+
+let sosFluxo = null, sosPasso = 0, sosRespiraTimer = null;
+
+function sosMostrar(idTela){
+  document.querySelectorAll(".sos-tela").forEach(t => t.hidden = true);
+  const tela = $(idTela);
+  tela.hidden = false;
+  const h1 = tela.querySelector("h1");
+  if (h1) h1.focus();
+  window.scrollTo({top:0});
+}
+
+function sosAlternarRespira(ligar){
+  clearInterval(sosRespiraTimer);
+  if (!ligar) return;
+  let inspira = true;
+  $("sosRespiraTexto").textContent = "inspira…";
+  sosRespiraTimer = setInterval(() => {
+    inspira = !inspira;
+    $("sosRespiraTexto").textContent = inspira ? "inspira…" : "solta o ar…";
+  }, 4000);
+}
+
+function abrirEmergencia(){
+  vendoTextoEmergencia = false;
+  $("lista").style.display = "none";
+  $("leitura").style.display = "none";
+  $("emergenciaView").style.display = "block";
+  document.body.classList.add("modo-sos");
+  sosMostrar("sosTelaInicio");
+  sosAlternarRespira(true);
+}
+
+function sairEmergencia(){
+  $("emergenciaView").style.display = "none";
+  document.body.classList.remove("modo-sos");
+  sosAlternarRespira(false);
+  $("lista").style.display = "block";
+  window.scrollTo({top:0});
+}
+
+/* "Ver tudo em texto": mostra JÁ o conteúdo embutido no <template> (10),
+   sem rede — e atualiza em silêncio se houver uma versão mais nova. */
+function sosVerTexto(){
+  sairEmergencia();
+  ultimoFoco = $("btnEmergencia");
+  vendoTextoEmergencia = true;
+  const mdEmbutido = $("tplEmergencia").innerHTML.trim();
+  $("artigo").innerHTML = miniMD(limparFrontmatter(mdEmbutido)) + linkGithub("caiu/README.md");
+  $("lista").style.display = "none";
+  $("leitura").style.display = "block";
+  window.scrollTo({top:0});
+  focarTituloArtigo();
+  baixarMD("caiu/README.md").then(md => {
+    if (vendoTextoEmergencia && $("leitura").style.display === "block")
+      $("artigo").innerHTML = miniMD(limparFrontmatter(md)) + linkGithub("caiu/README.md");
+  }).catch(() => {/* sem rede: fica o embutido, que é o que importa */});
+}
+
+function sosRenderPasso(){
+  const fluxo = SOS_FLUXOS[sosFluxo];
+  const passo = fluxo.passos[sosPasso];
+  $("sosPassoFluxo").textContent = fluxo.nome;
+  $("sosPassoNumero").textContent = "Passo " + (sosPasso + 1) + " de " + fluxo.passos.length;
+  $("sosBarra").style.width = ((sosPasso + 1) / fluxo.passos.length * 100) + "%";
+  $("sosPassoTitulo").textContent = passo.titulo;
+  $("sosPassoCorpo").innerHTML = passo.corpo;
+  const alt = $("sosAlternativa");
+  alt.classList.remove("aberta"); alt.innerHTML = "";
+  const btnNao = $("sosNaoConsigo");
+  if (passo.naoConsigo){ btnNao.hidden = false; alt.innerHTML = passo.naoConsigo; }
+  else { btnNao.hidden = true; }
+  $("sosFeito").textContent = (sosPasso === fluxo.passos.length - 1) ? "Fiz isso — terminar ✓" : "Fiz isso ✓";
+  const btnCopiar = $("sosCopiarAviso");
+  if (btnCopiar) btnCopiar.onclick = () => {
+    $("sosTextoAviso").select();
+    if (navigator.clipboard) navigator.clipboard.writeText($("sosTextoAviso").value);
+    btnCopiar.textContent = "Aviso copiado ✓";
+  };
+  sosMostrar("sosTelaPasso");
+}
+
+$("btnEmergencia").onclick = abrirEmergencia;
+$("btnEmergenciaFixo").onclick = abrirEmergencia;
+$("sosComecar").onclick = () => { sosAlternarRespira(false); sosMostrar("sosTelaTriagem"); };
+$("sosInicioTexto").onclick = sosVerTexto;
+$("sosTriagemTexto").onclick = sosVerTexto;
+$("sosRodapeTexto").onclick = sosVerTexto;
+$("sosFinalTexto").onclick = sosVerTexto;
+$("sosTriagemVoltar").onclick = () => { sosMostrar("sosTelaInicio"); sosAlternarRespira(true); };
+$("sosPerigoVoltar").onclick = () => sosMostrar("sosTelaTriagem");
+$("sosPerigoPassou").onclick = () => sosMostrar("sosTelaTriagem");
+$("sosSair").onclick = sairEmergencia;
+$("sosNaoConsigo").onclick = () => $("sosAlternativa").classList.toggle("aberta");
+$("sosFeito").onclick = () => {
+  if (sosPasso < SOS_FLUXOS[sosFluxo].passos.length - 1){ sosPasso++; sosRenderPasso(); }
+  else { sosMostrar("sosTelaFinal"); }
+};
+$("sosFinalEntender").onclick = sairEmergencia;
+document.querySelectorAll(".sos-opcao").forEach(op => op.onclick = () => {
+  sosAlternarRespira(false);
+  if (op.dataset.fluxo === "perigo"){ sosMostrar("sosTelaPerigo"); return; }
+  sosFluxo = op.dataset.fluxo; sosPasso = 0; sosRenderPasso();
+});
+document.body.classList.add("tem-barra-sos");
+
+/* ===== Inicialização: o índice é embutido, a busca nasce funcionando (10) ===== */
+renderChips();
+renderSituacoes();
+renderFrequentes();
+renderGrade();
+
+/* ===== Service Worker (10, P1-1) ===== */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () =>
+    navigator.serviceWorker.register("./sw.js").catch(() => {/* sem SW, o site segue normal */}));
+}
 </script>
 </body>
 </html>
